@@ -35,6 +35,16 @@ extension MXLFormatterWriterCommonTests {
     }
 
     @Test
+    func formatIntegralDecimal_writesWholeNumbersWithoutAFraction() {
+        let writer = MXLFormatter.Writer()
+
+        #expect(writer.formatIntegralDecimal(-1) == "-1")
+        #expect(writer.formatIntegralDecimal(0) == "0")
+        #expect(writer.formatIntegralDecimal(1) == "1")
+        #expect(writer.formatIntegralDecimal(0.5) == "0.5")
+    }
+
+    @Test
     func formatLeftCenterRight_roundTripsEveryCase() {
         let writer = MXLFormatter.Writer()
         let values: [MXLLeftCenterRight] = [.center, .left, .right]

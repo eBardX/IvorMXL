@@ -248,7 +248,7 @@ extension MXLFormatter.Writer {
         openElement(.pedalTuning)
 
         writeTextElement(.pedalStep, formatStep(pedalTuning.pedalStep))
-        writeTextElement(.pedalAlter, formatDecimal(pedalTuning.pedalAlter))
+        writeTextElement(.pedalAlter, formatIntegralDecimal(pedalTuning.pedalAlter))
 
         closeElement()
     }

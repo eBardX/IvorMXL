@@ -61,6 +61,13 @@ extension MXLFormatterWriterDirection2Tests {
     }
 
     @Test
+    func writePedalTuning_writesAWholeAlterWithoutAFraction() {
+        let written = writtenNode { $0.writePedalTuning(MXLPedalTuning(pedalStep: .d, pedalAlter: -1)) }
+
+        #expect(written.firstChildElement(.pedalAlter)?.value == "-1")
+    }
+
+    @Test
     func writeOctaveShift_roundTrips() throws {
         let original = try MXLParser.parseOctaveShift(node(#"<octave-shift type="up" number="1" size="8" dash-length="3" space-length="2"/>"#))
         let written = writtenNode { $0.writeOctaveShift(original) }

@@ -97,6 +97,17 @@ extension MXLFormatter.Writer {
         String(value)
     }
 
+    // Like `formatDecimal(_:)`, but a whole number is written without a fraction ("-1", not
+    // "-1.0"). Both are valid decimals, but MuseScore reads `<pedal-alter>` as an integer and takes
+    // "-1.0" for 0.
+    internal func formatIntegralDecimal(_ value: Double) -> String {
+        guard value == value.rounded(),
+              let integer = Int(exactly: value)
+        else { return formatDecimal(value) }
+
+        return String(integer)
+    }
+
     internal func formatLeftCenterRight(_ value: MXLLeftCenterRight) -> String {
         switch value {
         case .center:
