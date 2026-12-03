@@ -92,7 +92,8 @@ extension MXLFormatterTests {
         }
     }
 
-    // The round-trip corpus test — the single highest-value assertion in the plan.
+    // The round-trip corpus test — the single highest-value assertion in this
+    // suite.
     //
     // Every fixture is driven through the full pipeline
     // `parse → normalize → validate → format → parse` and checked against an

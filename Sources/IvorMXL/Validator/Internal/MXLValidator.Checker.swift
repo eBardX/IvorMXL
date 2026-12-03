@@ -2,12 +2,12 @@
 
 extension MXLValidator {
 
-    // The conformance checker for a normalized part-wise score. Phase 11 of the
-    // pipeline guarantees the validator only ever sees a part-wise score, so this
-    // walks `MXLScorePartwise` directly and collects the `MXLValidator.Issue`
-    // values the schema cannot express and the parser does not enforce; only
-    // checks that are sound on conforming input are performed — see
-    // `MXLValidator.Issue` for the ones deliberately omitted.
+    // The conformance checker for a normalized part-wise score. Normalizing
+    // converts a time-wise score to part-wise, so the validator only ever sees
+    // part-wise scores. This walks `MXLScorePartwise` directly and collects the
+    // `MXLValidator.Issue` values the schema cannot express and the parser does
+    // not enforce; only checks that are sound on conforming input are performed
+    // — see `MXLValidator.Issue` for the ones deliberately omitted.
     internal struct Checker {
 
         // MARK: Internal Initializers
