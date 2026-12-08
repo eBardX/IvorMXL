@@ -6,10 +6,10 @@
 /// implementation-dependent. The line-shape attribute is used to specify whether the bracket is straight or in
 /// the older curved or slurred style. It is straight by default.
 ///
-/// Whereas a time-modification element shows how the cumulative, sounding effect of tuplets and double-note
-/// tremolos compare to the written note type, the tuplet element describes how this is displayed. The tuplet
-/// element also provides more detailed representation information than the time-modification element, and is
-/// needed to represent nested tuplets and other complex tuplets accurately.
+/// Whereas a time-modification element shows how the cumulative, sounding effect of tuplets and double-note tremolos
+/// compares to the written note type, the tuplet element describes how this is displayed. The tuplet element also
+/// provides more detailed representation information than the time-modification element, and is needed to represent
+/// nested tuplets and other complex tuplets accurately.
 ///
 /// The show-number attribute is used to display either the number of actual notes, the number of both actual and
 /// normal notes, or neither. It is actual by default. The show-type attribute is used to display either the
@@ -25,11 +25,11 @@ public struct MXLTuplet {
     /// - Parameter id:          The optional-unique-id attribute group allows an element to optionally specify an ID
     ///                          that is unique to the entire document. This attribute group is not used for a required
     ///                          id attribute, or for an id attribute that specifies an id reference.
-    /// - Parameter actual:      The tuplet-actual element provide optional full control over how the actual part of the
-    ///                          tuplet is displayed, including number and note type (with dots). If any of these
+    /// - Parameter actual:      The tuplet-actual element provides optional full control over how the actual part of
+    ///                          the tuplet is displayed, including number and note type (with dots). If any of these
     ///                          elements are absent, their values are based on the time-modification element.
-    /// - Parameter normal:      The tuplet-normal element provide optional full control over how the normal part of the
-    ///                          tuplet is displayed, including number and note type (with dots). If any of these
+    /// - Parameter normal:      The tuplet-normal element provides optional full control over how the normal part of
+    ///                          the tuplet is displayed, including number and note type (with dots). If any of these
     ///                          elements are absent, their values are based on the time-modification element.
     /// - Parameter kind:        Whether this element marks the start or the stop of the tuplet.
     /// - Parameter number:      Distinguishes nested tuplets from each other.
@@ -69,7 +69,7 @@ public struct MXLTuplet {
 
     // MARK: Public Instance Properties
 
-    /// The tuplet-actual element provide optional full control over how the actual part of the tuplet is displayed,
+    /// The tuplet-actual element provides optional full control over how the actual part of the tuplet is displayed,
     /// including number and note type (with dots). If any of these elements are absent, their values are based on the
     /// time-modification element.
     ///
@@ -98,14 +98,14 @@ public struct MXLTuplet {
     /// Maps to the MusicXML `line-shape` attribute.
     public let lineShape: MXLLineShape?
 
-    /// The tuplet-normal element provide optional full control over how the normal part of the tuplet is displayed,
+    /// The tuplet-normal element provides optional full control over how the normal part of the tuplet is displayed,
     /// including number and note type (with dots). If any of these elements are absent, their values are based on the
     /// time-modification element.
     ///
     /// Maps to a nested MusicXML `<tuplet-normal>` element.
     public let normal: Portion?
 
-    /// Distinguishes nested tuplets from each other.
+    /// The number that distinguishes nested tuplets from each other.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: MXLNumberLevel?
@@ -126,15 +126,21 @@ public struct MXLTuplet {
     /// For the following elements, the default-x value changes the origin relative to the start of the current
     /// measure:
     ///
-    /// - note - figured-bass - harmony - link - directive - measure-numbering - all descendants of the part-list
-    /// element - all children of the direction-type element
+    /// - note
+    /// - figured-bass
+    /// - harmony
+    /// - link
+    /// - directive
+    /// - measure-numbering
+    /// - all descendants of the part-list element
+    /// - all children of the direction-type element
     ///
     /// This origin is from the start of the entire measure, at either the left barline or the start of the system.
     ///
-    /// When the default-x attribute is used within a child element of the part-name-display, part-abbreviation-
-    /// display, group-name-display, or group-abbreviation-display elements, it changes the origin relative to the
-    /// start of the first measure on the system. These values are used when the current measure or a succeeding
-    /// measure starts a new system. The same change of origin is used for the group-symbol element.
+    /// When the default-x attribute is used within a child element of the part-name-display,
+    /// part-abbreviation-display, group-name-display, or group-abbreviation-display elements, it changes the origin
+    /// relative to the start of the first measure on the system. These values are used when the current measure or a
+    /// succeeding measure starts a new system. The same change of origin is used for the group-symbol element.
     ///
     /// For the note, figured-bass, and harmony elements, the default-x value is considered to have adjusted the
     /// musical position within the bar for its descendant elements.

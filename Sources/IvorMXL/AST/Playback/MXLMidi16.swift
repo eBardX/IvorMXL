@@ -33,8 +33,7 @@ extension MXLMidi16 {
 
     // MARK: Public Type Methods
 
-    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid representation for a
-    /// `MXLMidi16`.
+    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid `MXLMidi16`.
     ///
     /// - Parameter uintValue:  The unsigned integer value to check for validity.
     ///

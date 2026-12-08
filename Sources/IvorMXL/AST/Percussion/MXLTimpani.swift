@@ -17,7 +17,7 @@ public struct MXLTimpani {
 
     // MARK: Public Instance Properties
 
-    /// Distinguishes different SMuFL stylistic alternates for this timpani pictogram.
+    /// The name of the SMuFL stylistic alternate to use for this timpani pictogram.
     ///
     /// Maps to the MusicXML `smufl` attribute.
     public let smufl: MXLSmuflPictogramGlyphName?

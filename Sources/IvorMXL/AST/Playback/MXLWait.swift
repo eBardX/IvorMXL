@@ -24,13 +24,12 @@ public struct MXLWait {
 
     // MARK: Public Instance Properties
 
-    /// References the id attribute of a player element defined within the matching score-part, restricting the
-    /// wait to that player.
+    /// The id of the only player to wait for, as defined within the matching score-part.
     ///
     /// Maps to the MusicXML `player` attribute.
     public let player: String?
 
-    /// Restricts the wait to a set of times through a repeated section.
+    /// The times through a repeated section when the wait applies.
     ///
     /// Maps to the MusicXML `time-only` attribute.
     public let timeOnly: MXLTimeOnly?

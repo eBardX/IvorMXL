@@ -6,12 +6,11 @@
 /// value is implementation-dependent unless specified here. Staff size affects staff height only, not the
 /// relationship of the staff to the left and right margins.
 ///
-/// In some cases, a staff-size different than 100 also scales the notation on the staff, such as with a cue
-/// staff. In other cases, such as percussion staves, the lines may be more widely spaced without scaling the
-/// notation on the staff. The scaling attribute allows these two cases to be distinguished. It specifies the
-/// percentage scaling that applies to the notation. Values less that 100 make the notation smaller while values
-/// over 100 make the notation larger. The staff-size content and scaling attribute are both non-negative decimal
-/// values.
+/// In some cases, a staff-size different than 100 also scales the notation on the staff, such as with a cue staff. In
+/// other cases, such as percussion staves, the lines may be more widely spaced without scaling the notation on the
+/// staff. The scaling attribute allows these two cases to be distinguished. It specifies the percentage scaling that
+/// applies to the notation. Values less than 100 make the notation smaller while values over 100 make the notation
+/// larger. The staff-size content and scaling attribute are both non-negative decimal values.
 ///
 /// Maps the MusicXML `<staff-size>` element.
 public struct MXLStaffSize {

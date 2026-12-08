@@ -32,7 +32,7 @@ extension MXLSmuflPictogramGlyphName {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided string value is a valid representation for a `MXLSmuflPictogramGlyphName`.
+    /// Returns a Boolean value indicating whether the given string value is a valid `MXLSmuflPictogramGlyphName`.
     ///
     /// - Parameter stringValue:  The string value to check for validity.
     ///

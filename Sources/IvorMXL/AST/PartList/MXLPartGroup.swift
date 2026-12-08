@@ -70,8 +70,8 @@ public struct MXLPartGroup {
     /// Maps to a nested MusicXML `<group-abbreviation>` element.
     public let abbreviation: MXLGroupName?
 
-    /// Formatting specified in the group-abbreviation-display element overrides formatting specified in the group-
-    /// abbreviation element.
+    /// Formatting specified in the group-abbreviation-display element overrides formatting specified in the
+    /// group-abbreviation element.
     ///
     /// Maps to a nested MusicXML `<group-abbreviation-display>` element.
     public let abbreviationDisplay: MXLNameDisplay?

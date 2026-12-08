@@ -204,7 +204,7 @@ extension MXLAttributeName {
 extension MXLAttributeName: StringRepresentable {
 }
 
-// MARK: - XML.Attribute
+// MARK: - XMLAttribute
 
 extension MXLAttributeName: XMLAttribute {
 

@@ -9,6 +9,8 @@ public struct MXLMilliseconds {
 
     /// Creates a new `MXLMilliseconds` with the provided unsigned integer value.
     ///
+    /// This initializer never returns `nil`; it is failable only to satisfy `UIntRepresentable`.
+    ///
     /// - Parameter uintValue:  An integral number of milliseconds.
     public init?(uintValue: UInt) {
         self.uintValue = uintValue

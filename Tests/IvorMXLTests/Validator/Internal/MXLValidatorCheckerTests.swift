@@ -35,6 +35,22 @@ extension MXLValidatorCheckerTests {
         #expect(validated.isValidated)
     }
 
+    @Test(arguments: [MXLStartStopDiscontinue.discontinue, .stop])
+    func validate_acceptsNumberlessEndingStop(_ kind: MXLStartStopDiscontinue) {
+        let start = MXLBarline(ending: MXLEnding(value: "1.",
+                                                 number: [1],
+                                                 kind: .start),
+                               location: .left)
+        let stop = MXLBarline(ending: MXLEnding(value: "",
+                                                number: [],
+                                                kind: kind),
+                              location: .right)
+        let (validated, issues) = validate(items: [.barline(start), .barline(stop)])
+
+        #expect(issues.isEmpty)
+        #expect(validated.isValidated)
+    }
+
     @Test
     func validate_acceptsPairedEnding() {
         let start = MXLBarline(ending: MXLEnding(value: "1.",
@@ -73,6 +89,46 @@ extension MXLValidatorCheckerTests {
     }
 
     @Test
+    func validate_numberedEndingStop_closesMatchingStart() {
+        let items: [MXLMusicItem] = [.barline(MXLBarline(ending: MXLEnding(value: "",
+                                                                           number: [1],
+                                                                           kind: .start))),
+                                     .barline(MXLBarline(ending: MXLEnding(value: "",
+                                                                           number: [2],
+                                                                           kind: .start))),
+                                     .barline(MXLBarline(ending: MXLEnding(value: "",
+                                                                           number: [1],
+                                                                           kind: .stop)))]
+        let (_, issues) = validate(items: items)
+
+        #expect(issues == [.unmatchedEndingStart(number: 2, part: "P1", measure: "1")])
+    }
+
+    @Test
+    func validate_numberlessEndingStop_closesMostRecentStart() {
+        let items = [(1, MXLStartStopDiscontinue.start), (2, .start), (0, .stop)].map { number, kind in
+            MXLMusicItem.barline(MXLBarline(ending: MXLEnding(value: "",
+                                                              number: number > 0 ? [number] : [],
+                                                              kind: kind)))
+        }
+        let (_, issues) = validate(items: items)
+
+        #expect(issues == [.unmatchedEndingStart(number: 1, part: "P1", measure: "1")])
+    }
+
+    @Test
+    func validate_repeatedEndingStart_becomesMostRecent() {
+        let items = [(1, MXLStartStopDiscontinue.start), (2, .start), (1, .start), (0, .stop)].map { number, kind in
+            MXLMusicItem.barline(MXLBarline(ending: MXLEnding(value: "",
+                                                              number: number > 0 ? [number] : [],
+                                                              kind: kind)))
+        }
+        let (_, issues) = validate(items: items)
+
+        #expect(issues == [.unmatchedEndingStart(number: 2, part: "P1", measure: "1")])
+    }
+
+    @Test
     func validate_reportsDanglingPartAndUnusedScorePart() throws {
         let (_, issues) = try validate("dangling-part-id.musicxml")
 
@@ -90,6 +146,17 @@ extension MXLValidatorCheckerTests {
         let (_, issues) = validate(items: [.note(note)])
 
         #expect(issues == [.durationBeforeDivisions(part: "P1", measure: "1")])
+    }
+
+    @Test
+    func validate_reportsNumberlessEndingStopWithNoStart() {
+        let barline = MXLBarline(ending: MXLEnding(value: "",
+                                                   number: [],
+                                                   kind: .stop),
+                                 location: .right)
+        let (_, issues) = validate(items: [.barline(barline)])
+
+        #expect(issues == [.unmatchedEndingStop(number: 0, part: "P1", measure: "1")])
     }
 
     @Test
@@ -114,6 +181,20 @@ extension MXLValidatorCheckerTests {
         let (_, issues) = validate(instrumentSound: "keyboard.pianoforte")
 
         #expect(issues == [.unknownInstrumentSound("keyboard.pianoforte")])
+    }
+
+    @Test
+    func validate_reportsUnmatchedEndingStartsOldestFirst() {
+        let measures = [("9", 1), ("10", 2)].map { measure, number in
+            MXLScorePartwise.Part.Measure(number: measure,
+                                          items: [.barline(MXLBarline(ending: MXLEnding(value: "",
+                                                                                        number: [number],
+                                                                                        kind: .start)))])
+        }
+        let (_, issues) = validate(measures: measures)
+
+        #expect(issues == [.unmatchedEndingStart(number: 1, part: "P1", measure: "9"),
+                           .unmatchedEndingStart(number: 2, part: "P1", measure: "10")])
     }
 
     @Test

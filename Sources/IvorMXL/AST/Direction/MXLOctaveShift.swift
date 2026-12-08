@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The octave shift type indicates where notes are shifted up or down from their true pitched values because of
-/// printing difficulty. Thus a treble clef line noted with 8va will be indicated with an octave-shift down from
-/// the pitch data indicated in the notes. A size of 8 indicates one octave; a size of 15 indicates two octaves.
+/// The octave-shift type indicates where notes are shifted up or down from their true pitched values because of
+/// printing difficulty. Thus a treble clef line noted with 8va will be indicated with an octave-shift down from the
+/// pitch data indicated in the notes. A size of 8 indicates one octave; a size of 15 indicates two octaves.
 ///
 /// Maps the MusicXML `<octave-shift>` element.
 public struct MXLOctaveShift {
@@ -81,7 +81,7 @@ public struct MXLOctaveShift {
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLUpDownStopContinue
 
-    /// Distinguishes multiple octave shifts occurring simultaneously.
+    /// The number that distinguishes multiple octave shifts occurring simultaneously.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: MXLNumberLevel?
@@ -96,15 +96,21 @@ public struct MXLOctaveShift {
     /// For the following elements, the default-x value changes the origin relative to the start of the current
     /// measure:
     ///
-    /// - note - figured-bass - harmony - link - directive - measure-numbering - all descendants of the part-list
-    /// element - all children of the direction-type element
+    /// - note
+    /// - figured-bass
+    /// - harmony
+    /// - link
+    /// - directive
+    /// - measure-numbering
+    /// - all descendants of the part-list element
+    /// - all children of the direction-type element
     ///
     /// This origin is from the start of the entire measure, at either the left barline or the start of the system.
     ///
-    /// When the default-x attribute is used within a child element of the part-name-display, part-abbreviation-
-    /// display, group-name-display, or group-abbreviation-display elements, it changes the origin relative to the
-    /// start of the first measure on the system. These values are used when the current measure or a succeeding
-    /// measure starts a new system. The same change of origin is used for the group-symbol element.
+    /// When the default-x attribute is used within a child element of the part-name-display,
+    /// part-abbreviation-display, group-name-display, or group-abbreviation-display elements, it changes the origin
+    /// relative to the start of the first measure on the system. These values are used when the current measure or a
+    /// succeeding measure starts a new system. The same change of origin is used for the group-symbol element.
     ///
     /// For the note, figured-bass, and harmony elements, the default-x value is considered to have adjusted the
     /// musical position within the bar for its descendant elements.

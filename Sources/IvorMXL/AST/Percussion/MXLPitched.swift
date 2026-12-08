@@ -1,6 +1,6 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The pitched-value type represents pictograms for pitched percussion instruments. The smufl attribute is used
+/// The pitched type represents pictograms for pitched percussion instruments. The smufl attribute is used
 /// to distinguish different SMuFL glyphs for a particular pictogram within the Tuned mallet percussion pictograms
 /// range.
 ///
@@ -22,8 +22,7 @@ public struct MXLPitched {
 
     // MARK: Public Instance Properties
 
-    /// Distinguishes different SMuFL glyphs for a particular pictogram within the Tuned mallet percussion
-    /// pictograms range.
+    /// The name of a specific SMuFL glyph for this pictogram, from the Tuned mallet percussion pictograms range.
     ///
     /// Maps to the MusicXML `smufl` attribute.
     public let smufl: MXLSmuflPictogramGlyphName?

@@ -13,8 +13,8 @@ extension MXLPrint {
     /// text and images, together with pages of music.
     ///
     /// The staff-spacing attribute specifies spacing between multiple staves in tenths of staff space. This is
-    /// deprecated as of Version 1.1; the staff-layout element should be used instead. If both are present, the staff-
-    /// layout values take priority.
+    /// deprecated as of Version 1.1; the staff-layout element should be used instead. If both are present, the
+    /// staff-layout values take priority.
     public struct Attributes {
 
         // MARK: Public Initializers

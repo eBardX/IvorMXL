@@ -5,7 +5,10 @@
 /// continuous bend or slide. The first-beat indicates the percentage of the duration for starting a bend; the
 /// last-beat the percentage for ending it. The default choices are:
 ///
-/// accelerate = “no” beats = “4” first-beat = “25” last-beat = “75”
+/// - accelerate = “no”
+/// - beats = “4”
+/// - first-beat = “25”
+/// - last-beat = “75”
 public struct MXLBendSound {
 
     // MARK: Public Initializers

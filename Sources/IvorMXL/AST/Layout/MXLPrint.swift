@@ -70,8 +70,8 @@ public struct MXLPrint {
     /// text and images, together with pages of music.
     ///
     /// The staff-spacing attribute specifies spacing between multiple staves in tenths of staff space. This is
-    /// deprecated as of Version 1.1; the staff-layout element should be used instead. If both are present, the staff-
-    /// layout values take priority.
+    /// deprecated as of Version 1.1; the staff-layout element should be used instead. If both are present, the
+    /// staff-layout values take priority.
     public let attributes: Attributes
 
     /// The optional-unique-id attribute group allows an element to optionally specify an ID that is unique to the
@@ -95,13 +95,13 @@ public struct MXLPrint {
     /// Maps to a nested MusicXML `<measure-numbering>` element.
     public let measureNumbering: MXLMeasureNumbering?
 
-    /// Changes how the part abbreviation is displayed, taking effect when the current measure or a succeeding
+    /// The new display settings for the part abbreviation, which take effect when the current measure or a succeeding
     /// measure starts a new system.
     ///
     /// Maps to a nested MusicXML `<part-abbreviation-display>` element.
     public let partAbbreviationDisplay: MXLNameDisplay?
 
-    /// Changes how the part name is displayed, taking effect when the current measure or a succeeding measure
+    /// The new display settings for the part name, which take effect when the current measure or a succeeding measure
     /// starts a new system.
     ///
     /// Maps to a nested MusicXML `<part-name-display>` element.

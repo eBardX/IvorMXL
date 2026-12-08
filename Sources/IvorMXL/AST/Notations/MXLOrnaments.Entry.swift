@@ -2,8 +2,6 @@
 
 extension MXLOrnaments {
 
-    // MARK: Public Nested Types
-
     /// One ornament of an `<ornaments>` element, with the accidental marks that follow it.
     public struct Entry {
 

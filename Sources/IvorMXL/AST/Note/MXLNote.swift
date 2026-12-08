@@ -13,12 +13,12 @@
 /// The dynamics and end-dynamics attributes correspond to MIDI 1.0’s Note On and Note Off velocities,
 /// respectively. They are expressed in terms of percentages of the default forte value (90 for MIDI 1.0).
 ///
-/// The attack and release attributes are used to alter the starting and stopping time of the note from when it
-/// would otherwise occur based on the flow of durations - information that is specific to a performance. They are
-/// expressed in terms of divisions, either positive or negative. A note that starts a tie should not have a
-/// release attribute, and a note that stops a tie should not have an attack attribute. The attack and release
-/// attributes are independent of each other. The attack attribute only changes the starting time of a note, and
-/// the release attribute only changes the stopping time of a note.
+/// The attack and release attributes are used to alter the starting and stopping time of the note from when it would
+/// otherwise occur based on the flow of durations — information that is specific to a performance. They are expressed
+/// in terms of divisions, either positive or negative. A note that starts a tie should not have a release attribute,
+/// and a note that stops a tie should not have an attack attribute. The attack and release attributes are independent
+/// of each other. The attack attribute only changes the starting time of a note, and the release attribute only
+/// changes the stopping time of a note.
 ///
 /// If a note is played only particular times through a repeat, the time-only attribute shows which times to play
 /// the note.
@@ -203,8 +203,8 @@ public struct MXLNote {
     /// Maps to a nested MusicXML `<accidental>` element.
     public let accidental: MXLAccidental?
 
-    /// Alters the starting time of the note from when it would otherwise occur, expressed in divisions. A note that
-    /// stops a tie should not have an attack attribute.
+    /// The offset to the starting time of the note from when it would otherwise occur, expressed in divisions. A note
+    /// that stops a tie should not have an attack attribute.
     ///
     /// Maps to the MusicXML `attack` attribute.
     public let attack: MXLDivisions?
@@ -324,8 +324,8 @@ public struct MXLNote {
     /// Maps to the MusicXML `print-leger` attribute.
     public let printsLeger: Bool
 
-    /// Alters the stopping time of the note from when it would otherwise occur, expressed in divisions. A note that
-    /// starts a tie should not have a release attribute.
+    /// The offset to the stopping time of the note from when it would otherwise occur, expressed in divisions. A note
+    /// that starts a tie should not have a release attribute.
     ///
     /// Maps to the MusicXML `release` attribute.
     public let release: MXLDivisions?

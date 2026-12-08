@@ -39,7 +39,7 @@ extension MXLMetronome.Note {
         /// Maps to the MusicXML `type` attribute.
         public let kind: MXLStartStop
 
-        /// Controls whether to show the actual, both, or neither of the tuplet numbers.
+        /// Which of the tuplet numbers to show: the actual number, both numbers, or neither.
         ///
         /// Maps to the MusicXML `show-number` attribute.
         public let showNumber: MXLShowTuplet?

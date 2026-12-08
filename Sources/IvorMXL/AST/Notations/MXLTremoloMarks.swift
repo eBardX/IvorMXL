@@ -31,7 +31,7 @@ extension MXLTremoloMarks {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided unsigned integer value is a valid representation for a `MXLTremoloMarks`.
+    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid `MXLTremoloMarks`.
     ///
     /// - Parameter uintValue:  The unsigned integer value to check for validity.
     ///

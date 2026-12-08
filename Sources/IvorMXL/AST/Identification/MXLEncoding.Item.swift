@@ -16,7 +16,7 @@ extension MXLEncoding {
         /// The name of the software used for the encoding.
         case software(String)
 
-        /// Indicates whether a MusicXML encoding supports a particular MusicXML element, attribute, or value.
+        /// A declaration of whether a MusicXML encoding supports a particular MusicXML element, attribute, or value.
         case supports(MXLSupports)
     }
 }

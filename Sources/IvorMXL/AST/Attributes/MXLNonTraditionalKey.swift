@@ -1,7 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The non-traditional-key group represents a single alteration within a non-traditional key signature. A
-/// sequence of these groups makes up a non-traditional key signature
+/// The non-traditional-key group represents a single alteration within a non-traditional key signature. A sequence of
+/// these groups makes up a non-traditional key signature.
 public struct MXLNonTraditionalKey {
 
     // MARK: Public Initializers

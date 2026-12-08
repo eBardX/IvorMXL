@@ -36,7 +36,7 @@ extension MXLStaff {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided unsigned integer value is a valid representation for a `MXLStaff`.
+    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid `MXLStaff`.
     ///
     /// - Parameter uintValue:  The unsigned integer value to check for validity.
     ///

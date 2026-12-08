@@ -6,19 +6,18 @@ extension MXLValidator {
     /// specification.
     ///
     /// An issue describes conformance the schema cannot express and the parser
-    /// does not enforce. The catalogue is deliberately confined to checks that
+    /// does not enforce. The catalog is deliberately confined to checks that
     /// are *sound on conforming input* — a well-formed score never trips one —
     /// so that a reported issue is always a genuine defect and never a false
-    /// alarm. Every check runs against the normalized part-wise score, so `part`
-    /// and `measure` labels are the part `id` and measure `number` from that
-    /// score.
+    /// alarm. Every check runs against the normalized part-wise score, so
+    /// `part` and `measure` labels are the part `id` and measure `number` from
+    /// that score.
     ///
     /// An opus is not checked at all: its schema is four elements and the parser
     /// already enforces nearly everything they constrain, so it passes straight
     /// through the validator.
     ///
-    /// Two checks the schema-diff proposal listed as candidates are deliberately
-    /// absent, because they cannot be decided soundly from the AST alone:
+    /// Two plausible checks are deliberately absent, because they cannot be decided soundly from the AST alone:
     ///
     /// - **Measure duration versus the prevailing `<time>`.** MusicXML permits
     ///   partial measures that are not flagged `implicit` (pickups, measures split
@@ -27,9 +26,9 @@ extension MXLValidator {
     /// - **Number-keyed spanner pairing (`<slur>`, `<tuplet>`, `<wedge>`, and the
     ///   like).** The `number` level is reused across simultaneous voices, and the
     ///   spec expressly allows a spanner’s start and stop to appear in arbitrary
-    ///   document order, so pairing them requires the per-voice onset timeline the
-    ///   resolver builds — not something the validator can settle. Unclosed
-    ///   spanners are also a common, non-fatal real-world imperfection.
+    ///   document order, so pairing them requires a per-voice onset timeline, which
+    ///   the validator does not build. Unclosed spanners are also a common,
+    ///   non-fatal real-world imperfection.
     public enum Issue {
 
         /// A `<part>` whose `id` matches no `<score-part>` in the part list.
@@ -56,6 +55,10 @@ extension MXLValidator {
         case unmatchedEndingStart(number: Int, part: String, measure: String)
 
         /// An `<ending>` stop or discontinue with no matching start.
+        ///
+        /// A stop or discontinue whose number is empty matches the most
+        /// recently started ending, so it is reported — as ending 0 — only when
+        /// no ending is open.
         ///
         /// Old Finale exports (MusicXML 0.6a) write these, closing a first
         /// ending that was never opened, or stopping an ending already

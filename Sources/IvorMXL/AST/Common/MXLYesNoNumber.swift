@@ -1,6 +1,6 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The yes-no-number type is used for attributes that can be either boolean or numeric values.
+/// The yes-no-number type is used for attributes that can be either Boolean or numeric values.
 public enum MXLYesNoNumber {
 
     /// The `no` value.

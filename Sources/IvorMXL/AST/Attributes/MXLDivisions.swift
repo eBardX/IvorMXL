@@ -11,6 +11,8 @@ public struct MXLDivisions {
 
     /// Creates a new `MXLDivisions` with the provided integer value.
     ///
+    /// This initializer never returns `nil`; it is failable only to satisfy `IntRepresentable`.
+    ///
     /// - Parameter intValue:  A value expressed in terms of the musical divisions defined by the divisions element.
     public init?(intValue: Int) {
         self.intValue = intValue

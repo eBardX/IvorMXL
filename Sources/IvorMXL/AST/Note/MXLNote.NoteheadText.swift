@@ -4,7 +4,7 @@ extension MXLNote {
 
     /// The notehead-text type represents text that is displayed inside a notehead, as is done in some educational
     /// music. It is not needed for the numbers used in tablature or jianpu notation. The presence of a TAB or jianpu
-    /// clefs is sufficient to indicate that numbers are used. The display-text and accidental-text elements allow
+    /// clef is sufficient to indicate that numbers are used. The display-text and accidental-text elements allow
     /// display of fully formatted text and accidentals.
     ///
     /// Maps the MusicXML `<notehead-text>` element.

@@ -39,7 +39,7 @@ extension MXLColor {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided string value is a valid representation for a `MXLColor`.
+    /// Returns a Boolean value indicating whether the given string value is a valid `MXLColor`.
     ///
     /// - Parameter stringValue:  The string value to check for validity.
     ///

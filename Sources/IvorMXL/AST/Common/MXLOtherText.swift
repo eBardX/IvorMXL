@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
 /// The other-text type represents a text element with a smufl attribute group. This type is used by MusicXML
-/// direction extension elements to allow specification of specific SMuFL glyphs without needed to add every glyph
-/// as a MusicXML element.
+/// direction extension elements to allow specification of specific SMuFL glyphs without needing to add every glyph as
+/// a MusicXML element.
 ///
 /// Maps the MusicXML `<other-dynamics>` and `<other-percussion>` elements.
 public struct MXLOtherText {

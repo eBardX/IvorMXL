@@ -34,7 +34,7 @@ extension MXLPositiveDivisions {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided integer value is a valid representation for a `MXLPositiveDivisions`.
+    /// Returns a Boolean value indicating whether the given integer value is a valid `MXLPositiveDivisions`.
     ///
     /// - Parameter intValue:  The integer value to check for validity.
     ///

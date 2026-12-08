@@ -28,8 +28,8 @@ public struct MXLRest {
 
     /// The display-step-octave group contains the sequence of elements used by both the rest and unpitched elements.
     /// This group is used to place rests and unpitched elements on the staff without implying that these elements
-    /// have pitch. Positioning follows the current clef. If percussion clef is used, the display-step and display-
-    /// octave elements are interpreted as if in treble clef, with a G in octave 4 on line 2.
+    /// have pitch. Positioning follows the current clef. If percussion clef is used, the display-step and
+    /// display-octave elements are interpreted as if in treble clef, with a G in octave 4 on line 2.
     ///
     /// Maps to nested MusicXML `<display-step>` and `<display-octave>` elements.
     public let displayStepOctave: MXLDisplayStepOctave?

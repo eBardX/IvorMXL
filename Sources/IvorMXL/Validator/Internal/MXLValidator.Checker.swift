@@ -2,12 +2,12 @@
 
 extension MXLValidator {
 
-    // The conformance checker for a normalized part-wise score. Phase 11 of the
-    // pipeline guarantees the validator only ever sees a part-wise score, so this
-    // walks `MXLScorePartwise` directly and collects the `MXLValidator.Issue`
-    // values the schema cannot express and the parser does not enforce; only
-    // checks that are sound on conforming input are performed — see
-    // `MXLValidator.Issue` for the ones deliberately omitted.
+    // The conformance checker for a normalized part-wise score. Normalizing
+    // converts a time-wise score to part-wise, so the validator only ever sees
+    // part-wise scores. This walks `MXLScorePartwise` directly and collects the
+    // `MXLValidator.Issue` values the schema cannot express and the parser does
+    // not enforce; only checks that are sound on conforming input are performed
+    // — see `MXLValidator.Issue` for the ones deliberately omitted.
     internal struct Checker {
 
         // MARK: Internal Initializers
@@ -22,7 +22,7 @@ extension MXLValidator {
 
         private var divisionsSeen = false
         private var issues: [Issue] = []
-        private var openEndings: [Int: String] = [:]
+        private var openEndings: [(number: Int, measure: String)] = [] // oldest first
     }
 }
 
@@ -46,6 +46,8 @@ extension MXLValidator.Checker {
 
     // MARK: Private Instance Methods
 
+    // A stop or discontinue with an empty number, which the schema permits and
+    // old Finale exports write, closes the most recently started ending.
     private mutating func _checkEnding(_ ending: MXLEnding,
                                        in part: String,
                                        measure: String) {
@@ -54,8 +56,10 @@ extension MXLValidator.Checker {
         switch ending.kind {
         case .discontinue,
              .stop:
-            if openEndings[number] != nil {
-                openEndings[number] = nil
+            if let index = ending.number.isEmpty
+               ? openEndings.indices.last
+               : openEndings.firstIndex(where: { $0.number == number }) {
+                openEndings.remove(at: index)
             } else {
                 issues.append(.unmatchedEndingStop(number: number,
                                                    part: part,
@@ -63,7 +67,8 @@ extension MXLValidator.Checker {
             }
 
         case .start:
-            openEndings[number] = measure
+            openEndings.removeAll { $0.number == number }
+            openEndings.append((number, measure))
         }
     }
 
@@ -117,14 +122,14 @@ extension MXLValidator.Checker {
 
     private mutating func _checkPart(_ part: MXLScorePartwise.Part) {
         divisionsSeen = false
-        openEndings = [:]
+        openEndings = []
 
         for measure in part.measures {
             _checkMeasure(measure,
                           in: part.id)
         }
 
-        for (number, measure) in openEndings.sorted(by: { $0.value < $1.value }) {
+        for (number, measure) in openEndings {
             issues.append(.unmatchedEndingStart(number: number,
                                                 part: part.id,
                                                 measure: measure))

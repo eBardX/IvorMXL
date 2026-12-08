@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
 /// The group-name type describes the name or abbreviation of a part-group element. Formatting attributes in the
-/// group-name type are deprecated in Version 2.0 in favor of the new group-name-display and group-abbreviation-
-/// display elements.
+/// group-name type are deprecated in Version 2.0 in favor of the new group-name-display and
+/// group-abbreviation-display elements.
 ///
 /// Maps the MusicXML `<group-abbreviation>` and `<group-name>` elements.
 public struct MXLGroupName {
@@ -24,8 +24,8 @@ public struct MXLGroupName {
     // MARK: Public Instance Properties
 
     /// The group-name-text attribute group is used by the group-name and group-abbreviation elements. The print-style
-    /// and justify attribute groups are deprecated in MusicXML 2.0 in favor of the new group-name-display and group-
-    /// abbreviation-display elements.
+    /// and justify attribute groups are deprecated in MusicXML 2.0 in favor of the new group-name-display and
+    /// group-abbreviation-display elements.
     public let text: Text
 
     /// The value of this element.

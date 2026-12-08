@@ -65,15 +65,15 @@ public struct MXLFigure {
     /// Maps to a nested MusicXML `<figure-number>` element.
     public let number: MXLStyleText?
 
-    /// Values for the prefix element include plus and the accidental values sharp, flat, natural, double-sharp, flat-
-    /// flat, and sharp-sharp. The prefix element may contain additional values for symbols specific to particular
-    /// figured bass styles.
+    /// Values for the prefix element include plus and the accidental values sharp, flat, natural, double-sharp,
+    /// flat-flat, and sharp-sharp. The prefix element may contain additional values for symbols specific to
+    /// particular figured bass styles.
     ///
     /// Maps to a nested MusicXML `<prefix>` element.
     public let prefix: MXLStyleText?
 
-    /// Values for the suffix element include plus and the accidental values sharp, flat, natural, double-sharp, flat-
-    /// flat, and sharp-sharp. Suffixes include both symbols that come after the figure number and those that
+    /// Values for the suffix element include plus and the accidental values sharp, flat, natural, double-sharp,
+    /// flat-flat, and sharp-sharp. Suffixes include both symbols that come after the figure number and those that
     /// overstrike the figure number. The suffix values slash, back-slash, and vertical are used for slashed numbers
     /// indicating chromatic alteration. The orientation and display of the slash usually depends on the figure
     /// number. The suffix element may contain additional values for symbols specific to particular figured bass

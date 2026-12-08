@@ -482,7 +482,7 @@ extension MXLElementName {
 extension MXLElementName: StringRepresentable {
 }
 
-// MARK: - XML.Element
+// MARK: - XMLElement
 
 extension MXLElementName: XMLElement {
 }

@@ -7,9 +7,8 @@ extension MXLParser {
     ///
     /// A diagnostic never means the parser recovered from an error. Malformed
     /// input throws ``MXLParser/Error``; a diagnostic accompanies a document
-    /// that parsed successfully and describes a form that is accepted, but that
-    /// a caller may want to know about — a deprecated spelling passed through,
-    /// a construct the AST does not model, or a defaulted document version.
+    /// that parsed successfully and describes something a caller may want to
+    /// know about, such as a defaulted document version.
     public enum Diagnostic {
 
         /// The document carried no `version` attribute, so version `1.0` was
@@ -21,23 +20,23 @@ extension MXLParser {
         /// is the schema’s own default.
         case defaultedVersion
 
-        /// An attribute superseded by a later schema was accepted and passed
-        /// through unchanged. The associated value is the attribute name as it
-        /// appeared in the source.
+        /// An attribute superseded by a later schema. The associated value is
+        /// the attribute name.
         ///
-        /// The deprecated attribute spellings are `bezier-offset`,
-        /// `bezier-offset2`, `color`, `elevation`, `font-family`, `font-size`,
-        /// `font-style`, `font-weight`, `justify`, `pan`, `repeater`, and
-        /// `staff-spacing` — see `Design/MigrationTable.md` §4 for the elements each
-        /// applies to.
+        /// The parser does not currently report this case; it accepts
+        /// deprecated attributes without a diagnostic. They are
+        /// `bezier-offset`, `bezier-offset2`, `color`, `elevation`,
+        /// `font-family`, `font-size`, `font-style`, `font-weight`, `justify`,
+        /// `pan`, `repeater`, and `staff-spacing`, each only on certain
+        /// elements.
         case deprecatedAttribute(String)
 
-        /// An element superseded by a later schema was accepted and passed
-        /// through unchanged. The associated value is the element name as it
-        /// appeared in the source.
+        /// An element superseded by a later schema. The associated value is the
+        /// element name.
         ///
-        /// The deprecated element spellings are `directive` and `function` —
-        /// see `Design/MigrationTable.md` §4.
+        /// The parser does not currently report this case; it accepts the
+        /// deprecated elements, `directive` and `function`, without a
+        /// diagnostic.
         case deprecatedElement(String)
 
         /// A `<forward>` or `<backup>` element with a duration of 0 was
@@ -49,12 +48,18 @@ extension MXLParser {
         /// so dropping it changes no timing.
         case droppedZeroDuration(String)
 
-        /// An attribute present in the source is not modeled by the AST and
-        /// was dropped. The associated value is the attribute name.
+        /// An attribute that is not modeled by the AST. The associated value is
+        /// the attribute name.
+        ///
+        /// The parser does not currently report this case; it drops unmodeled
+        /// attributes without a diagnostic.
         case ignoredAttribute(String)
 
-        /// An element present in the source is not modeled by the AST and was
-        /// dropped. The associated value is the element name.
+        /// An element that is not modeled by the AST. The associated value is
+        /// the element name.
+        ///
+        /// The parser does not currently report this case; it drops unmodeled
+        /// elements without a diagnostic.
         case ignoredElement(String)
 
         /// The `version` attribute did not parse as a `M.m` version number, so

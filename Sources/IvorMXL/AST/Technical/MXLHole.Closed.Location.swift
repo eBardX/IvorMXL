@@ -2,8 +2,8 @@
 
 extension MXLHole.Closed {
 
-    /// The hole-closed-location type indicates which portion of the hole is filled in when the corresponding hole-
-    /// closed-value is half.
+    /// The hole-closed-location type indicates which portion of the hole is filled in when the corresponding
+    /// hole-closed-value is half.
     public enum Location {
 
         /// The bottom portion of the hole is filled in.

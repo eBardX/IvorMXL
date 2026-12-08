@@ -21,6 +21,9 @@ extension MXLParser {
 // MARK: - EnhancedError
 
 extension MXLParser.Error: EnhancedError {
+
+    // MARK: Public Instance Properties
+
     /// The error category identifying the source module.
     public var category: Category? {
         Category("IvorMXL")

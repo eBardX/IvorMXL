@@ -1,9 +1,9 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
 /// The listen and listening types, new in Version 4.0, specify different ways that a score following or machine
-/// listening application can interact with a performer. The listen type handles interactions that are specific to
-/// a note. If multiple child elements of the same type are present, they should have distinct player and/or time-
-/// only attributes.
+/// listening application can interact with a performer. The listen type handles interactions that are specific to a
+/// note. If multiple child elements of the same type are present, they should have distinct player and/or time-only
+/// attributes.
 ///
 /// Maps the MusicXML `<listen>` element.
 public struct MXLListen {

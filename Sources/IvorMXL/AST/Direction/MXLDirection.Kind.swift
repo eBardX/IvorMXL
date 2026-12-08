@@ -16,7 +16,7 @@ extension MXLDirection {
         /// - Parameter id:       The optional-unique-id attribute group allows an element to optionally specify an ID
         ///                       that is unique to the entire document. This attribute group is not used for a required
         ///                       id attribute, or for an id attribute that specifies an id reference.
-        /// - Parameter content:  One of the alternatives for DirectionType.
+        /// - Parameter content:  One of the alternatives for the direction-type element.
         public init(id: String? = nil,
                     content: Content) {
             self.content = content
@@ -25,7 +25,7 @@ extension MXLDirection {
 
         // MARK: Public Instance Properties
 
-        /// One of the alternatives for DirectionType.
+        /// One of the alternatives for the direction-type element.
         public let content: Content
 
         /// The optional-unique-id attribute group allows an element to optionally specify an ID that is unique to the

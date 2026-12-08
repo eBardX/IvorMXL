@@ -3,8 +3,8 @@
 extension MXLNumeral {
 
     /// The numeral-key type is used when the key for the numeral is different than the key specified by the key
-    /// signature. The numeral-fifths element specifies the key in the same way as the fifths element. The numeral-
-    /// mode element specifies the mode similar to the mode element, but with a restricted set of values
+    /// signature. The numeral-fifths element specifies the key in the same way as the fifths element. The
+    /// numeral-mode element specifies the mode similar to the mode element, but with a restricted set of values.
     ///
     /// Maps the MusicXML `<numeral-key>` element.
     public struct Key {

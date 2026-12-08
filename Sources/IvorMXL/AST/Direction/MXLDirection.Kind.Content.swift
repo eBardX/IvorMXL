@@ -2,7 +2,7 @@
 
 extension MXLDirection.Kind {
 
-    /// One of the alternatives for DirectionType.
+    /// One of the alternatives for the direction-type element.
     public enum Content {
         /// An accordion registration symbol.
         case accordionRegistration(MXLAccordionRegistration)

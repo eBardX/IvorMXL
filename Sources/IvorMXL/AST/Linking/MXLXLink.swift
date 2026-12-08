@@ -9,10 +9,10 @@ public struct MXLXLink {
     /// Creates a new `MXLXLink`.
     ///
     /// - Parameter href:     A URI reference to the linked resource.
-    /// - Parameter role:     A URI reference identifying a resource that describes the role of the linked resource.
-    /// - Parameter title:    A human-readable description of the linked resource or link.
-    /// - Parameter show:     Defaults to `replace`.
     /// - Parameter actuate:  Defaults to `onRequest`.
+    /// - Parameter role:     A URI reference identifying a resource that describes the role of the linked resource.
+    /// - Parameter show:     Defaults to `replace`.
+    /// - Parameter title:    A human-readable description of the linked resource or link.
     public init(href: String,
                 actuate: Actuate = .onRequest,
                 role: String? = nil,

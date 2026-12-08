@@ -382,14 +382,17 @@ func validate(instrumentSound: String?) -> (MXLDocument, [MXLValidator.Issue]) {
 }
 
 func validate(items: [MXLMusicItem]) -> (MXLDocument, [MXLValidator.Issue]) {
-    let measure = MXLScorePartwise.Part.Measure(number: "1",
-                                                items: items)
+    validate(measures: [MXLScorePartwise.Part.Measure(number: "1",
+                                                      items: items)])
+}
+
+func validate(measures: [MXLScorePartwise.Part.Measure]) -> (MXLDocument, [MXLValidator.Issue]) {
     let scorePart = MXLScorePart(id: "P1",
                                  name: MXLPartName(value: "Music",
                                                    text: MXLPartName.Text()))
     let score = MXLScorePartwise(partList: MXLPartList(items: [.scorePart(scorePart)]),
                                  parts: [MXLScorePartwise.Part(id: "P1",
-                                                               measures: [measure])])
+                                                               measures: measures)])
 
     return validate(score)
 }

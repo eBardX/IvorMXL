@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// Page margins are specified either for both even and odd pages, or via separate odd and even page number
-/// values. The type attribute is not needed when used as part of a print element. If omitted when the page-
-/// margins type is used in the defaults element, “both” is the default value.
+/// Page margins are specified either for both even and odd pages, or via separate odd and even page number values.
+/// The type attribute is not needed when used as part of a print element. If omitted when the page-margins type is
+/// used in the defaults element, “both” is the default value.
 ///
 /// Maps the MusicXML `<page-margins>` element.
 public struct MXLPageMargins {

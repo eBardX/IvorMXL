@@ -1,9 +1,9 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The degree type is used to add, alter, or subtract individual notes in the chord. The print-object attribute
-/// can be used to keep the degree from printing separately when it has already taken into account in the text
-/// attribute of the kind element. The degree-value and degree-type text attributes specify how the value and type
-/// of the degree should be displayed.
+/// The degree type is used to add, alter, or subtract individual notes in the chord. The print-object attribute can
+/// be used to keep the degree from printing separately when it has already been taken into account in the text
+/// attribute of the kind element. The degree-value and degree-type text attributes specify how the value and type of
+/// the degree should be displayed.
 ///
 /// A harmony of kind “other” can be spelled explicitly by using a series of degree elements together with a root.
 ///
@@ -15,7 +15,7 @@ public struct MXLDegree {
     /// Creates a new `MXLDegree`.
     ///
     /// - Parameter value:         The degree of the chord being added, altered, or subtracted (1 for the root, 3 for
-    ///                            third, etc.).
+    ///                            the third, etc.).
     /// - Parameter alter:         The chromatic alteration for this degree.
     /// - Parameter kind:          Whether this degree is an addition, alteration, or subtraction relative to the kind
     ///                            of the current chord.
@@ -49,7 +49,7 @@ public struct MXLDegree {
     /// Maps to the MusicXML `print-object` attribute.
     public let printsObject: Bool?
 
-    /// The degree of the chord being added, altered, or subtracted (1 for the root, 3 for third, etc.).
+    /// The degree of the chord being added, altered, or subtracted (1 for the root, 3 for the third, etc.).
     ///
     /// Maps to a nested MusicXML `<degree-value>` element.
     public let value: Value

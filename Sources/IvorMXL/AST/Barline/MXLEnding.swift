@@ -1,12 +1,12 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The ending type represents multiple (e.g. first and second) endings. Typically, the start type is associated
-/// with the left barline of the first measure in an ending. The stop and discontinue types are associated with
-/// the right barline of the last measure in an ending. Stop is used when the ending mark concludes with a
-/// downward jog, as is typical for first endings. Discontinue is used when there is no downward jog, as is
-/// typical for second endings that do not conclude a piece. The length of the jog can be specified using the end-
-/// length attribute. The text-x and text-y attributes are offsets that specify where the baseline of the start of
-/// the ending text appears, relative to the start of the ending line.
+/// The ending type represents multiple (e.g. first and second) endings. Typically, the start type is associated with
+/// the left barline of the first measure in an ending. The stop and discontinue types are associated with the right
+/// barline of the last measure in an ending. Stop is used when the ending mark concludes with a downward jog, as is
+/// typical for first endings. Discontinue is used when there is no downward jog, as is typical for second endings
+/// that do not conclude a piece. The length of the jog can be specified using the end-length attribute. The text-x
+/// and text-y attributes are offsets that specify where the baseline of the start of the ending text appears,
+/// relative to the start of the ending line.
 ///
 /// The number attribute indicates which times the ending is played, similar to the time-only attribute used by
 /// other elements. While this often represents the numeric values for what is under the ending line, it can also
@@ -108,15 +108,21 @@ public struct MXLEnding {
     /// For the following elements, the default-x value changes the origin relative to the start of the current
     /// measure:
     ///
-    /// - note - figured-bass - harmony - link - directive - measure-numbering - all descendants of the part-list
-    /// element - all children of the direction-type element
+    /// - note
+    /// - figured-bass
+    /// - harmony
+    /// - link
+    /// - directive
+    /// - measure-numbering
+    /// - all descendants of the part-list element
+    /// - all children of the direction-type element
     ///
     /// This origin is from the start of the entire measure, at either the left barline or the start of the system.
     ///
-    /// When the default-x attribute is used within a child element of the part-name-display, part-abbreviation-
-    /// display, group-name-display, or group-abbreviation-display elements, it changes the origin relative to the
-    /// start of the first measure on the system. These values are used when the current measure or a succeeding
-    /// measure starts a new system. The same change of origin is used for the group-symbol element.
+    /// When the default-x attribute is used within a child element of the part-name-display,
+    /// part-abbreviation-display, group-name-display, or group-abbreviation-display elements, it changes the origin
+    /// relative to the start of the first measure on the system. These values are used when the current measure or a
+    /// succeeding measure starts a new system. The same change of origin is used for the group-symbol element.
     ///
     /// For the note, figured-bass, and harmony elements, the default-x value is considered to have adjusted the
     /// musical position within the bar for its descendant elements.

@@ -32,7 +32,7 @@ extension MXLSmuflCodaGlyphName {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided string value is a valid representation for a `MXLSmuflCodaGlyphName`.
+    /// Returns a Boolean value indicating whether the given string value is a valid `MXLSmuflCodaGlyphName`.
     ///
     /// - Parameter stringValue:  The string value to check for validity.
     ///

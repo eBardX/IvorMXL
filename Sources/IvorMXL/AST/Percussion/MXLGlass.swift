@@ -22,7 +22,7 @@ public struct MXLGlass {
 
     // MARK: Public Instance Properties
 
-    /// Distinguishes different SMuFL glyphs for wind chimes in the Chimes pictograms range, including those made of
+    /// The name of a specific SMuFL wind chimes glyph from the Chimes pictograms range, which includes chimes made of
     /// materials other than glass.
     ///
     /// Maps to the MusicXML `smufl` attribute.

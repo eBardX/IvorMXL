@@ -2,7 +2,7 @@
 
 extension MXLMetronome.Note {
 
-    /// The metronome-tied indicates the presence of a tie within a metric relationship mark. As with the tied
+    /// The metronome-tied type indicates the presence of a tie within a metric relationship mark. As with the tied
     /// element, both the start and stop of the tie should be specified, in this case within separate metronome-note
     /// elements.
     ///

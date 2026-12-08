@@ -33,9 +33,9 @@ public struct MXLSlash {
 
     // MARK: Public Instance Properties
 
-    /// The slash group combines elements used for more complete specification of the slash and beat-repeat measure-
-    /// style elements. They have the same values as the type and dot elements, and define what the beat is for the
-    /// display of repetition marks. If not present, the beat is based on the current time signature.
+    /// The slash group combines elements used for more complete specification of the slash and beat-repeat
+    /// measure-style elements. They have the same values as the type and dot elements, and define what the beat is
+    /// for the display of repetition marks. If not present, the beat is based on the current time signature.
     public let content: MXLSlashContent?
 
     /// Whether this element marks the start or the stop of the slash notation style.

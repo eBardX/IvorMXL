@@ -21,7 +21,7 @@ interpreting the music.
 
 ### The pipeline
 
-Everything flows through a small, explicit pipeline of four value types, each a
+Everything flows through a small, explicit pipeline of four types, each a
 `Sendable` value type with a no-argument initializer:
 
  Stage     | Type              | Input → Output

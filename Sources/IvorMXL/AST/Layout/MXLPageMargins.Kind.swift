@@ -2,7 +2,7 @@
 
 extension MXLPageMargins {
 
-    /// The margin-type type specifies whether margins apply to even page, odd pages, or both.
+    /// The margin-type type specifies whether margins apply to even pages, odd pages, or both.
     public enum Kind {
 
         /// The margins apply to both even and odd pages.

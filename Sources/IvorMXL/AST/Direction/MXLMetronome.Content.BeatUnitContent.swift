@@ -2,7 +2,7 @@
 
 extension MXLMetronome.Content {
 
-    /// One of the alternatives for Content.
+    /// One of the alternatives for the second half of a beat-unit metronome mark.
     public enum BeatUnitContent {
         /// The `beat-unit` alternative.
         case beatUnit(_ beatUnit: MXLBeatUnit, tied: [MXLMetronome.BeatUnitTied])

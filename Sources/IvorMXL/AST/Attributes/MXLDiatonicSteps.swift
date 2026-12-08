@@ -13,6 +13,8 @@ public struct MXLDiatonicSteps {
 
     /// Creates a new `MXLDiatonicSteps` with the provided integer value.
     ///
+    /// This initializer never returns `nil`; it is failable only to satisfy `IntRepresentable`.
+    ///
     /// - Parameter intValue:  The number of diatonic pitch steps needed to go from a written to a sounding pitch.
     public init?(intValue: Int) {
         self.intValue = intValue

@@ -21,6 +21,8 @@ extension MXLValidator {
 
 extension MXLValidator.Error: EnhancedError {
 
+    // MARK: Public Instance Properties
+
     /// The error category identifying the source module.
     public var category: Category? {
         Category("IvorMXL")

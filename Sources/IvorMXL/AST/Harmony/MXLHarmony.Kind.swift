@@ -3,8 +3,8 @@
 extension MXLHarmony {
 
     /// The harmony-type type differentiates different types of harmonies when alternate harmonies are possible.
-    /// Explicit harmonies have all note present in the music; implied have some notes missing but implied;
-    /// alternate represents alternate analyses.
+    /// Explicit harmonies have all notes present in the music; implied have some notes missing but implied; alternate
+    /// represents alternate analyses.
     public enum Kind {
 
         /// An alternate analysis of the harmony.

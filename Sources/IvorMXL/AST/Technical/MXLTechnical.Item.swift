@@ -18,8 +18,8 @@ extension MXLTechnical {
         /// The double-tongue element represents the double tongue symbol (two dots arranged horizontally).
         case doubleTongue(position: MXLPosition, font: MXLFont, color: MXLColor?, placement: MXLAboveBelow?)
 
-        /// The down-bow element represents the symbol that is used both for down-bowing on bowed instruments, and down-
-        /// stroke on plucked instruments.
+        /// The down-bow element represents the symbol that is used both for down-bowing on bowed instruments, and
+        /// down-stroke on plucked instruments.
         case downBow(position: MXLPosition, font: MXLFont, color: MXLColor?, placement: MXLAboveBelow?)
 
         /// The fingering element represents fingering for an individual note, typically indicated 1, 2, 3, 4, 5.

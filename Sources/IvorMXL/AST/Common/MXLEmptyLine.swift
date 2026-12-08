@@ -40,8 +40,8 @@ public struct MXLEmptyLine {
     // MARK: Public Instance Properties
 
     /// The dashed-formatting entity represents the length of dashes and spaces in a dashed line. Both the dash-length
-    /// and space-length attributes are represented in tenths. These attributes are ignored if the corresponding line-
-    /// type attribute is not dashed.
+    /// and space-length attributes are represented in tenths. These attributes are ignored if the corresponding
+    /// line-type attribute is not dashed.
     public let dashedFormatting: MXLDashedFormatting
 
     /// The line-type attribute distinguishes between solid, dashed, dotted, and wavy lines.

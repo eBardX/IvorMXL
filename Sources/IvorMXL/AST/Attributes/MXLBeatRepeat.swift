@@ -43,9 +43,9 @@ public struct MXLBeatRepeat {
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop
 
-    /// The slash group combines elements used for more complete specification of the slash and beat-repeat measure-
-    /// style elements. They have the same values as the type and dot elements, and define what the beat is for the
-    /// display of repetition marks. If not present, the beat is based on the current time signature.
+    /// The slash group combines elements used for more complete specification of the slash and beat-repeat
+    /// measure-style elements. They have the same values as the type and dot elements, and define what the beat is
+    /// for the display of repetition marks. If not present, the beat is based on the current time signature.
     public let slashContent: MXLSlashContent?
 
     /// The number of slashes to use in the symbol. `1` if not specified.

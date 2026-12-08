@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The dashed-formatting entity represents the length of dashes and spaces in a dashed line. Both the dash-length
-/// and space-length attributes are represented in tenths. These attributes are ignored if the corresponding line-
-/// type attribute is not dashed.
+/// The dashed-formatting entity represents the length of dashes and spaces in a dashed line. Both the dash-length and
+/// space-length attributes are represented in tenths. These attributes are ignored if the corresponding line-type
+/// attribute is not dashed.
 public struct MXLDashedFormatting {
 
     // MARK: Public Initializers

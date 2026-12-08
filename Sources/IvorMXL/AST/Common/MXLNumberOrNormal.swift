@@ -1,7 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The number-or-normal values can be either a decimal number or the string “normal”. This is used by the line-
-/// height and letter-spacing attributes.
+/// The number-or-normal values can be either a decimal number or the string “normal”. This is used by the line-height
+/// and letter-spacing attributes.
 public enum MXLNumberOrNormal {
 
     /// The `normal` value.

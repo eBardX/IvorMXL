@@ -1,8 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// Identification contains basic metadata about the score. It includes information that may apply at a score-
-/// wide, movement-wide, or part-wide level. The creator, rights, source, and relation elements are based on
-/// Dublin Core.
+/// Identification contains basic metadata about the score. It includes information that may apply at a score-wide,
+/// movement-wide, or part-wide level. The creator, rights, source, and relation elements are based on Dublin Core.
 ///
 /// Maps the MusicXML `<identification>` element.
 public struct MXLIdentification {

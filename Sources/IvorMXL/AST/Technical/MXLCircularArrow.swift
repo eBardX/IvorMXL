@@ -6,7 +6,7 @@
 /// Maps the MusicXML `<circular-arrow>` element.
 public enum MXLCircularArrow {
 
-    /// The circular arrow points anticlockwise.
+    /// The circular arrow points counterclockwise.
     case anticlockwise
 
     /// The circular arrow points clockwise.

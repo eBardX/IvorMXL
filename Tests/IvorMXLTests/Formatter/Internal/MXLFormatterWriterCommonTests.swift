@@ -35,6 +35,13 @@ extension MXLFormatterWriterCommonTests {
     }
 
     @Test
+    func formatIntegralDecimal_fallsBackWhenTooLargeForInt() {
+        let writer = MXLFormatter.Writer()
+
+        #expect(writer.formatIntegralDecimal(1e20) == writer.formatDecimal(1e20))
+    }
+
+    @Test
     func formatIntegralDecimal_writesWholeNumbersWithoutAFraction() {
         let writer = MXLFormatter.Writer()
 

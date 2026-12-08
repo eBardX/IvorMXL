@@ -37,7 +37,7 @@ public struct MXLPartLink {
     /// Maps to nested MusicXML `<group-link>` elements.
     public let groupLink: [String]
 
-    /// Identifies the instruments used in the linked document.
+    /// The instruments used in the linked document.
     ///
     /// Maps to nested MusicXML `<instrument-link>` elements.
     public let instrumentLink: [MXLInstrumentLink]

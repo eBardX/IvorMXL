@@ -59,13 +59,18 @@ three. Most documents are a part-wise ``MXLScorePartwise``. An MXL
 bare `container.xml` is rejected as an unexpected root element.
 
 ``MXLParser/Diagnostic`` reports things the parser accepted but had to adjust
-or work around — a `version` attribute it had to default or repair
-(`defaultedVersion`, `malformedVersion(_:)`), an element or attribute the
-schema deprecated (`deprecatedElement(_:)`, `deprecatedAttribute(_:)`), or one
-it did not recognize and skipped (`ignoredElement(_:)`,
-`ignoredAttribute(_:)`), or a zero-length `<forward>` or `<backup>` it dropped
-(`droppedZeroDuration(_:)`). Diagnostics are always returned, never thrown; each
-has a human-readable `message`:
+or work around: a `version` attribute it had to default or repair
+(`defaultedVersion`, `malformedVersion(_:)`), or a zero-length `<forward>` or
+`<backup>` it dropped (`droppedZeroDuration(_:)`). Diagnostics are always
+returned, never thrown.
+
+The parser silently skips elements and attributes that the AST does not model,
+and accepts deprecated ones. The `ignoredElement(_:)`, `ignoredAttribute(_:)`,
+`deprecatedElement(_:)`, and `deprecatedAttribute(_:)` cases are declared but
+not currently reported, so an empty diagnostics array does not mean that
+nothing was dropped.
+
+Each diagnostic has a human-readable `message`:
 
 ```swift
 for diagnostic in diagnostics {
@@ -103,12 +108,13 @@ for change in changes {
 ``MXLDocument/Version`` lists all six supported versions (1.0 through 4.0);
 `.current` is the migration target. A part-wise score enters an ordered chain
 of per-version passes at its declared version and is stamped with the current
-version on the way out. The passes are **derived by diffing the six vendored
-schemas** rather than written from memory — the 1.0 and 1.1 DTDs and the 2.0–4.0
-XSDs — and applied as an additive record of deprecations. Each
+version on the way out. The passes are **derived from the differences between the
+six published schemas** — the 1.0 and 1.1 DTDs and the 2.0–4.0 XSDs — and
+applied as an additive record of deprecations. Each
 ``MXLNormalizer/Change`` case names what moved: `upgradedVersion(_:_:)`,
 `renamedElement(_:_:)`, `replacedConstruct(_:_:)`, `suppliedDefault(_:_:)`, and
-`convertedToPartwise`.
+`convertedToPartwise`. The normalizer does not currently emit
+`renamedElement(_:_:)` or `suppliedDefault(_:_:)`.
 
 A **time-wise score is converted to part-wise** as its first migration step —
 the two encodings are isomorphic in musical content — so a normalized document
@@ -153,15 +159,16 @@ if issues.isEmpty {
   `isValidated == true` — the prerequisite for formatting.
 
 A time-wise score is validated in its part-wise encoding. The
-``MXLValidator/Issue`` catalogue covers the
+``MXLValidator/Issue`` catalog covers the
 cross-references the schema cannot express on its own: a `<part>` whose `id`
 names no `<score-part>` (`danglingPartID(_:)`), a `<score-part>` no `<part>`
 realizes (`unusedScorePart(_:)`), a durational element before the first
 `<divisions>` (`durationBeforeDivisions(part:measure:)`), an `<ending>` start
 with no stop (`unmatchedEndingStart(number:part:measure:)`) or a stop with no
-start (`unmatchedEndingStop(number:part:measure:)`), an unbalanced
-`<part-group>` (`unbalancedPartGroup(number:)`), and an `<instrument-sound>`
-that is not one of the 894 standard sounds defined by MusicXML 4.0
+start (`unmatchedEndingStop(number:part:measure:)`) — a stop with an empty number
+closes the most recently started ending — an unbalanced `<part-group>`
+(`unbalancedPartGroup(number:)`), and an `<instrument-sound>` that is not one of
+the 894 standard sounds defined by MusicXML 4.0
 (`unknownInstrumentSound(_:)`).
 
 ## Formatting
@@ -182,9 +189,17 @@ let mxl = try MXLFormatter().format(validated, compressed: true)
   ``MXLFormatter/Error/unsupportedTimewise`` — but since the normalizer converts
   time-wise to part-wise, a normally-processed document never hits that case.
 
-Because the AST is lossless, `parse → normalize → validate → format` reproduces
-the original document (modulo the version migration the normalizer applies and
-settled whitespace canonicalization).
+A round trip through `parse → normalize → validate → format` preserves the
+musical content that the AST models, but it does not reproduce the original file
+byte for byte:
+
+- Elements and attributes that the AST does not model are dropped, as are XML
+  comments and zero-length `<forward>` and `<backup>` elements.
+- Layout is canonicalized: whitespace and the spelling of numbers may change,
+  some default attributes are written out explicitly, and the formatter supplies
+  its own XML declaration and document type.
+- The normalizer upgrades the version, replaces some deprecated constructs, and
+  converts a time-wise score to part-wise.
 
 ## The AST model
 
@@ -201,9 +216,9 @@ MXLDocument
 ```
 
 ``MXLDocument/Content`` is an enum over the three MusicXML document elements
-(`opus`, `scorePartwise`, `scoreTimewise`). The AST is
-lossless — it records exactly what was written so it can round-trip through
-``MXLFormatter`` — and every leaf value is wrapped in a small validating type.
+(`opus`, `scorePartwise`, `scoreTimewise`). The AST records
+the MusicXML constructs it models as written, so that ``MXLFormatter`` can write
+them back, and every leaf value is wrapped in a small validating type.
 All AST types are `Equatable`, `Hashable`, and `Sendable`.
 
 ``MXLDocument`` equality and hashing compare `content` only; the

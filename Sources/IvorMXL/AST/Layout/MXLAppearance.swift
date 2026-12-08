@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The appearance type controls general graphical settings for the music’s final form appearance on a printed
-/// page of display. This includes support for line widths, definitions for note sizes, and standard distances
-/// between notation elements, plus an extension element for other aspects of appearance.
+/// The appearance type controls general graphical settings for the music’s final form appearance on a printed page or
+/// display. This includes support for line widths, definitions for note sizes, and standard distances between
+/// notation elements, plus an extension element for other aspects of appearance.
 ///
 /// Maps the MusicXML `<appearance>` element.
 public struct MXLAppearance {

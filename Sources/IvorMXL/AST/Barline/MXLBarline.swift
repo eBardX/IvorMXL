@@ -90,14 +90,14 @@ public struct MXLBarline {
     /// Maps to a nested MusicXML `<coda>` element.
     public let coda: MXLCoda?
 
-    /// Used the same way as the coda attribute of the sound element, to name and distinguish forward jumps to a coda
-    /// sign for playback.
+    /// The name of a coda sign, used in playback to distinguish forward jumps. Works like the coda attribute of the
+    /// sound element.
     ///
     /// Maps to the MusicXML `coda` attribute.
     public let codaAttribute: String?
 
-    /// Used the same way as the divisions attribute of the sound element, to indicate the number of divisions per
-    /// quarter note for playback when this barline contains a segno or coda child element.
+    /// The number of divisions per quarter note, used in playback when this barline contains a segno or coda child
+    /// element. Works like the divisions attribute of the sound element.
     ///
     /// Maps to the MusicXML `divisions` attribute.
     public let divisions: MXLDivisions?
@@ -146,8 +146,8 @@ public struct MXLBarline {
     /// Maps to a nested MusicXML `<segno>` element.
     public let segno: MXLSegno?
 
-    /// Used the same way as the segno attribute of the sound element, to name and distinguish forward jumps to a
-    /// segno sign for playback.
+    /// The name of a segno sign, used in playback to distinguish forward jumps. Works like the segno attribute of the
+    /// sound element.
     ///
     /// Maps to the MusicXML `segno` attribute.
     public let segnoAttribute: String?

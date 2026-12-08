@@ -38,7 +38,7 @@ public struct MXLBend {
     ///                        trill-sound attribute group. Here the beats element refers to the number of discrete
     ///                        elements (like MIDI pitch bends) used to represent a continuous bend or slide. The
     ///                        first-beat indicates the percentage of the duration for starting a bend; the last-beat
-    ///                        the percentage for ending it. The default choices are:
+    ///                        the percentage for ending it.
     public init(alter: MXLSemitones,
                 content: Content? = nil,
                 withBar: MXLPlacementText? = nil,
@@ -91,15 +91,21 @@ public struct MXLBend {
     /// For the following elements, the default-x value changes the origin relative to the start of the current
     /// measure:
     ///
-    /// - note - figured-bass - harmony - link - directive - measure-numbering - all descendants of the part-list
-    /// element - all children of the direction-type element
+    /// - note
+    /// - figured-bass
+    /// - harmony
+    /// - link
+    /// - directive
+    /// - measure-numbering
+    /// - all descendants of the part-list element
+    /// - all children of the direction-type element
     ///
     /// This origin is from the start of the entire measure, at either the left barline or the start of the system.
     ///
-    /// When the default-x attribute is used within a child element of the part-name-display, part-abbreviation-
-    /// display, group-name-display, or group-abbreviation-display elements, it changes the origin relative to the
-    /// start of the first measure on the system. These values are used when the current measure or a succeeding
-    /// measure starts a new system. The same change of origin is used for the group-symbol element.
+    /// When the default-x attribute is used within a child element of the part-name-display,
+    /// part-abbreviation-display, group-name-display, or group-abbreviation-display elements, it changes the origin
+    /// relative to the start of the first measure on the system. These values are used when the current measure or a
+    /// succeeding measure starts a new system. The same change of origin is used for the group-symbol element.
     ///
     /// For the note, figured-bass, and harmony elements, the default-x value is considered to have adjusted the
     /// musical position within the bar for its descendant elements.
@@ -124,8 +130,8 @@ public struct MXLBend {
     /// local tenths of a staff resized by the staff-size element.
     public let position: MXLPosition
 
-    /// Distinguishes between the angled bend symbols commonly used in standard notation and the curved bend symbols
-    /// commonly used in both tablature and standard notation.
+    /// The shape of the bend symbol: angled, as commonly used in standard notation, or curved, as commonly used in
+    /// both tablature and standard notation.
     ///
     /// Maps to the MusicXML `shape` attribute.
     public let shape: Shape?
@@ -135,7 +141,10 @@ public struct MXLBend {
     /// continuous bend or slide. The first-beat indicates the percentage of the duration for starting a bend; the
     /// last-beat the percentage for ending it. The default choices are:
     ///
-    /// accelerate = “no” beats = “4” first-beat = “25” last-beat = “75”
+    /// - accelerate = “no”
+    /// - beats = “4”
+    /// - first-beat = “25”
+    /// - last-beat = “75”
     public let sound: MXLBendSound
 
     /// The with-bar element indicates that the bend is to be done at the bridge with a whammy or vibrato bar. The

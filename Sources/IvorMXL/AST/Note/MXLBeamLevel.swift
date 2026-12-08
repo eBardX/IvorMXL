@@ -23,7 +23,7 @@ public struct MXLBeamLevel {
 
     // MARK: Public Instance Properties
 
-    /// Identifies concurrent beams in a beam group, from 1 to 8.
+    /// The level of a beam, from 1 to 8, which identifies concurrent beams in a beam group.
     public let uintValue: UInt
 }
 
@@ -33,7 +33,7 @@ extension MXLBeamLevel {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided unsigned integer value is a valid representation for a `MXLBeamLevel`.
+    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid `MXLBeamLevel`.
     ///
     /// - Parameter uintValue:  The unsigned integer value to check for validity.
     ///

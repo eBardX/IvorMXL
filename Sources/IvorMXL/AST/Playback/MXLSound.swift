@@ -31,20 +31,20 @@
 /// If the sound element applies only particular times through a repeat, the time-only attribute indicates which
 /// times to apply the sound element.
 ///
-/// Pizzicato in a sound element effects all following notes. Yes indicates pizzicato, no indicates arco.
+/// Pizzicato in a sound element affects all following notes. Yes indicates pizzicato, no indicates arco.
 ///
-/// The pan and elevation attributes are deprecated in Version 2.0. The pan and elevation elements in the midi-
-/// instrument element should be used instead. The meaning of the pan and elevation attributes is the same as for
-/// the pan and elevation elements. If both are present, the mid-instrument elements take priority.
+/// The pan and elevation attributes are deprecated in Version 2.0. The pan and elevation elements in the
+/// midi-instrument element should be used instead. The meaning of the pan and elevation attributes is the same as for
+/// the pan and elevation elements. If both are present, the midi-instrument elements take priority.
 ///
-/// The damper-pedal, soft-pedal, and sostenuto-pedal attributes effect playback of the three common piano pedals
-/// and their MIDI controller equivalents. The yes value indicates the pedal is depressed; no indicates the pedal
-/// is released. A numeric value from 0 to 100 may also be used for half pedaling. This value is the percentage
-/// that the pedal is depressed. A value of 0 is equivalent to no, and a value of 100 is equivalent to yes.
+/// The damper-pedal, soft-pedal, and sostenuto-pedal attributes affect playback of the three common piano pedals and
+/// their MIDI controller equivalents. The yes value indicates the pedal is depressed; no indicates the pedal is
+/// released. A numeric value from 0 to 100 may also be used for half pedaling. This value is the percentage that the
+/// pedal is depressed. A value of 0 is equivalent to no, and a value of 100 is equivalent to yes.
 ///
-/// Instrument changes, MIDI devices, MIDI instruments, and playback techniques are changed using the instrument-
-/// change, midi-device, midi-instrument, and play elements. When there are multiple instances of these elements,
-/// they should be grouped together by instrument using the id attribute values.
+/// Instrument changes, MIDI devices, MIDI instruments, and playback techniques are changed using the
+/// instrument-change, midi-device, midi-instrument, and play elements. When there are multiple instances of these
+/// elements, they should be grouped together by instrument using the id attribute values.
 ///
 /// The offset element is used to indicate that the sound takes place offset from the current score position. If
 /// the sound element is a child of a direction element, the sound offset element overrides the direction offset
@@ -148,17 +148,17 @@ public struct MXLSound {
 
     // MARK: Public Instance Properties
 
-    /// Names a coda sign for a forward jump, used to distinguish between multiple jumps.
+    /// The name of a coda sign for a forward jump, used to distinguish between multiple jumps.
     ///
     /// Maps to the MusicXML `coda` attribute.
     public let coda: String?
 
-    /// Names the segno sign to jump back to, used to distinguish between multiple jumps.
+    /// The name of the segno sign to jump back to, used to distinguish between multiple jumps.
     ///
     /// Maps to the MusicXML `dalsegno` attribute.
     public let dalsegno: String?
 
-    /// Controls playback of the damper pedal. A numeric value from 0 to 100 may be used for half pedaling.
+    /// The state of the damper pedal during playback. A numeric value from 0 to 100 may be used for half pedaling.
     ///
     /// Maps to the MusicXML `damper-pedal` attribute.
     public let damperPedal: MXLYesNoNumber?
@@ -179,8 +179,8 @@ public struct MXLSound {
     /// Maps to the MusicXML `elevation` attribute.
     public let elevation: MXLRotationDegrees?
 
-    /// Follows the final note or rest in a movement with a da capo or dal segno direction. If numeric, represents
-    /// the actual duration of the final note or rest.
+    /// The fine marking, which follows the final note or rest in a movement with a da capo or dal segno direction. A
+    /// numeric value gives the actual duration of that note or rest.
     ///
     /// Maps to the MusicXML `fine` attribute.
     public let fine: String?
@@ -222,17 +222,17 @@ public struct MXLSound {
     /// Maps to the MusicXML `pan` attribute.
     public let pan: MXLRotationDegrees?
 
-    /// Names a segno sign for a backward jump, used to distinguish between multiple jumps.
+    /// The name of a segno sign for a backward jump, used to distinguish between multiple jumps.
     ///
     /// Maps to the MusicXML `segno` attribute.
     public let segno: String?
 
-    /// Controls playback of the soft pedal. A numeric value from 0 to 100 may be used for half pedaling.
+    /// The state of the soft pedal during playback. A numeric value from 0 to 100 may be used for half pedaling.
     ///
     /// Maps to the MusicXML `soft-pedal` attribute.
     public let softPedal: MXLYesNoNumber?
 
-    /// Controls playback of the sostenuto pedal. A numeric value from 0 to 100 may be used for half pedaling.
+    /// The state of the sostenuto pedal during playback. A numeric value from 0 to 100 may be used for half pedaling.
     ///
     /// Maps to the MusicXML `sostenuto-pedal` attribute.
     public let sostenutoPedal: MXLYesNoNumber?
@@ -253,7 +253,7 @@ public struct MXLSound {
     /// Maps to the MusicXML `time-only` attribute.
     public let timeOnly: MXLTimeOnly?
 
-    /// Names the coda sign to jump forward to, used to distinguish between multiple jumps.
+    /// The name of the coda sign to jump forward to, used to distinguish between multiple jumps.
     ///
     /// Maps to the MusicXML `tocoda` attribute.
     public let tocoda: String?

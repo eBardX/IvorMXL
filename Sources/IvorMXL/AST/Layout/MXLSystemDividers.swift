@@ -26,12 +26,12 @@ public struct MXLSystemDividers {
 
     // MARK: Public Instance Properties
 
-    /// Controls the divider on the left side of the page.
+    /// The divider on the left side of the page.
     ///
     /// Maps to a nested MusicXML `<left-divider>` element.
     public let leftDivider: MXLEmptyPrintObjectStyleAlign
 
-    /// Controls the divider on the right side of the page.
+    /// The divider on the right side of the page.
     ///
     /// Maps to a nested MusicXML `<right-divider>` element.
     public let rightDivider: MXLEmptyPrintObjectStyleAlign

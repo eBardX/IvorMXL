@@ -1,8 +1,8 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// The other-placement-text type represents a text element with print-style, placement, and smufl attribute
-/// groups. This type is used by MusicXML notation extension elements to allow specification of specific SMuFL
-/// glyphs without needed to add every glyph as a MusicXML element.
+/// The other-placement-text type represents a text element with print-style, placement, and smufl attribute groups.
+/// This type is used by MusicXML notation extension elements to allow specification of specific SMuFL glyphs without
+/// needing to add every glyph as a MusicXML element.
 ///
 /// Maps the MusicXML `<other-articulation>`, `<other-ornament>`, and `<other-technical>` elements.
 public struct MXLOtherPlacementText {

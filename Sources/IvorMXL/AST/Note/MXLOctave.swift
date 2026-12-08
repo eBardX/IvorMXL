@@ -33,7 +33,7 @@ extension MXLOctave {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided unsigned integer value is a valid representation for a `MXLOctave`.
+    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid `MXLOctave`.
     ///
     /// - Parameter uintValue:  The unsigned integer value to check for validity.
     ///

@@ -5,8 +5,8 @@ extension MXLNormalizer {
     /// A change applied when normalizing an ``MXLDocument`` to the most recent
     /// supported MusicXML version.
     ///
-    /// The cases are declared here in full; the normalizer does not emit any of
-    /// them yet.
+    /// The normalizer does not currently emit ``renamedElement(_:_:)`` or
+    /// ``suppliedDefault(_:_:)``.
     public enum Change {
 
         /// A time-wise score was converted to its part-wise encoding.
@@ -15,10 +15,8 @@ extension MXLNormalizer {
         /// An element was renamed by a later schema. The first associated value
         /// is the original element name; the second is the replacement.
         ///
-        /// No element was ever renamed or removed across the five version steps
-        /// covered by `Design/MigrationTable.md`, so this case has no caller from the
-        /// schema record alone. It is declared for a future schema that does
-        /// rename one.
+        /// No element was renamed or removed between MusicXML 1.0 and 4.0, so the normalizer never reports this case.
+        /// It is declared for a future schema that does rename one.
         case renamedElement(String, String)
 
         /// A deprecated construct was replaced with its modern equivalent. The

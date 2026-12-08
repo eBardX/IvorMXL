@@ -89,7 +89,7 @@ public struct MXLScorePart {
     /// Maps to a nested MusicXML `<score-instrument>` element.
     public let instrument: [MXLScoreInstrument]
 
-    /// Links this score-part to MusicXML documents that contain parts data.
+    /// The links to MusicXML documents that contain the data for this part.
     ///
     /// Maps to a nested MusicXML `<part-link>` element.
     public let link: [MXLPartLink]

@@ -54,7 +54,7 @@ public struct MXLGrouping {
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopSingle
 
-    /// Distinguishes what hierarchy this grouping element belongs to.
+    /// The hierarchy that this grouping element belongs to.
     ///
     /// Maps to the MusicXML `member-of` attribute.
     public let memberOf: String?

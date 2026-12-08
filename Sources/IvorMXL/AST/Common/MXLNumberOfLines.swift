@@ -31,7 +31,7 @@ extension MXLNumberOfLines {
 
     // MARK: Public Type Methods
 
-    /// Determines if the provided unsigned integer value is a valid representation for a `MXLNumberOfLines`.
+    /// Returns a Boolean value indicating whether the given unsigned integer value is a valid `MXLNumberOfLines`.
     ///
     /// - Parameter uintValue:  The unsigned integer value to check for validity.
     ///

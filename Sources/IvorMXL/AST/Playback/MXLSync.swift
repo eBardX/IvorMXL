@@ -43,12 +43,12 @@ public struct MXLSync {
     /// Maps to the MusicXML `latency` attribute.
     public let latency: MXLMilliseconds?
 
-    /// Restricts the element to apply to a single player.
+    /// The only player to which the element applies.
     ///
     /// Maps to the MusicXML `player` attribute.
     public let player: String?
 
-    /// Restricts the element to apply to a specific set of times through a repeated section.
+    /// The times through a repeated section when the element applies.
     ///
     /// Maps to the MusicXML `time-only` attribute.
     public let timeOnly: MXLTimeOnly?

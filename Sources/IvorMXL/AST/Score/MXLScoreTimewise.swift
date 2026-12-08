@@ -11,7 +11,7 @@ public struct MXLScoreTimewise {
 
     /// Creates a new `MXLScoreTimewise`.
     ///
-    /// - Parameter version:         The document-attributes attribute group used to specify the attributes for an
+    /// - Parameter version:         The document-attributes attribute group is used to specify the attributes for an
     ///                              entire MusicXML document. Defaults to `1.0` if not specified.
     /// - Parameter work:            The work that identifies the piece, optionally including its number and title.
     /// - Parameter movementNumber:  The movement-number element specifies the number of a movement.
