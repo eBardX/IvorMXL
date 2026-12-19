@@ -87,7 +87,7 @@ extension MXLParserAttributesTests {
         #expect(MXLParser.parseClefSign("jianpu") == .jianpu)
         #expect(MXLParser.parseClefSign("none") == .invisible)
         #expect(MXLParser.parseClefSign("percussion") == .percussion)
-        #expect(MXLParser.parseClefSign("TAB") == .tAB)
+        #expect(MXLParser.parseClefSign("TAB") == .tab)
     }
 
     @Test

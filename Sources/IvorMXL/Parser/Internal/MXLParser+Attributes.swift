@@ -106,7 +106,7 @@ extension MXLParser {
             .percussion
 
         case "TAB":
-            .tAB
+            .tab
 
         default:
             nil

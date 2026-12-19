@@ -31,7 +31,7 @@ extension MXLClef {
         case percussion
 
         /// A tablature (TAB) sign.
-        case tAB
+        case tab
     }
 }
 

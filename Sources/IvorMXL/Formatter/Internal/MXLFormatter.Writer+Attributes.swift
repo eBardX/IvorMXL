@@ -586,7 +586,7 @@ extension MXLFormatter.Writer {
         case .percussion:
             "percussion"
 
-        case .tAB:
+        case .tab:
             "TAB"
         }
     }

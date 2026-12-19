@@ -12,12 +12,12 @@ extension MXLClefSignTests {
     @Test
     func equality() {
         #expect(MXLClef.Sign.g == .g)
-        #expect(MXLClef.Sign.tAB == .tAB)
+        #expect(MXLClef.Sign.tab == .tab)
     }
 
     @Test
     func hashable() {
-        let values: Set<MXLClef.Sign> = [.c, .c, .f, .g, .invisible, .jianpu, .percussion, .tAB]
+        let values: Set<MXLClef.Sign> = [.c, .c, .f, .g, .invisible, .jianpu, .percussion, .tab]
 
         #expect(values.count == 7)
     }
