@@ -11,7 +11,8 @@ public struct MXLWavyLine {
 
     /// Creates a new `MXLWavyLine`.
     ///
-    /// - Parameter kind:        Whether this element marks the start, stop, or continuation of the wavy line.
+    /// - Parameter kind:        The part of the wavy line that this element marks: the start, the stop, or a
+    ///                          continuation.
     /// - Parameter number:      Distinguishes this wavy line from other wavy lines that might be active at the same
     ///                          time.
     /// - Parameter smufl:       The SMuFL canonical glyph name used to specify a particular wavy line character.
@@ -43,7 +44,7 @@ public struct MXLWavyLine {
     /// The color attribute group indicates the color of an element.
     public let color: MXLColor?
 
-    /// Whether this element marks the start, stop, or continuation of the wavy line.
+    /// The part of the wavy line that this element marks: the start, the stop, or a continuation.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopContinue

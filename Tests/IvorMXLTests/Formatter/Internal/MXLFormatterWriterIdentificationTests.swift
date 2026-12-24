@@ -10,6 +10,42 @@ struct MXLFormatterWriterIdentificationTests {
 
 extension MXLFormatterWriterIdentificationTests {
     @Test
+    func writeCredit_keepsGroupLinksWithTheirContent() throws {
+        let words = try MXLParser.parseFormattedTextID(node("<credit-words>a</credit-words>"))
+        let link = try MXLParser.parseLink(node(#"<link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="b.xml"/>"#))
+        let bookmark = try MXLParser.parseBookmark(node(#"<bookmark id="b2"/>"#))
+        let group = MXLCredit.Content.AlternativeGroup(link: [link],
+                                                       bookmark: [bookmark],
+                                                       content: .creditWords(words))
+
+        let written = writtenNode(in: .credit) {
+            $0.writeCreditContent(.alternative(content: .creditWords(words),
+                                               group: [group]))
+        }
+
+        #expect(written.children?.map(\.element) == [.creditWords, .link, .bookmark, .creditWords])
+    }
+
+    @Test
+    func writeCredit_keepsImage() throws {
+        try expectFaithfulRoundTrip(#"""
+            <credit id="c1" page="2"><credit-type>logo</credit-type><credit-image source="a.png" type="image/png" height="10"
+            width="20" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" halign="right" valign="top"/></credit>
+            """#,
+                                    MXLParser.parseCredit) { $0.writeCredit($1) }
+    }
+
+    @Test
+    func writeCredit_keepsLinksAndBookmarks() throws {
+        try expectFaithfulRoundTrip(#"""
+            <credit xmlns:xlink="http://www.w3.org/1999/xlink" id="c1" page="1"><link xlink:href="a.xml"/><bookmark id="b1"/>
+            <credit-words>a</credit-words><link xlink:href="b.xml"/><bookmark id="b2"/><credit-symbol>codaSquare</credit-symbol>
+            <bookmark id="b3"/><credit-words>c</credit-words></credit>
+            """#,
+                                    MXLParser.parseCredit) { $0.writeCredit($1) }
+    }
+
+    @Test
     func writeCredit_roundTrips() throws {
         let original = try MXLParser.parseCredit(node(#"""
             <credit page="1"><credit-type>title</credit-type>

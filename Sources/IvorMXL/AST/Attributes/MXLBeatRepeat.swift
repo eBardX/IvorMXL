@@ -22,7 +22,7 @@ public struct MXLBeatRepeat {
     ///                            and beat-repeat measure-style elements. They have the same values as the type and dot
     ///                            elements, and define what the beat is for the display of repetition marks. If not
     ///                            present, the beat is based on the current time signature.
-    /// - Parameter kind:          Whether this indicates the start or stop of the beat being repeated.
+    /// - Parameter kind:          The part of the beat being repeated that this element marks: the start or the stop.
     /// - Parameter slashes:       The number of slashes to use in the symbol. `1` if not specified.
     /// - Parameter usesDots:      A Boolean value indicating whether to use dots as well as slashes, for instance with
     ///                            mixed rhythm patterns. `false` if not specified.
@@ -38,7 +38,7 @@ public struct MXLBeatRepeat {
 
     // MARK: Public Instance Properties
 
-    /// Whether this indicates the start or stop of the beat being repeated.
+    /// The part of the beat being repeated that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop

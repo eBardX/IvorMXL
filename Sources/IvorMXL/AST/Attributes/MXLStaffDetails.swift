@@ -22,7 +22,7 @@ public struct MXLStaffDetails {
     ///                             the specified number of half-steps.
     /// - Parameter staffSize:      How large a staff space is on this staff.
     /// - Parameter number:         The staff number, from top to bottom on the system, that this element applies to.
-    /// - Parameter showFrets:      Whether to show tablature frets as numbers or letters. Defaults to numbers.
+    /// - Parameter showFrets:      The way to show tablature frets, as numbers or letters. Defaults to numbers.
     /// - Parameter printsObject:   A Boolean value indicating whether to print an object (e.g. a note or a rest).
     ///                             Defaults to `true` if not specified.
     /// - Parameter printsSpacing:  A Boolean value indicating whether to leave spacing for an invisible note or object.
@@ -78,7 +78,7 @@ public struct MXLStaffDetails {
     /// Maps to the MusicXML `print-spacing` attribute.
     public let printsSpacing: Bool?
 
-    /// Whether to show tablature frets as numbers or letters. Defaults to numbers.
+    /// The way to show tablature frets, as numbers or letters. Defaults to numbers.
     ///
     /// Maps to the MusicXML `show-frets` attribute.
     public let showFrets: MXLShowFrets

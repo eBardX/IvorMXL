@@ -64,6 +64,13 @@ extension MXLParserDirectionTests {
     }
 
     @Test
+    func parseDirectionKindContentWords_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseDirectionKindContentWords(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseDynamics() throws {
         let dynamics = try MXLParser.parseDynamics(node(#"<dynamics placement="below"><p/><sfz/></dynamics>"#))
 

@@ -1,11 +1,10 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// If a barline is other than a normal single barline, it should be represented by a barline type that describes
-/// it. This includes information about repeats and multiple endings, as well as line style. Barline data is on
-/// the same level as the other musical data in a score — a child of a measure in a partwise score, or a part in a
-/// timewise score. This allows for barlines within measures, as in dotted barlines that subdivide measures in
-/// complex meters. The two fermata elements allow for fermatas on both sides of the barline (the lower one
-/// inverted).
+/// The barline type describes any barline other than a normal single barline. This includes information about repeats
+/// and multiple endings, as well as line style. Barline data is on the same level as the other musical data in a score
+/// — a child of a measure in a partwise score, or a part in a timewise score. This allows for barlines within measures,
+/// as in dotted barlines that subdivide measures in complex meters. The two fermata elements allow for fermatas on both
+/// sides of the barline (the lower one inverted).
 ///
 /// Barlines have a location attribute to make it easier to process barlines independently of the other musical
 /// data in a score. It is often easier to set up measures separately from entering notes. The location attribute
@@ -40,9 +39,10 @@ public struct MXLBarline {
     ///                              (the lower one inverted).
     /// - Parameter ending:          The multiple-ending bracket associated with this barline.
     /// - Parameter repeat:          The repeat mark associated with this barline.
-    /// - Parameter location:        Defaults to `right`.
+    /// - Parameter location:        The location of the barline: the left, middle, or right of the measure. Defaults to
+    ///                              `right`.
     /// - Parameter segnoAttribute:  Used the same way as the segno attribute of the sound element, to name and
-    ///                              distinguish forward jumps to a segno sign for playback.
+    ///                              distinguish backward jumps to a segno sign for playback.
     /// - Parameter codaAttribute:   Used the same way as the coda attribute of the sound element, to name and
     ///                              distinguish forward jumps to a coda sign for playback.
     /// - Parameter divisions:       Used the same way as the divisions attribute of the sound element, to indicate the
@@ -131,7 +131,7 @@ public struct MXLBarline {
     /// Maps to a nested MusicXML `<level>` element.
     public let level: MXLLevel?
 
-    /// Defaults to `right`.
+    /// The location of the barline: the left, middle, or right of the measure. Defaults to `right`.
     ///
     /// Maps to the MusicXML `location` attribute.
     public let location: MXLRightLeftMiddle
@@ -146,7 +146,7 @@ public struct MXLBarline {
     /// Maps to a nested MusicXML `<segno>` element.
     public let segno: MXLSegno?
 
-    /// The name of a segno sign, used in playback to distinguish forward jumps. Works like the segno attribute of the
+    /// The name of a segno sign, used in playback to distinguish backward jumps. Works like the segno attribute of the
     /// sound element.
     ///
     /// Maps to the MusicXML `segno` attribute.

@@ -20,8 +20,9 @@ public struct MXLGrouping {
     ///                        is unique to the entire document. This attribute group is not used for a required id
     ///                        attribute, or for an id attribute that specifies an id reference.
     /// - Parameter feature:   The feature elements contained within this grouping.
-    /// - Parameter kind:      Whether this grouping is a start, stop, or single (self-contained) grouping.
-    /// - Parameter number:    Defaults to `1`.
+    /// - Parameter kind:      The type of grouping: a start, stop, or single (self-contained) grouping.
+    /// - Parameter number:    The number that distinguishes between overlapping and hierarchical groupings. Defaults to
+    ///                        `1`.
     /// - Parameter memberOf:  Distinguishes what hierarchy this grouping element belongs to.
     public init(id: String? = nil,
                 feature: [MXLFeature] = [],
@@ -49,7 +50,7 @@ public struct MXLGrouping {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this grouping is a start, stop, or single (self-contained) grouping.
+    /// The type of grouping: a start, stop, or single (self-contained) grouping.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopSingle
@@ -59,7 +60,7 @@ public struct MXLGrouping {
     /// Maps to the MusicXML `member-of` attribute.
     public let memberOf: String?
 
-    /// Defaults to `1`.
+    /// The number that distinguishes between overlapping and hierarchical groupings. Defaults to `1`.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: String

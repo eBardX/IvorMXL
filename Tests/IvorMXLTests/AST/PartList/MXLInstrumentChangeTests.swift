@@ -31,5 +31,6 @@ extension MXLInstrumentChangeTests {
         let value = MXLInstrumentChange(id: "i1")
 
         #expect(value.id == "i1")
+        #expect(value.virtualInstrumentData == MXLVirtualInstrumentData())
     }
 }

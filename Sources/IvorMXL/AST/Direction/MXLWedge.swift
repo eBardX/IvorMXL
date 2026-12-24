@@ -18,8 +18,8 @@ public struct MXLWedge {
     /// - Parameter id:           The optional-unique-id attribute group allows an element to optionally specify an ID
     ///                           that is unique to the entire document. This attribute group is not used for a required
     ///                           id attribute, or for an id attribute that specifies an id reference.
-    /// - Parameter kind:         Whether this is the start of a crescendo or diminuendo wedge, the end of a wedge, or a
-    ///                           continuation of one divided into multiple segments.
+    /// - Parameter kind:         The type of wedge: the start of a crescendo or diminuendo wedge, the end of a wedge,
+    ///                           or a continuation of one divided into multiple segments.
     /// - Parameter number:       Distinguishes this wedge from other wedges that might be active at the same time.
     /// - Parameter spread:       The spread, in tenths, between the wedge lines at this point. Ignored at the start of
     ///                           a crescendo wedge or the end of a diminuendo wedge.
@@ -79,7 +79,7 @@ public struct MXLWedge {
     /// Maps to the MusicXML `niente` attribute.
     public let isNiente: Bool?
 
-    /// Whether this is the start of a crescendo or diminuendo wedge, the end of a wedge, or a continuation of one
+    /// The type of wedge: the start of a crescendo or diminuendo wedge, the end of a wedge, or a continuation of one
     /// divided into multiple segments.
     ///
     /// Maps to the MusicXML `type` attribute.

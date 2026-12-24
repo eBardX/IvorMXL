@@ -10,10 +10,10 @@ extension MXLTimeModification {
 
         /// Creates a new `MXLTimeModification.Group`.
         ///
-        /// - Parameter normalKind:  If the type associated with the number in the normal-notes element is different
-        ///                          than the current note type (e.g., a quarter note within an eighth note triplet),
-        ///                          then the normal-notes type (e.g. eighth) is specified in the normal-type and
-        ///                          normal-dot elements.
+        /// - Parameter normalKind:  The normal-notes type (e.g. eighth), specified in the normal-type and normal-dot
+        ///                          elements if the type associated with the number in the normal-notes element is
+        ///                          different than the current note type (e.g., a quarter note within an eighth note
+        ///                          triplet).
         /// - Parameter normalDot:   The number of augmentation dots that specify dotted normal tuplet types.
         public init(normalKind: MXLNoteKindValue,
                     normalDot: Int) {
@@ -28,9 +28,9 @@ extension MXLTimeModification {
         /// Maps to a nested MusicXML `<normal-dot>` element.
         public let normalDot: Int
 
-        /// If the type associated with the number in the normal-notes element is different than the current note type
-        /// (e.g., a quarter note within an eighth note triplet), then the normal-notes type (e.g. eighth) is specified
-        /// in the normal-type and normal-dot elements.
+        /// The normal-notes type (e.g. eighth), specified in the normal-type and normal-dot elements if the type
+        /// associated with the number in the normal-notes element is different than the current note type (e.g., a
+        /// quarter note within an eighth note triplet).
         ///
         /// Maps to a nested MusicXML `<normal-type>` element.
         public let normalKind: MXLNoteKindValue

@@ -31,13 +31,13 @@ public struct MXLTuplet {
     /// - Parameter normal:      The tuplet-normal element provides optional full control over how the normal part of
     ///                          the tuplet is displayed, including number and note type (with dots). If any of these
     ///                          elements are absent, their values are based on the time-modification element.
-    /// - Parameter kind:        Whether this element marks the start or the stop of the tuplet.
+    /// - Parameter kind:        The part of the tuplet that this element marks: the start or the stop.
     /// - Parameter number:      Distinguishes nested tuplets from each other.
     /// - Parameter hasBracket:  A Boolean value indicating whether a bracket is present for the tuplet.
-    /// - Parameter showNumber:  Whether to display the number of actual notes, the number of both actual and normal
-    ///                          notes, or neither. Defaults to `actual` if not specified.
-    /// - Parameter showType:    Whether to display the actual note type, both the actual and normal note types, or
-    ///                          neither. Defaults to `neither` if not specified.
+    /// - Parameter showNumber:  The numbers to display: the number of actual notes, the number of both actual and
+    ///                          normal notes, or neither. Defaults to `actual` if not specified.
+    /// - Parameter showType:    The note types to display: the actual note type, both the actual and normal note types,
+    ///                          or neither. Defaults to `neither` if not specified.
     /// - Parameter lineShape:   The line-shape attribute distinguishes between straight and curved lines.
     /// - Parameter position:    For most elements, any program will compute a default x and y position. The position
     ///                          attributes let this be changed two ways.
@@ -88,7 +88,7 @@ public struct MXLTuplet {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this element marks the start or the stop of the tuplet.
+    /// The part of the tuplet that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop
@@ -165,13 +165,13 @@ public struct MXLTuplet {
     /// local tenths of a staff resized by the staff-size element.
     public let position: MXLPosition
 
-    /// Whether to display the number of actual notes, the number of both actual and normal notes, or neither.
+    /// The numbers to display: the number of actual notes, the number of both actual and normal notes, or neither.
     /// Defaults to `actual` if not specified.
     ///
     /// Maps to the MusicXML `show-number` attribute.
     public let showNumber: MXLShowTuplet?
 
-    /// Whether to display the actual note type, both the actual and normal note types, or neither. Defaults to
+    /// The note types to display: the actual note type, both the actual and normal note types, or neither. Defaults to
     /// `neither` if not specified.
     ///
     /// Maps to the MusicXML `show-type` attribute.

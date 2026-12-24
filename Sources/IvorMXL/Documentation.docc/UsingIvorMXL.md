@@ -60,15 +60,13 @@ bare `container.xml` is rejected as an unexpected root element.
 
 ``MXLParser/Diagnostic`` reports things the parser accepted but had to adjust
 or work around: a `version` attribute it had to default or repair
-(`defaultedVersion`, `malformedVersion(_:)`), or a zero-length `<forward>` or
-`<backup>` it dropped (`droppedZeroDuration(_:)`). Diagnostics are always
-returned, never thrown.
+(`defaultedVersion`, `malformedVersion(_:)`), a zero-length `<forward>` or
+`<backup>` it dropped (`droppedZeroDuration(_:)`), or any other element or
+attribute it dropped (`ignoredElement(_:)`, `ignoredAttribute(_:)`), once for
+each occurrence. Diagnostics are always returned, never thrown.
 
-The parser silently skips elements and attributes that the AST does not model,
-and accepts deprecated ones. The `ignoredElement(_:)`, `ignoredAttribute(_:)`,
-`deprecatedElement(_:)`, and `deprecatedAttribute(_:)` cases are declared but
-not currently reported, so an empty diagnostics array does not mean that
-nothing was dropped.
+Comments and processing instructions are dropped without a diagnostic, and
+deprecated elements and attributes are read without one.
 
 Each diagnostic has a human-readable `message`:
 

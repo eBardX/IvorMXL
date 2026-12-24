@@ -118,4 +118,87 @@ extension MXLFormatterWriterHarmonyTests {
                                     .harmony(functionHarmony),
                                     .figuredBass(figuredBass)])
     }
+
+    @Test
+    func writeBass_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <bass arrangement="vertical"><bass-separator>over</bass-separator><bass-step text="H" default-x="10" default-y="20"
+            relative-x="-5" relative-y="2.5" font-family="Garamond" font-style="italic" font-size="12" font-weight="bold"
+            color="#800080">B</bass-step><bass-alter location="left">-1</bass-alter></bass>
+            """#,
+                                    MXLParser.parseBass) { $0.writeBass($1) }
+    }
+
+    @Test(arguments: ["add", "alter", "subtract"])
+    func writeDegreeKind_keepsEveryValue(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<degree-type>\#(value)</degree-type>"#,
+                                    MXLParser.parseDegreeKind) { $0.writeDegreeKind($1) }
+    }
+
+    @Test(arguments: ["augmented", "diminished", "half-diminished", "major", "minor"])
+    func writeDegreeValue_keepsEverySymbol(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<degree-value symbol="\#(value)">9</degree-value>"#,
+                                    MXLParser.parseDegreeValue) { $0.writeDegreeValue($1) }
+    }
+
+    @Test
+    func writeHarmony_keepsEditorial() {
+        withKnownIssue("footnote and level are not written yet") {
+            try expectFaithfulRoundTrip(#"""
+                <harmony><root><root-step>C</root-step></root><kind>major</kind><footnote>See preface</footnote>
+                <level reference="yes">editorial</level></harmony>
+                """#,
+                                        MXLParser.parseHarmony) { $0.writeHarmony($1) }
+        }
+    }
+
+    @Test(arguments: ["diagonal", "horizontal", "vertical"])
+    func writeHarmony_keepsEveryArrangement(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<harmony arrangement="\#(value)"><root><root-step>C</root-step></root><kind>major</kind></harmony>"#,
+                                    MXLParser.parseHarmony) { $0.writeHarmony($1) }
+    }
+
+    @Test(arguments: ["alternate", "explicit", "implied"])
+    func writeHarmony_keepsEveryType(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<harmony type="\#(value)"><root><root-step>C</root-step></root><kind>major</kind></harmony>"#,
+                                    MXLParser.parseHarmony) { $0.writeHarmony($1) }
+    }
+
+    @Test(arguments: ["augmented",
+                      "augmented-seventh",
+                      "diminished",
+                      "diminished-seventh",
+                      "dominant",
+                      "dominant-11th",
+                      "dominant-13th",
+                      "dominant-ninth",
+                      "French",
+                      "German",
+                      "half-diminished",
+                      "Italian",
+                      "major",
+                      "major-11th",
+                      "major-13th",
+                      "major-minor",
+                      "major-ninth",
+                      "major-seventh",
+                      "major-sixth",
+                      "minor",
+                      "minor-11th",
+                      "minor-13th",
+                      "minor-ninth",
+                      "minor-seventh",
+                      "minor-sixth",
+                      "Neapolitan",
+                      "none",
+                      "other",
+                      "pedal",
+                      "power",
+                      "suspended-fourth",
+                      "suspended-second",
+                      "Tristan"])
+    func writeHarmonyChordKind_keepsEveryValue(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<kind>\#(value)</kind>"#,
+                                    MXLParser.parseHarmonyChordKind) { $0.writeHarmonyChordKind($1) }
+    }
 }

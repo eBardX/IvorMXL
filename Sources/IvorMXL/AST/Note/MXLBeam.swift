@@ -2,9 +2,9 @@
 
 private import XestiTools
 
-/// Beam values include begin, continue, end, forward hook, and backward hook. Up to eight concurrent beams are
-/// available to cover up to 1024th notes. Each beam in a note is represented with a separate beam element,
-/// starting with the eighth note beam using a number attribute of 1.
+/// The beam type represents a single beam of a note. Beam values include begin, continue, end, forward hook, and
+/// backward hook. Up to eight concurrent beams are available to cover up to 1024th notes. Each beam in a note is
+/// represented with a separate beam element, starting with the eighth note beam using a number attribute of 1.
 ///
 /// Note that the beam number does not distinguish sets of beams that overlap, as it does for slur and other
 /// elements. Beaming groups are distinguished by being in different voices and/or the presence or absence of
@@ -28,10 +28,10 @@ public struct MXLBeam {
     ///                        is unique to the entire document. This attribute group is not used for a required id
     ///                        attribute, or for an id attribute that specifies an id reference.
     /// - Parameter value:     The value of this element.
-    /// - Parameter number:    Defaults to `1`.
+    /// - Parameter number:    The level of this beam, where `1` is the eighth note beam. Defaults to `1`.
     /// - Parameter repeater:  A Boolean value indicating whether this beam has a repeater, formerly used for tremolos.
     ///                        Deprecated in MusicXML 3.0.
-    /// - Parameter fan:       Indicates accelerandos and ritardandos using fanned beams, or `none` if not specified.
+    /// - Parameter fan:       Indicates accelerandos and ritardandos using fanned beams. No fanning if not specified.
     /// - Parameter color:     The color attribute group indicates the color of an element.
     public init(id: String? = nil,
                 value: MXLBeamValue,
@@ -52,7 +52,7 @@ public struct MXLBeam {
     /// The color attribute group indicates the color of an element.
     public let color: MXLColor?
 
-    /// The fanning of the beam, which indicates accelerandos and ritardandos, or `none` if not specified.
+    /// The fanning of the beam, which indicates accelerandos and ritardandos. No fanning if not specified.
     ///
     /// Maps to the MusicXML `fan` attribute.
     public let fan: MXLFan?
@@ -64,7 +64,7 @@ public struct MXLBeam {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Defaults to `1`.
+    /// The level of this beam, where `1` is the eighth note beam. Defaults to `1`.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: MXLBeamLevel

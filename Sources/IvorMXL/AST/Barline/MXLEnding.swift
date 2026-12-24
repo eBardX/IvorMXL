@@ -26,8 +26,9 @@ public struct MXLEnding {
     /// - Parameter value:         The value of this element.
     /// - Parameter number:        Indicates which times the ending is played, similar to the time-only attribute used
     ///                            by other elements.
-    /// - Parameter kind:          Whether this ending starts, stops, or discontinues, determining which barline it is
-    ///                            associated with and whether a downward jog is drawn.
+    /// - Parameter kind:          The part of the ending that this element marks: the start, the stop, or a
+    ///                            discontinuation. This determines which barline the ending is associated with and
+    ///                            whether a downward jog is drawn.
     /// - Parameter printsObject:  A Boolean value indicating whether to print an object (e.g. a note or a rest).
     ///                            Defaults to `true` if not specified.
     /// - Parameter position:      For most elements, any program will compute a default x and y position. The position
@@ -87,8 +88,8 @@ public struct MXLEnding {
     /// music font.
     public let font: MXLFont
 
-    /// Whether this ending starts, stops, or discontinues, determining which barline it is associated with and
-    /// whether a downward jog is drawn.
+    /// The part of the ending that this element marks: the start, the stop, or a discontinuation. This determines which
+    /// barline the ending is associated with and whether a downward jog is drawn.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopDiscontinue

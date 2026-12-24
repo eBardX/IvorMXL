@@ -44,6 +44,13 @@ extension MXLParserPartListTests {
     }
 
     @Test
+    func parseNameDisplayItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseNameDisplayItem(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parsePartGroup() throws {
         let group = try MXLParser.parsePartGroup(node(#"""
             <part-group type="start" number="1"><group-name justify="left">Strings</group-name>

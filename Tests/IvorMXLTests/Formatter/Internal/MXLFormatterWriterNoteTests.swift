@@ -107,4 +107,51 @@ extension MXLFormatterWriterNoteTests {
 
         try expectRoundTrip(items: [.note(note)])
     }
+
+    @Test
+    func writeAccidentalText_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <accidental-text justify="center" default-x="10" default-y="20" relative-x="-5" relative-y="2.5"
+            font-family="Garamond" font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right"
+            valign="bottom" underline="1" overline="2" line-through="3" rotation="45" letter-spacing="2" line-height="120"
+            dir="rtl" enclosure="oval" xml:lang="de" xml:space="preserve" smufl="accidentalSharp">sharp</accidental-text>
+            """#,
+                                    MXLParser.parseAccidentalText) { $0.writeAccidentalText($1) }
+    }
+
+    @Test(arguments: ["accel", "none", "rit"])
+    func writeBeam_keepsEveryFan(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<beam id="b1" number="1" fan="\#(value)">begin</beam>"#,
+                                    MXLParser.parseBeam) { $0.writeBeam($1) }
+    }
+
+    @Test
+    func writeNote_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <note id="n1" print-leger="no" dynamics="80" end-dynamics="70" attack="1" release="-1" time-only="1,2"
+            pizzicato="yes"><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><footnote>See preface</footnote>
+            <level reference="yes">editorial</level><voice>1</voice><type size="large">quarter</type><staff>2</staff></note>
+            """#,
+                                    MXLParser.parseNote) { $0.writeNote($1) }
+    }
+
+    @Test
+    func writeNote_keepsNoteheadText() {
+        withKnownIssue("notehead-text is not written yet") {
+            try expectFaithfulRoundTrip(#"""
+                <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><notehead-text>
+                <display-text>a</display-text><accidental-text>flat</accidental-text></notehead-text></note>
+                """#,
+                                        MXLParser.parseNote) { $0.writeNote($1) }
+        }
+    }
+
+    @Test
+    func writeNote_keepsPosition() throws {
+        try expectFaithfulRoundTrip(#"""
+            <note default-x="10" default-y="20" relative-x="-5" relative-y="2.5"><pitch><step>C</step><octave>4</octave></pitch>
+            <duration>4</duration></note>
+            """#,
+                                    MXLParser.parseNote) { $0.writeNote($1) }
+    }
 }

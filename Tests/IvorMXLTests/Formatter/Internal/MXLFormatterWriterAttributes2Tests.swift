@@ -11,6 +11,15 @@ struct MXLFormatterWriterAttributes2Tests {
 
 extension MXLFormatterWriterAttributes2Tests {
     @Test
+    func writeTranspose_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <transpose id="t1" number="2"><diatonic>-1</diatonic><chromatic>-2</chromatic><octave-change>-1</octave-change>
+            <double above="yes"/></transpose>
+            """#,
+                                    MXLParser.parseTranspose) { $0.writeTranspose($1) }
+    }
+
+    @Test
     func writeTranspose_roundTrips() throws {
         let original = try MXLParser.parseTranspose(node(#"""
             <transpose number="2"><diatonic>-1</diatonic><chromatic>-2</chromatic><octave-change>-1</octave-change>

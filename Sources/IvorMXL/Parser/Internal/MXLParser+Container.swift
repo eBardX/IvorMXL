@@ -8,7 +8,7 @@ extension MXLParser {
     // MARK: Internal Type Methods
 
     internal static func parseContainer(_ data: Data) throws -> MXLContainer {
-        try parseContainer(BaseParser().parse(data).root)
+        try parseContainer(Node(BaseParser().parse(data).root))
     }
 
     internal static func parseContainer(_ node: Node) throws -> MXLContainer {

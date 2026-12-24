@@ -2,9 +2,8 @@
 
 extension MXLMiscellaneous {
 
-    /// If a program has other metadata not yet supported in the MusicXML format, each type of metadata can go in a
-    /// miscellaneous-field element. The required name attribute indicates the type of metadata the element content
-    /// represents.
+    /// The miscellaneous-field type holds one type of metadata not yet supported in the MusicXML format. The required
+    /// name attribute indicates the type of metadata the element content represents.
     ///
     /// Maps the MusicXML `<miscellaneous-field>` element.
     public struct Field {

@@ -11,7 +11,7 @@ public struct MXLBarre {
 
     /// Creates a new `MXLBarre`.
     ///
-    /// - Parameter kind:   Whether the barre starts or stops at this string.
+    /// - Parameter kind:   The end of the barre at this string: the start or the stop.
     /// - Parameter color:  The color attribute group indicates the color of an element.
     public init(kind: MXLStartStop,
                 color: MXLColor? = nil) {
@@ -24,7 +24,7 @@ public struct MXLBarre {
     /// The color attribute group indicates the color of an element.
     public let color: MXLColor?
 
-    /// Whether the barre starts or stops at this string.
+    /// The end of the barre at this string: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop

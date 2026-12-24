@@ -58,4 +58,29 @@ extension MXLFormatterWriterBarlineTests {
 
         #expect(reparsed.content == document.content)
     }
+
+    @Test
+    func writeBarline_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <barline id="b1" location="right" segno="s" coda="c" divisions="4"><bar-style color="#800080">heavy</bar-style>
+            <footnote>See preface</footnote><level reference="yes">editorial</level><segno/><coda/></barline>
+            """#,
+                                    MXLParser.parseBarline) { $0.writeBarline($1) }
+    }
+
+    @Test(arguments: ["dashed",
+                      "dotted",
+                      "heavy",
+                      "heavy-heavy",
+                      "heavy-light",
+                      "light-heavy",
+                      "light-light",
+                      "none",
+                      "regular",
+                      "short",
+                      "tick"])
+    func writeBarline_keepsEveryStyle(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<barline><bar-style>\#(value)</bar-style></barline>"#,
+                                    MXLParser.parseBarline) { $0.writeBarline($1) }
+    }
 }

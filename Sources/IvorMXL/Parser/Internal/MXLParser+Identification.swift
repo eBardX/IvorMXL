@@ -7,12 +7,15 @@ extension MXLParser {
     // MARK: Internal Type Methods
 
     internal static func parseCredit(_ node: Node) throws -> MXLCredit {
-        try MXLCredit(id: node.valueOfOptionalAttribute(.id),
-                      kind: node.optionalChildElements(.creditType) { $0.value ?? "" },
-                      link: node.optionalChildElements(.link, parseLink),
-                      bookmark: node.optionalChildElements(.bookmark, parseBookmark),
-                      content: parseCreditContent(node),
-                      page: node.valueOfOptionalAttribute(.page, parseInt))
+        let runs = _creditLinkRuns(node)
+        let ownLinks = runs[0] + (runs.count > 1 ? runs[runs.count - 1] : [])
+
+        return try MXLCredit(id: node.valueOfOptionalAttribute(.id),
+                             kind: node.optionalChildElements(.creditType) { $0.value ?? "" },
+                             link: ownLinks.filter { $0.isElement(.link) }.map(parseLink),
+                             bookmark: ownLinks.filter { $0.isElement(.bookmark) }.map(parseBookmark),
+                             content: parseCreditContent(node),
+                             page: node.valueOfOptionalAttribute(.page, parseInt))
     }
 
     internal static func parseCreditContent(_ node: Node) throws -> MXLCredit.Content {
@@ -40,9 +43,9 @@ extension MXLParser {
                                             xmlSpace: node.valueOfOptionalAttribute(.xmlSpace, parseXmlSpace),
                                             dir: node.valueOfOptionalAttribute(.dir, parseTextDirection),
                                             enclosure: node.valueOfOptionalAttribute(.enclosure, parseEnclosureShape)))
-        let rest = try words.dropFirst().map { wordNode in
-            try MXLCredit.Content.AlternativeGroup(link: [],
-                                                   bookmark: [],
+        let rest = try zip(words, _creditLinkRuns(node)).dropFirst().map { wordNode, links in
+            try MXLCredit.Content.AlternativeGroup(link: links.filter { $0.isElement(.link) }.map(parseLink),
+                                                   bookmark: links.filter { $0.isElement(.bookmark) }.map(parseBookmark),
                                                    content: parseCreditContentAlternativeGroupContent(wordNode))
         }
 
@@ -145,5 +148,21 @@ extension MXLParser {
         try MXLWork(number: node.valueOfOptionalChildElement(.workNumber),
                     title: node.valueOfOptionalChildElement(.workTitle),
                     opus: node.optionalChildElement(.opus, parseXLink))
+    }
+
+    // MARK: Private Type Methods
+
+    // The links and bookmarks of a credit, split at each `<credit-words>` or
+    // `<credit-symbol>`. The first run belongs to the credit itself, and each
+    // later one to the words or symbol that follow it. The schema allows nothing
+    // after the last words or symbol, so whatever is there is the last run, which
+    // the credit also takes, rather than being lost.
+    private static func _creditLinkRuns(_ node: Node) -> [[Node]] {
+        guard !node.hasChildElement(.creditImage)
+        else { return [node.allChildElements([.bookmark, .link])] }
+
+        return node.allChildElements([.bookmark, .creditSymbol, .creditWords, .link])
+            .split(omittingEmptySubsequences: false) { $0.isElement([.creditSymbol, .creditWords]) }
+            .map(Array.init)
     }
 }

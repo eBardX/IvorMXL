@@ -21,7 +21,7 @@ public struct MXLStrongAccent {
     /// - Parameter color:      The color attribute group indicates the color of an element.
     /// - Parameter placement:  The placement attribute indicates whether something is above or below another element,
     ///                         such as a note or a notation.
-    /// - Parameter kind:       Defaults to `up`.
+    /// - Parameter kind:       The direction in which the point of the accent faces, up or down. Defaults to `up`.
     public init(position: MXLPosition = MXLPosition(),
                 font: MXLFont = MXLFont(),
                 color: MXLColor? = nil,
@@ -46,7 +46,7 @@ public struct MXLStrongAccent {
     /// music font.
     public let font: MXLFont
 
-    /// Defaults to `up`.
+    /// The direction in which the point of the accent faces, up or down. Defaults to `up`.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLUpDown

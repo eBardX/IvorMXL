@@ -11,9 +11,13 @@ public struct MXLInstrumentChange {
 
     /// Creates a new `MXLInstrumentChange`.
     ///
-    /// - Parameter id:  A reference to the id of the score-instrument affected by this change.
-    public init(id: String) {
+    /// - Parameter id:                     A reference to the id of the score-instrument affected by this change.
+    /// - Parameter virtualInstrumentData:  Virtual instrument data can be part of either the score-instrument element
+    ///                                     at the start of a part, or an instrument-change element within a part.
+    public init(id: String,
+                virtualInstrumentData: MXLVirtualInstrumentData = MXLVirtualInstrumentData()) {
         self.id = id
+        self.virtualInstrumentData = virtualInstrumentData
     }
 
     // MARK: Public Instance Properties
@@ -22,6 +26,10 @@ public struct MXLInstrumentChange {
     ///
     /// Maps to the MusicXML `id` attribute.
     public let id: String
+
+    /// Virtual instrument data can be part of either the score-instrument element at the start of a part, or an
+    /// instrument-change element within a part.
+    public let virtualInstrumentData: MXLVirtualInstrumentData
 }
 
 // MARK: - Equatable

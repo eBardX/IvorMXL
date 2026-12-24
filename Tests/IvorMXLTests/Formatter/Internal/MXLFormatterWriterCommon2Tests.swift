@@ -149,6 +149,16 @@ extension MXLFormatterWriterCommon2Tests {
     }
 
     @Test
+    func writeEmptyLine_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <doit line-shape="curved" line-type="dashed" line-length="long" dash-length="3" space-length="4" default-x="10"
+            default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond" font-style="italic" font-size="12"
+            font-weight="bold" color="#800080" placement="above"/>
+            """#,
+                                    MXLParser.parseEmptyLine) { $0.writeEmptyLine(.doit, $1) }
+    }
+
+    @Test
     func writeEmptyLine_roundTrips() throws {
         let original = try MXLParser.parseEmptyLine(node(#"""
             <scoop line-shape="curved" line-type="dashed" line-length="long" dash-length="2" placement="above"/>
@@ -167,11 +177,45 @@ extension MXLFormatterWriterCommon2Tests {
     }
 
     @Test
+    func writeFormattedSymbolID_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <symbol id="s1" justify="center" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom" underline="1"
+            overline="2" line-through="3" rotation="45" letter-spacing="2" line-height="120" dir="rtl"
+            enclosure="oval">codaSquare</symbol>
+            """#,
+                                    MXLParser.parseFormattedSymbolID) { $0.writeFormattedSymbolID(.symbol, $1) }
+    }
+
+    @Test
     func writeFormattedSymbolID_roundTrips() throws {
         let original = try MXLParser.parseFormattedSymbolID(node(#"<symbol id="s1" font-size="12" enclosure="circle">segno</symbol>"#))
         let written = writtenNode { $0.writeFormattedSymbolID(.symbol, original) }
 
         #expect(try MXLParser.parseFormattedSymbolID(written) == original)
+    }
+
+    @Test
+    func writeFormattedText_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <footnote justify="center" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom" underline="1"
+            overline="2" line-through="3" rotation="45" letter-spacing="2" line-height="120" dir="rtl" enclosure="oval"
+            xml:lang="de" xml:space="preserve">a</footnote>
+            """#,
+                                    MXLParser.parseFormattedText) { $0.writeFormattedText(.footnote, $1) }
+    }
+
+    @Test(arguments: ["large", "medium", "small", "x-large", "x-small", "xx-large", "xx-small"])
+    func writeFormattedText_keepsEveryCSSFontSize(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<footnote font-size="\#(value)">a</footnote>"#,
+                                    MXLParser.parseFormattedText) { $0.writeFormattedText(.footnote, $1) }
+    }
+
+    @Test
+    func writeFormattedText_keepsNormalFont() throws {
+        try expectFaithfulRoundTrip(#"<footnote font-style="normal" font-weight="normal">a</footnote>"#,
+                                    MXLParser.parseFormattedText) { $0.writeFormattedText(.footnote, $1) }
     }
 
     @Test
@@ -182,6 +226,17 @@ extension MXLFormatterWriterCommon2Tests {
         let written = writtenNode { $0.writeFormattedText(.words, original) }
 
         #expect(try MXLParser.parseFormattedText(written) == original)
+    }
+
+    @Test
+    func writeFormattedTextID_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <words id="w1" justify="center" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom" underline="1"
+            overline="2" line-through="3" rotation="45" letter-spacing="2" line-height="120" dir="rtl" enclosure="oval"
+            xml:lang="de" xml:space="preserve">a</words>
+            """#,
+                                    MXLParser.parseFormattedTextID) { $0.writeFormattedTextID(.words, $1) }
     }
 
     @Test
@@ -226,6 +281,15 @@ extension MXLFormatterWriterCommon2Tests {
         let written = writtenNode { $0.writeStyleText(.tupletNumber, original) }
 
         #expect(try MXLParser.parseStyleText(written) == original)
+    }
+
+    @Test
+    func writeTextElementData_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <text font-family="Garamond" font-style="italic" font-size="12" font-weight="bold" color="#800080" underline="1"
+            overline="2" line-through="3" rotation="45" letter-spacing="2" xml:lang="de" dir="rtl">a</text>
+            """#,
+                                    MXLParser.parseTextElementData) { $0.writeTextElementData(.text, $1) }
     }
 
     @Test

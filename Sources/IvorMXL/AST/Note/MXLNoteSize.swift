@@ -14,7 +14,7 @@ public struct MXLNoteSize {
     /// Creates a new `MXLNoteSize`.
     ///
     /// - Parameter value:  The value of this element.
-    /// - Parameter kind:   Whether the percentage applies to grace, cue, or large size notes.
+    /// - Parameter kind:   The type of note to which the percentage applies, such as grace, cue, or large size notes.
     public init(value: Double,
                 kind: Kind) {
         self.kind = kind
@@ -23,7 +23,7 @@ public struct MXLNoteSize {
 
     // MARK: Public Instance Properties
 
-    /// Whether the percentage applies to grace, cue, or large size notes.
+    /// The type of note to which the percentage applies, such as grace, cue, or large size notes.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: Kind

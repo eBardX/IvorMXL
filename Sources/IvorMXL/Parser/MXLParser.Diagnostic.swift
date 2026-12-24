@@ -20,25 +20,6 @@ extension MXLParser {
         /// is the schema’s own default.
         case defaultedVersion
 
-        /// An attribute superseded by a later schema. The associated value is
-        /// the attribute name.
-        ///
-        /// The parser does not currently report this case; it accepts
-        /// deprecated attributes without a diagnostic. They are
-        /// `bezier-offset`, `bezier-offset2`, `color`, `elevation`,
-        /// `font-family`, `font-size`, `font-style`, `font-weight`, `justify`,
-        /// `pan`, `repeater`, and `staff-spacing`, each only on certain
-        /// elements.
-        case deprecatedAttribute(String)
-
-        /// An element superseded by a later schema. The associated value is the
-        /// element name.
-        ///
-        /// The parser does not currently report this case; it accepts the
-        /// deprecated elements, `directive` and `function`, without a
-        /// diagnostic.
-        case deprecatedElement(String)
-
         /// A `<forward>` or `<backup>` element with a duration of 0 was
         /// dropped. The associated value is the element name.
         ///
@@ -48,18 +29,15 @@ extension MXLParser {
         /// so dropping it changes no timing.
         case droppedZeroDuration(String)
 
-        /// An attribute that is not modeled by the AST. The associated value is
-        /// the attribute name.
-        ///
-        /// The parser does not currently report this case; it drops unmodeled
-        /// attributes without a diagnostic.
+        /// An attribute was dropped because the parser had no use for it where
+        /// it was. The associated value is the attribute name.
         case ignoredAttribute(String)
 
-        /// An element that is not modeled by the AST. The associated value is
-        /// the element name.
+        /// An element was dropped, with everything in it, because the parser
+        /// had no use for it where it was. The associated value is the element
+        /// name.
         ///
-        /// The parser does not currently report this case; it drops unmodeled
-        /// elements without a diagnostic.
+        /// This includes a second element where MusicXML allows only one.
         case ignoredElement(String)
 
         /// The `version` attribute did not parse as a `M.m` version number, so
@@ -81,20 +59,14 @@ extension MXLParser.Diagnostic {
         case .defaultedVersion:
             "No version attribute; document version is treated as 1.0"
 
-        case let .deprecatedAttribute(name):
-            "Deprecated attribute ‘\(name)’ accepted unchanged"
-
-        case let .deprecatedElement(name):
-            "Deprecated element ‘\(name)’ accepted unchanged"
-
         case let .droppedZeroDuration(name):
             "Element ‘\(name)’ with a duration of 0 was dropped"
 
         case let .ignoredAttribute(name):
-            "Attribute ‘\(name)’ is not modelled and was ignored"
+            "Attribute ‘\(name)’ was ignored"
 
         case let .ignoredElement(name):
-            "Element ‘\(name)’ is not modelled and was ignored"
+            "Element ‘\(name)’ was ignored"
 
         case let .malformedVersion(rawValue):
             "Malformed version attribute ‘\(rawValue)’; document version is treated as 1.0"

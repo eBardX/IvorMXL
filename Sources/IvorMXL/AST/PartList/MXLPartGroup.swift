@@ -27,7 +27,7 @@ public struct MXLPartGroup {
     /// - Parameter abbreviationDisplay:     Formatting specified in the group-abbreviation-display element overrides
     ///                                      formatting specified in the group-abbreviation element.
     /// - Parameter symbol:                  The symbol used to indicate the group, such as a brace or bracket.
-    /// - Parameter barline:                 Indicates whether the group has common barlines across its parts.
+    /// - Parameter barline:                 The common barlines across the parts of the group, if any.
     /// - Parameter stretchesTimeSignature:  A Boolean value indicating whether the displayed time signatures should
     ///                                      stretch across all parts and staves in the group.
     /// - Parameter footnote:                The footnote element specifies editorial information that appears in
@@ -36,7 +36,7 @@ public struct MXLPartGroup {
     /// - Parameter level:                   The level element specifies editorial information for different MusicXML
     ///                                      elements. It is defined within a group due to its multiple uses within the
     ///                                      MusicXML schema.
-    /// - Parameter kind:                    Whether this element marks the start or the stop of the group.
+    /// - Parameter kind:                    The part of the group that this element marks: the start or the stop.
     /// - Parameter number:                  The number used to distinguish overlapping and nested part-groups, not the
     ///                                      sequence of groups. Defaults to `1` if not specified.
     public init(name: MXLGroupName? = nil,
@@ -76,7 +76,7 @@ public struct MXLPartGroup {
     /// Maps to a nested MusicXML `<group-abbreviation-display>` element.
     public let abbreviationDisplay: MXLNameDisplay?
 
-    /// Whether the group has common barlines across its parts.
+    /// The common barlines across the parts of the group, if any.
     ///
     /// Maps to a nested MusicXML `<group-barline>` element.
     public let barline: MXLGroupBarline?
@@ -87,7 +87,7 @@ public struct MXLPartGroup {
     /// Maps to a nested MusicXML `<footnote>` element.
     public let footnote: MXLFormattedText?
 
-    /// Whether this element marks the start or the stop of the group.
+    /// The part of the group that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop

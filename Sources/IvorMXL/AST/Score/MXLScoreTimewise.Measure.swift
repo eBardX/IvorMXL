@@ -17,9 +17,9 @@ extension MXLScoreTimewise {
         ///                                an id reference.
         /// - Parameter number:            The measure number. In partwise files, this should be the same for measures
         ///                                in different parts that share the same left barline. Often numeric, but not
-        ///                                required to be; non-numeric values are typically combined with `implicit` or
-        ///                                `nonControlling` set to `true`. For a pickup measure, this is typically `"0"`
-        ///                                with `implicit` set to `true`.
+        ///                                required to be; non-numeric values are typically combined with `isImplicit`
+        ///                                or `isNonControlling` set to `true`. For a pickup measure, this is typically
+        ///                                `"0"` with `isImplicit` set to `true`.
         /// - Parameter isImplicit:        A Boolean value indicating whether the measure number should never appear,
         ///                                such as for pickup measures and the last half of mid-measure repeats.
         ///                                Defaults to `false` if not specified.
@@ -27,7 +27,7 @@ extension MXLScoreTimewise {
         ///                                coincide with the left barline of measures in other parts, as in multimetric
         ///                                music like the Don Giovanni minuet. Defaults to `false` if not specified.
         /// - Parameter text:              The displayed measure number, when different from the value of `number`.
-        ///                                Ignored when `implicit` is `true`.
+        ///                                Ignored when `isImplicit` is `true`.
         /// - Parameter width:             The width of the measure, in tenths, from barline or system start to barline
         ///                                or system end. These are the global tenths defined by the scaling element,
         ///                                not local tenths as modified by the staff-size element.
@@ -72,8 +72,8 @@ extension MXLScoreTimewise {
 
         /// The measure number. In partwise files, this should be the same for measures in different parts that share
         /// the same left barline. Often numeric, but not required to be; non-numeric values are typically combined with
-        /// `implicit` or `nonControlling` set to `true`. For a pickup measure, this is typically `"0"` with `implicit`
-        /// set to `true`.
+        /// `isImplicit` or `isNonControlling` set to `true`. For a pickup measure, this is typically `"0"` with
+        /// `isImplicit` set to `true`.
         ///
         /// Maps to the MusicXML `number` attribute.
         public let number: String
@@ -83,7 +83,8 @@ extension MXLScoreTimewise {
         /// Maps to nested MusicXML `<part>` elements.
         public let parts: [Part]
 
-        /// The displayed measure number, when different from the value of `number`. Ignored when `implicit` is `true`.
+        /// The displayed measure number, when different from the value of `number`. Ignored when `isImplicit` is
+        /// `true`.
         ///
         /// Maps to the MusicXML `text` attribute.
         public let text: MXLMeasureText?

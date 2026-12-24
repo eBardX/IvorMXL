@@ -23,6 +23,65 @@ extension MXLParserIdentificationTests {
     }
 
     @Test
+    func parseCredit_keepsLinksWithTheWordsTheyPrecede() throws {
+        let credit = try MXLParser.parseCredit(node(#"""
+            <credit xmlns:xlink="http://www.w3.org/1999/xlink"><credit-words>a</credit-words><link xlink:href="b.xml"/>
+            <bookmark id="b2"/><credit-words>b</credit-words></credit>
+            """#))
+
+        guard case let .alternative(_, group) = credit.content
+        else {
+            Issue.record("Expected credit words")
+
+            return
+        }
+
+        #expect(credit.link.isEmpty)
+        #expect(credit.bookmark.isEmpty)
+        #expect(group.map(\.link.count) == [1])
+        #expect(group.map(\.bookmark.count) == [1])
+    }
+
+    @Test
+    func parseCredit_keepsLinksWithTrailingPosition() throws {
+        let credit = try MXLParser.parseCredit(node(#"""
+            <credit xmlns:xlink="http://www.w3.org/1999/xlink"><credit-words>a</credit-words><credit-words>b</credit-words>
+            <link xlink:href="c.xml"/></credit>
+            """#))
+
+        #expect(credit.link.count == 1)
+    }
+
+    @Test
+    func parseCredit_withoutContentHasEmptyWords() throws {
+        let credit = try MXLParser.parseCredit(node(#"<credit page="1"/>"#))
+
+        guard case let .alternative(.creditWords(words), group) = credit.content
+        else {
+            Issue.record("Expected credit words")
+
+            return
+        }
+
+        #expect(words.value.isEmpty)
+        #expect(group.isEmpty)
+    }
+
+    @Test
+    func parseCreditContentAlternativeContent_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseCreditContentAlternativeContent(node(#"<note/>"#))
+        }
+    }
+
+    @Test
+    func parseCreditContentAlternativeGroupContent_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseCreditContentAlternativeGroupContent(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseDefaults() throws {
         let defaults = try MXLParser.parseDefaults(node(#"""
             <defaults><scaling><millimeters>7</millimeters><tenths>40</tenths></scaling><concert-score/><page-layout>

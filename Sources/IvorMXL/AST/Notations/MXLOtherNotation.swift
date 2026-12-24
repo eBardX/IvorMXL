@@ -19,8 +19,10 @@ public struct MXLOtherNotation {
     ///                            that is unique to the entire document. This attribute group is not used for a
     ///                            required id attribute, or for an id attribute that specifies an id reference.
     /// - Parameter value:         The value of this element.
-    /// - Parameter kind:          Whether this element starts, stops, or is a single occurrence of the notation.
-    /// - Parameter number:        Defaults to `1`.
+    /// - Parameter kind:          The part of the notation that this element marks: the start, the stop, or a single
+    ///                            occurrence.
+    /// - Parameter number:        The number that distinguishes this notation from other notations that might be active
+    ///                            at the same time. Defaults to `1`.
     /// - Parameter printsObject:  A Boolean value indicating whether to print an object (e.g. a note or a rest).
     ///                            Defaults to `true` if not specified.
     /// - Parameter position:      For most elements, any program will compute a default x and y position. The position
@@ -78,12 +80,13 @@ public struct MXLOtherNotation {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this element starts, stops, or is a single occurrence of the notation.
+    /// The part of the notation that this element marks: the start, the stop, or a single occurrence.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopSingle
 
-    /// Defaults to `1`.
+    /// The number that distinguishes this notation from other notations that might be active at the same time. Defaults
+    /// to `1`.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: MXLNumberLevel

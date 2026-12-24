@@ -21,6 +21,13 @@ extension MXLParserDirection2Tests {
     }
 
     @Test
+    func parseDynamicsItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseDynamicsItem(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseHarpPedals() throws {
         let pedals = try MXLParser.parseHarpPedals(node(#"""
             <harp-pedals id="h1" halign="center"><pedal-tuning><pedal-step>D</pedal-step><pedal-alter>0</pedal-alter>

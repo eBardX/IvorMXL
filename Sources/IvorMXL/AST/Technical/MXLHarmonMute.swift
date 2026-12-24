@@ -9,7 +9,7 @@ public struct MXLHarmonMute {
 
     /// Creates a new `MXLHarmonMute`.
     ///
-    /// - Parameter harmonClosed:  Whether the harmon mute is closed, open, or half-open.
+    /// - Parameter harmonClosed:  The state of the harmon mute: closed, open, or half-open.
     /// - Parameter position:      For most elements, any program will compute a default x and y position. The position
     ///                            attributes let this be changed two ways.
     /// - Parameter font:          The font attribute group gathers together attributes for determining the font within
@@ -45,7 +45,7 @@ public struct MXLHarmonMute {
     /// vs. a music font.
     public let font: MXLFont
 
-    /// Whether the harmon mute is closed, open, or half-open.
+    /// The state of the harmon mute: closed, open, or half-open.
     ///
     /// Maps to a nested MusicXML `<harmon-closed>` element.
     public let harmonClosed: MXLHarmonClosed

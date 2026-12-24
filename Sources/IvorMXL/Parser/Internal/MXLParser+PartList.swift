@@ -72,7 +72,8 @@ extension MXLParser {
     }
 
     internal static func parseInstrumentChange(_ node: Node) throws -> MXLInstrumentChange {
-        try MXLInstrumentChange(id: node.valueOfRequiredAttribute(.id))
+        try MXLInstrumentChange(id: node.valueOfRequiredAttribute(.id),
+                                virtualInstrumentData: parseVirtualInstrumentData(node))
     }
 
     internal static func parseInstrumentLink(_ node: Node) throws -> MXLInstrumentLink {

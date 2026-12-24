@@ -46,4 +46,13 @@ extension MXLFormatterWriterMusicItemTests {
 
         try expectRoundTrip(items: [.grouping(grouping)])
     }
+
+    @Test
+    func writeForward_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <forward><duration>4</duration><footnote>See preface</footnote><level reference="yes">editorial</level>
+            <voice>1</voice><staff>2</staff></forward>
+            """#,
+                                    MXLParser.parseForward) { $0.writeForward($1) }
+    }
 }

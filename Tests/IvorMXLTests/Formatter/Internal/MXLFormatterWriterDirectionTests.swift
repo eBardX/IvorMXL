@@ -40,8 +40,9 @@ extension MXLFormatterWriterDirectionTests {
         let words = MXLFormattedTextID(value: "dolce")
         let direction = MXLDirection(kind: [MXLDirection.Kind(content: .dynamics([dynamics])),
                                             MXLDirection.Kind(content: .rehearsal([rehearsal])),
-                                            MXLDirection.Kind(content: .symbol(symbol)),
-                                            MXLDirection.Kind(content: .words(words))])
+                                            MXLDirection.Kind(content: .words([.words(words),
+                                                                               .symbol(symbol),
+                                                                               .words(words)]))])
 
         try expectRoundTrip(items: [.direction(direction)])
     }
@@ -264,5 +265,65 @@ extension MXLFormatterWriterDirectionTests {
                            notations: [MXLNotations(items: [.dynamics(dynamics)])])
 
         try expectRoundTrip(items: [.note(note)])
+    }
+
+    @Test
+    func writeAccordionRegistration_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <accordion-registration id="a1" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom"><accordion-high/>
+            <accordion-middle>2</accordion-middle><accordion-low/></accordion-registration>
+            """#,
+                                    MXLParser.parseAccordionRegistration) { $0.writeAccordionRegistration($1) }
+    }
+
+    @Test
+    func writeCoda_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <coda id="c1" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom"
+            smufl="codaSquare"/>
+            """#,
+                                    MXLParser.parseCoda) { $0.writeCoda($1) }
+    }
+
+    @Test
+    func writeDashes_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <dashes id="d1" type="continue" number="2" dash-length="3" space-length="4" default-x="10" default-y="20"
+            relative-x="-5" relative-y="2.5" color="#800080"/>
+            """#,
+                                    MXLParser.parseDashes) { $0.writeDashes($1) }
+    }
+
+    @Test
+    func writeDirection_keepsEditorial() {
+        withKnownIssue("footnote and level are not written yet") {
+            try expectFaithfulRoundTrip(#"""
+                <direction><direction-type><damp-all/></direction-type><footnote>See preface</footnote>
+                <level reference="yes">editorial</level></direction>
+                """#,
+                                        MXLParser.parseDirection) { $0.writeDirection($1) }
+        }
+    }
+
+    @Test
+    func writeDirection_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <direction id="d1" placement="above" directive="yes" system="also-top"><direction-type id="t1"><damp-all id="a1"
+            halign="center"/></direction-type><offset sound="yes">2</offset><voice>1</voice><staff>2</staff><sound tempo="90"/>
+            <listening><sync type="tempo"/></listening></direction>
+            """#,
+                                    MXLParser.parseDirection) { $0.writeDirection($1) }
+    }
+
+    @Test
+    func writeDynamics_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <dynamics id="d1" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom" placement="below"
+            underline="1" overline="2" line-through="3" enclosure="oval"><ff/></dynamics>
+            """#,
+                                    MXLParser.parseDynamics) { $0.writeDynamics($1) }
     }
 }

@@ -60,9 +60,7 @@ extension MXLFormatter.Writer {
 
             writeMetronomeBeatUnitContent(content)
 
-        case let .metronomeArrows(hasMetronomeArrows, note, relation, _):
-            // The parser reads every <metronome-note> into both `note` and `secondNote`, so
-            // the note list is written once; `secondNote` is reconstructed on re-parse.
+        case let .metronomeArrows(hasMetronomeArrows, note, relation, secondNote):
             if hasMetronomeArrows {
                 writeEmptyElement(.metronomeArrows)
             }
@@ -73,6 +71,10 @@ extension MXLFormatter.Writer {
 
             if let relation {
                 writeTextElement(.metronomeRelation, relation)
+
+                for note in secondNote {
+                    writeMetronomeNote(note)
+                }
             }
         }
     }

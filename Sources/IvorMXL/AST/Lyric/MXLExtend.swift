@@ -10,7 +10,8 @@ public struct MXLExtend {
 
     /// Creates a new `MXLExtend`.
     ///
-    /// - Parameter kind:      Whether this is the start, stop, or continuation of the extend line.
+    /// - Parameter kind:      The part of the extend line that this element marks: the start, the stop, or a
+    ///                        continuation.
     /// - Parameter position:  For most elements, any program will compute a default x and y position. The position
     ///                        attributes let this be changed two ways.
     /// - Parameter color:     The color attribute group indicates the color of an element.
@@ -27,7 +28,7 @@ public struct MXLExtend {
     /// The color attribute group indicates the color of an element.
     public let color: MXLColor?
 
-    /// Whether this is the start, stop, or continuation of the extend line.
+    /// The part of the extend line that this element marks: the start, the stop, or a continuation.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopContinue?

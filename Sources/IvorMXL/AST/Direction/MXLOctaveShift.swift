@@ -14,10 +14,11 @@ public struct MXLOctaveShift {
     /// - Parameter id:           The optional-unique-id attribute group allows an element to optionally specify an ID
     ///                           that is unique to the entire document. This attribute group is not used for a required
     ///                           id attribute, or for an id attribute that specifies an id reference.
-    /// - Parameter kind:         Whether the shifted notes are up or down, and whether this element starts, stops, or
-    ///                           continues the shift.
+    /// - Parameter kind:         The type of octave shift: the start of an upward or downward shift, the stop of a
+    ///                           shift, or a continuation of one.
     /// - Parameter number:       Distinguishes multiple octave shifts occurring simultaneously.
-    /// - Parameter size:         Defaults to `8`.
+    /// - Parameter size:         The size of the octave shift: `8` for one octave or `15` for two octaves. Defaults to
+    ///                           `8`.
     /// - Parameter dashLength:   The length, in tenths, of the dashes in a dashed line. Ignored if the corresponding
     ///                           line-type attribute is not dashed.
     /// - Parameter spaceLength:  The length, in tenths, of the spaces in a dashed line. Ignored if the corresponding
@@ -76,7 +77,8 @@ public struct MXLOctaveShift {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether the shifted notes are up or down, and whether this element starts, stops, or continues the shift.
+    /// The type of octave shift: the start of an upward or downward shift, the stop of a shift, or a continuation of
+    /// one.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLUpDownStopContinue
@@ -135,7 +137,7 @@ public struct MXLOctaveShift {
     /// local tenths of a staff resized by the staff-size element.
     public let position: MXLPosition
 
-    /// Defaults to `8`.
+    /// The size of the octave shift: `8` for one octave or `15` for two octaves. Defaults to `8`.
     ///
     /// Maps to the MusicXML `size` attribute.
     public let size: Int

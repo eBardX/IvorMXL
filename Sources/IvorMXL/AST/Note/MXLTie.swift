@@ -11,7 +11,7 @@ public struct MXLTie {
 
     /// Creates a new `MXLTie`.
     ///
-    /// - Parameter kind:      Whether this element marks the start or the stop of the tie.
+    /// - Parameter kind:      The part of the tie that this element marks: the start or the stop.
     /// - Parameter timeOnly:  Indicates which times through a repeat this tie is played, if only particular times.
     public init(kind: MXLStartStop,
                 timeOnly: MXLTimeOnly? = nil) {
@@ -21,7 +21,7 @@ public struct MXLTie {
 
     // MARK: Public Instance Properties
 
-    /// Whether this element marks the start or the stop of the tie.
+    /// The part of the tie that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop

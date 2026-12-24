@@ -63,7 +63,12 @@ extension MXLFormatterWriterPlaybackTests {
                                                               port: 1),
                                     midiInstrument: instrument,
                                     play: play)
-        let group1 = MXLSound.Group(instrumentChange: MXLInstrumentChange(id: "IC1"))
+        let virtualInstrumentData = MXLVirtualInstrumentData(instrumentSound: "wind.flutes.flute.alto",
+                                                             content: .ensemble(4),
+                                                             virtualInstrument: MXLVirtualInstrument(virtualLibrary: "Library",
+                                                                                                     virtualName: "Alto Flute"))
+        let group1 = MXLSound.Group(instrumentChange: MXLInstrumentChange(id: "IC1",
+                                                                          virtualInstrumentData: virtualInstrumentData))
         let sound = MXLSound(id: "S1",
                              group: [group0, group1],
                              swing: MXLSwing(content: .first(2,
@@ -91,5 +96,11 @@ extension MXLFormatterWriterPlaybackTests {
                              sostenutoPedal: .no)
 
         try expectRoundTrip(items: [.sound(sound)])
+    }
+
+    @Test(arguments: ["16th", "eighth"])
+    func writeSwing_keepsEveryType(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<swing><first>2</first><second>1</second><swing-type>\#(value)</swing-type></swing>"#,
+                                    MXLParser.parseSwing) { $0.writeSwing($1) }
     }
 }

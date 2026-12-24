@@ -50,8 +50,8 @@ extension MXLParser {
 
     // MARK: Internal Type Aliases
 
+    internal typealias BaseNode   = XestiXML.XMLNode<MXLElementName, MXLAttributeName>
     internal typealias BaseParser = XestiXML.XMLParser<MXLElementName, MXLAttributeName>
-    internal typealias Node       = XestiXML.XMLNode<MXLElementName, MXLAttributeName>
 
     // MARK: Internal Type Properties
 

@@ -11,7 +11,7 @@ public struct MXLHole {
     ///
     /// - Parameter kind:       The content of the optional hole-type element indicates what the hole symbol represents
     ///                         in terms of instrument fingering or other techniques.
-    /// - Parameter closed:     Whether the hole is closed, open, or half-open.
+    /// - Parameter closed:     The state of the hole: closed, open, or half-open.
     /// - Parameter shape:      The optional hole-shape element indicates the shape of the hole symbol; the default is a
     ///                         circle.
     /// - Parameter position:   For most elements, any program will compute a default x and y position. The position
@@ -43,7 +43,7 @@ public struct MXLHole {
 
     // MARK: Public Instance Properties
 
-    /// Whether the hole is closed, open, or half-open.
+    /// The state of the hole: closed, open, or half-open.
     ///
     /// Maps to a nested MusicXML `<hole-closed>` element.
     public let closed: Closed

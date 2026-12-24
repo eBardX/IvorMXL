@@ -15,7 +15,8 @@ public struct MXLBracket {
     /// - Parameter id:           The optional-unique-id attribute group allows an element to optionally specify an ID
     ///                           that is unique to the entire document. This attribute group is not used for a required
     ///                           id attribute, or for an id attribute that specifies an id reference.
-    /// - Parameter kind:         Whether this is the start, stop, or continuation of the bracket.
+    /// - Parameter kind:         The part of the bracket that this element marks: the start, the stop, or a
+    ///                           continuation.
     /// - Parameter number:       Distinguishes this bracket from other brackets that might be active at the same time.
     /// - Parameter lineEnd:      Specifies if there is a jog up or down (or both), an arrow, or nothing at the start or
     ///                           end of the bracket.
@@ -73,7 +74,7 @@ public struct MXLBracket {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this is the start, stop, or continuation of the bracket.
+    /// The part of the bracket that this element marks: the start, the stop, or a continuation.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopContinue

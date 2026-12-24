@@ -36,6 +36,15 @@ extension MXLFormatterWriterTechnical2Tests {
     }
 
     @Test
+    func writeStringMute_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <string-mute id="s1" type="on" default-x="10" default-y="20" relative-x="-5" relative-y="2.5" font-family="Garamond"
+            font-style="italic" font-size="12" font-weight="bold" color="#800080" halign="right" valign="bottom"/>
+            """#,
+                                    MXLParser.parseStringMute) { $0.writeStringMute($1) }
+    }
+
+    @Test
     func writeStringMute_roundTrips() throws {
         let original = try MXLParser.parseStringMute(node(#"<string-mute type="off" halign="right"/>"#))
         let written = writtenNode { $0.writeStringMute(original) }
@@ -52,6 +61,12 @@ extension MXLFormatterWriterTechnical2Tests {
     }
 
     @Test
+    func writeTechnical_keepsID() throws {
+        try expectFaithfulRoundTrip(#"<technical id="t1"><up-bow/></technical>"#,
+                                    MXLParser.parseTechnical) { $0.writeTechnical($1) }
+    }
+
+    @Test
     func writeTechnical_roundTrips() throws {
         let original = try MXLParser.parseTechnical(node(#"""
             <technical><up-bow/><fingering substitution="yes">3</fingering><string>2</string><fret>5</fret>
@@ -62,5 +77,31 @@ extension MXLFormatterWriterTechnical2Tests {
         let written = writtenNode { $0.writeTechnical(original) }
 
         #expect(try MXLParser.parseTechnical(written) == original)
+    }
+
+    @Test(arguments: ["brass-bend",
+                      "double-tongue",
+                      "down-bow",
+                      "fingernails",
+                      "flip",
+                      "golpe",
+                      "half-muted",
+                      "open",
+                      "open-string",
+                      "smear",
+                      "snap-pizzicato",
+                      "stopped",
+                      "thumb-position",
+                      "triple-tongue",
+                      "up-bow"])
+    func writeTechnicalItem_keepsEveryPlacementMark(_ value: String) throws {
+        try expectFaithfulRoundTrip(##"<\##(value) default-x="10" color="#800080" placement="above"/>"##,
+                                    MXLParser.parseTechnicalItem) { $0.writeTechnicalItem($1) }
+    }
+
+    @Test(arguments: ["half-muted", "open", "stopped"])
+    func writeTechnicalItem_keepsSmufl(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<\#(value) smufl="guitarOpenPedal"/>"#,
+                                    MXLParser.parseTechnicalItem) { $0.writeTechnicalItem($1) }
     }
 }

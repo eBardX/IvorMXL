@@ -3,10 +3,35 @@
 import Foundation
 @testable import IvorMXL
 import Testing
+import XestiArchive
 import XestiTools
 import XestiXML
 
 // MARK: -
+
+// A compressed MusicXML archive, for tests of damaged or unusual archives. An
+// entry passed as `nil` is left out.
+func archive(container: String?,
+             score: String?) throws -> Data {
+    let root = FileWrapper(directoryWithFileWrappers: [:])
+
+    if let container {
+        let metaInfo = FileWrapper(directoryWithFileWrappers: [:])
+
+        metaInfo.addRegularFile(withContents: Data(container.utf8),
+                                preferredFilename: "container.xml")
+        metaInfo.preferredFilename = "META-INF"
+
+        root.addFileWrapper(metaInfo)
+    }
+
+    if let score {
+        root.addRegularFile(withContents: Data(score.utf8),
+                            preferredFilename: "score.xml")
+    }
+
+    return try root.zip().contentsOfRegularFile()
+}
 
 func articulationsXML(_ articulations: String) -> String {
     measureXML("""
@@ -36,6 +61,12 @@ func ornamentsXML(_ ornaments: String) -> String {
       </notations>
     </note>
     """)
+}
+
+func containerXML(mediaType: String?) -> String {
+    let attribute = mediaType.map { #" media-type="\#($0)""# } ?? ""
+
+    return #"<container><rootfiles><rootfile full-path="score.xml"\#(attribute)/></rootfiles></container>"#
 }
 
 func diagnostics(for xml: String) throws -> [MXLParser.Diagnostic] {
@@ -77,6 +108,24 @@ func document(partListItems: [MXLPartList.Item]) -> MXLDocument {
     return MXLDocument(content: .scorePartwise(score),
                        isNormalized: true,
                        isValidated: true)
+}
+
+// Parses a fragment, writes it back, and expects nothing to be lost on either
+// side. Comparing the parsed values alone would miss an attribute or element the
+// parser ignores, so the written node is also checked against the source.
+func expectFaithfulRoundTrip<T: Equatable>(_ xml: String,
+                                           _ parse: (MXLParser.Node) throws -> T,
+                                           _ write: (inout MXLFormatter.Writer, T) -> Void,
+                                           sourceLocation: SourceLocation = #_sourceLocation) throws {
+    let source = try node(xml)
+    let original = try parse(source)
+    let written = writtenNode { write(&$0, original) }
+
+    #expect(lostContent(from: source,
+                        in: written).isEmpty,
+            sourceLocation: sourceLocation)
+    #expect(try parse(written) == original,
+            sourceLocation: sourceLocation)
 }
 
 func expectRoundTrip(_ fixture: FixtureLoader.Fixture,
@@ -197,6 +246,62 @@ func hasFormatting(_ text: MXLPartName.Text) -> Bool {
     text.color != nil || text.justify != nil || text.printsObject != nil || text.font != MXLFont()
 }
 
+func isParseFailure(_ error: any Error) -> Bool {
+    guard case .parseFailure = error as? MXLParser.Error
+    else { return false }
+
+    return true
+}
+
+// Whether two texts are identical or spell the same number: the writer may emit
+// `10` as `10.0`.
+func isSameText(_ text1: String,
+                _ text2: String) -> Bool {
+    if let number1 = Double(text1),
+       let number2 = Double(text2) {
+        return number1 == number2
+    }
+
+    return text1 == text2
+}
+
+// Describes everything in the source node that is absent from, or different
+// in, the written node. Anything the writer adds, such as a default value, is
+// not reported.
+func lostContent(from source: MXLParser.Node,
+                 in written: MXLParser.Node) -> [String] {
+    let name = source.name ?? "?"
+
+    guard source.element == written.element
+    else { return ["<\(name)> became <\(written.name ?? "?")>"] }
+
+    var losses: [String] = []
+
+    for (attribute, value) in source.attributes ?? [:]
+        where !isSameText(value, written.attributes?[attribute] ?? "") {
+        losses.append("\(name)/@\(attribute) \(value) became \(written.attributes?[attribute] ?? "nil")")
+    }
+
+    let sourceChildren = (source.children ?? []).filter { $0.element != nil }
+    let writtenChildren = (written.children ?? []).filter { $0.element != nil }
+
+    if sourceChildren.isEmpty,
+       !isSameText(source.value ?? "", written.value ?? "") {
+        losses.append("<\(name)> \(source.value ?? "") became \(written.value ?? "")")
+    }
+
+    if sourceChildren.count != writtenChildren.count {
+        losses.append("<\(name)> \(sourceChildren.count) children became \(writtenChildren.count)")
+    }
+
+    for (sourceChild, writtenChild) in zip(sourceChildren, writtenChildren) {
+        losses += lostContent(from: sourceChild,
+                              in: writtenChild)
+    }
+
+    return losses
+}
+
 func measureXML(_ items: String) -> String {
     """
     <?xml version="1.0" encoding="UTF-8"?>
@@ -226,7 +331,7 @@ func musicItems(_ score: MXLScorePartwise) -> [MXLMusicItem] {
 // functions take. The parser discards whitespace-only text between elements,
 // so a long fragment may be laid out across several lines.
 func node(_ xml: String) throws -> MXLParser.Node {
-    try MXLParser.BaseParser().parse(Data(xml.utf8)).root
+    try MXLParser.Node(MXLParser.BaseParser().parse(Data(xml.utf8)).root)
 }
 
 func normalize(_ name: String) throws -> (MXLScorePartwise, [MXLNormalizer.Change]) {
@@ -272,6 +377,16 @@ func parse(_ name: String) throws -> MXLDocument {
 
 func partwise(_ name: String) throws -> MXLScorePartwise {
     guard case let .scorePartwise(score) = try parse(name).content
+    else { throw MXLScoreTransformTestError.unsupportedContent }
+
+    return score
+}
+
+func partwise(xml: String) throws -> MXLScorePartwise {
+    let (document, _) = try MXLParser().parse(Data(xml.utf8),
+                                              compressed: false)
+
+    guard case let .scorePartwise(score) = document.content
     else { throw MXLScoreTransformTestError.unsupportedContent }
 
     return score
@@ -419,18 +534,18 @@ func verify(_ document: MXLDocument,
 }
 
 // The element a writer function emits, for functions that emit exactly one.
-func writtenNode(_ write: (inout MXLFormatter.Writer) -> Void) -> MXLFormatter.Node {
+func writtenNode(_ write: (inout MXLFormatter.Writer) -> Void) -> MXLParser.Node {
     var writer = MXLFormatter.Writer()
 
     write(&writer)
 
-    return writer.document.root
+    return MXLParser.Node(writer.document.root)
 }
 
 // The element a writer function's output is wrapped in, for functions that
 // write an element's content rather than the element itself.
 func writtenNode(in element: MXLElementName,
-                 _ write: (inout MXLFormatter.Writer) -> Void) -> MXLFormatter.Node {
+                 _ write: (inout MXLFormatter.Writer) -> Void) -> MXLParser.Node {
     var writer = MXLFormatter.Writer()
 
     writer.openElement(element)
@@ -439,12 +554,12 @@ func writtenNode(in element: MXLElementName,
 
     writer.closeElement()
 
-    return writer.document.root
+    return MXLParser.Node(writer.document.root)
 }
 
 // Every element a writer function emits, for functions that may emit any
 // number of siblings; they are collected under a throwaway `<measure>`.
-func writtenNodes(_ write: (inout MXLFormatter.Writer) -> Void) -> [MXLFormatter.Node] {
+func writtenNodes(_ write: (inout MXLFormatter.Writer) -> Void) -> [MXLParser.Node] {
     writtenNode(in: .measure, write).children ?? []
 }
 

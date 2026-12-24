@@ -33,9 +33,9 @@ extension MXLPrint {
         ///                               music data within a measure. In multi-part music this should be placed in the
         ///                               same position within each part, or the results are undefined.
         /// - Parameter blankPage:        The number of blank pages to insert before the current measure. Ignored if
-        ///                               `newPage` is not `true`. Blank pages have no music, but may have text or
+        ///                               `startsNewPage` is not `true`. Blank pages have no music, but may have text or
         ///                               images specified by the credit element.
-        /// - Parameter pageNumber:       The number of a new page. Ignored if `newPage` is not `true`.
+        /// - Parameter pageNumber:       The number of a new page. Ignored if `startsNewPage` is not `true`.
         public init(staffSpacing: MXLTenths? = nil,
                     startsNewSystem: Bool? = nil,
                     startsNewPage: Bool? = nil,
@@ -50,13 +50,13 @@ extension MXLPrint {
 
         // MARK: Public Instance Properties
 
-        /// The number of blank pages to insert before the current measure. Ignored if `newPage` is not `true`. Blank
-        /// pages have no music, but may have text or images specified by the credit element.
+        /// The number of blank pages to insert before the current measure. Ignored if `startsNewPage` is not `true`.
+        /// Blank pages have no music, but may have text or images specified by the credit element.
         ///
         /// Maps to the MusicXML `blank-page` attribute.
         public let blankPage: Int?
 
-        /// The number of a new page. Ignored if `newPage` is not `true`.
+        /// The number of a new page. Ignored if `startsNewPage` is not `true`.
         ///
         /// Maps to the MusicXML `page-number` attribute.
         public let pageNumber: String?

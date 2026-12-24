@@ -44,6 +44,17 @@ extension MXLFormatterWriterScoreTests {
     }
 
     @Test
+    func writeScorePartwisePartMeasure_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"<measure id="m1" number="X1" implicit="yes" non-controlling="yes" text="1a" width="120"/>"#,
+                                    { node in
+                                        var diagnostics: [MXLParser.Diagnostic] = []
+
+                                        return try MXLParser.parseScorePartwisePartMeasure(node, &diagnostics)
+                                    },
+                                    { $0.writeScorePartwisePartMeasure($1) })
+    }
+
+    @Test
     func writeScorePartwisePartMeasure_omitsFalseFlags() {
         let measure = MXLScorePartwise.Part.Measure(number: "3",
                                                     items: [])

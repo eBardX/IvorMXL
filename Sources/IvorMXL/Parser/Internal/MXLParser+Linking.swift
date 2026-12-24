@@ -20,11 +20,17 @@ extension MXLParser {
     }
 
     internal static func parseXLink(_ node: Node) throws -> MXLXLink {
-        try MXLXLink(href: node.valueOfRequiredAttribute(.xlinkHref),
-                     actuate: node.valueOfOptionalAttribute(.xlinkActuate, parseXLinkActuate) ?? .onRequest,
-                     role: node.valueOfOptionalAttribute(.xlinkRole),
-                     show: node.valueOfOptionalAttribute(.xlinkShow, parseXLinkShow) ?? .replace,
-                     title: node.valueOfOptionalAttribute(.xlinkTitle))
+        //
+        // The type can only be "simple", so reading it is enough to keep it
+        // from being reported as ignored.
+        //
+        _ = try node.valueOfOptionalAttribute(.xlinkType)
+
+        return try MXLXLink(href: node.valueOfRequiredAttribute(.xlinkHref),
+                            actuate: node.valueOfOptionalAttribute(.xlinkActuate, parseXLinkActuate) ?? .onRequest,
+                            role: node.valueOfOptionalAttribute(.xlinkRole),
+                            show: node.valueOfOptionalAttribute(.xlinkShow, parseXLinkShow) ?? .replace,
+                            title: node.valueOfOptionalAttribute(.xlinkTitle))
     }
 
     internal static func parseXLinkActuate(_ text: String) -> MXLXLink.Actuate? {

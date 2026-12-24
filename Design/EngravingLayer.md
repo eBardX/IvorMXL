@@ -13,7 +13,7 @@ See §7 for how to re-verify after changing the AST.
 ## §1 Definition
 
 A type or property is engraving if removing it changes how a score *looks* when
-rendered, but not what a performer would *play*. Positions, fonts, colours, margins,
+rendered, but not what a performer would *play*. Positions, fonts, colors, margins,
 line geometry, glyph overrides, and print toggles are engraving. Pitches, durations,
 dynamics, articulations, and structural markings are not.
 

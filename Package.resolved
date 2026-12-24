@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/eBardX/XestiXML.git",
       "state" : {
-        "revision" : "926bf94eefd0bb0499bb8c5ff08828b56711073b",
-        "version" : "5.0.1"
+        "revision" : "73ab5ce52b6ab9268aa869988cf12a21abb9c783",
+        "version" : "5.0.2"
       }
     },
     {

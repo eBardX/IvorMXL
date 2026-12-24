@@ -160,6 +160,23 @@ extension MXLValidatorCheckerTests {
     }
 
     @Test
+    func validate_reportsPartGroupStopWithNoStart() {
+        let group = MXLPartGroup(stretchesTimeSignature: false,
+                                 kind: .stop,
+                                 number: "1")
+        let scorePart = MXLScorePart(id: "P1",
+                                     name: MXLPartName(value: "Music",
+                                                       text: MXLPartName.Text()))
+        let score = MXLScorePartwise(partList: MXLPartList(items: [.scorePart(scorePart),
+                                                                   .partGroup(group)]),
+                                     parts: [MXLScorePartwise.Part(id: "P1",
+                                                                   measures: [])])
+        let (_, issues) = validate(score)
+
+        #expect(issues == [.unbalancedPartGroup(number: "1")])
+    }
+
+    @Test
     func validate_reportsUnbalancedPartGroup() {
         let group = MXLPartGroup(stretchesTimeSignature: false,
                                  kind: .start,

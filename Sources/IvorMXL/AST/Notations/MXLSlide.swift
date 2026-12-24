@@ -17,8 +17,9 @@ public struct MXLSlide {
     ///                           that is unique to the entire document. This attribute group is not used for a required
     ///                           id attribute, or for an id attribute that specifies an id reference.
     /// - Parameter value:        The value of this element.
-    /// - Parameter kind:         Whether this element marks the start or the stop of the slide.
-    /// - Parameter number:       Defaults to `1`.
+    /// - Parameter kind:         The part of the slide that this element marks: the start or the stop.
+    /// - Parameter number:       The number that distinguishes this slide from other slides that might be active at the
+    ///                           same time. Defaults to `1`.
     /// - Parameter lineKind:     The line-type attribute distinguishes between solid, dashed, dotted, and wavy lines.
     /// - Parameter dashLength:   The length, in tenths, of the dashes in a dashed line. Ignored if the corresponding
     ///                           line-type attribute is not dashed.
@@ -98,7 +99,7 @@ public struct MXLSlide {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this element marks the start or the stop of the slide.
+    /// The part of the slide that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop
@@ -108,7 +109,8 @@ public struct MXLSlide {
     /// Maps to the MusicXML `line-type` attribute.
     public let lineKind: MXLLineKind?
 
-    /// Defaults to `1`.
+    /// The number that distinguishes this slide from other slides that might be active at the same time. Defaults to
+    /// `1`.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: MXLNumberLevel

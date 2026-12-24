@@ -15,8 +15,9 @@ public struct MXLHammerOnPullOff {
     /// Creates a new `MXLHammerOnPullOff`.
     ///
     /// - Parameter value:      The value of this element.
-    /// - Parameter kind:       Whether this is the start or stop of the hammer-on or pull-off.
-    /// - Parameter number:     Defaults to `1`.
+    /// - Parameter kind:       The part of the hammer-on or pull-off that this element marks: the start or the stop.
+    /// - Parameter number:     The number that distinguishes this hammer-on or pull-off from other hammer-ons or
+    ///                         pull-offs that might be active at the same time. Defaults to `1`.
     /// - Parameter position:   For most elements, any program will compute a default x and y position. The position
     ///                         attributes let this be changed two ways.
     /// - Parameter font:       The font attribute group gathers together attributes for determining the font within a
@@ -56,12 +57,13 @@ public struct MXLHammerOnPullOff {
     /// vs. a music font.
     public let font: MXLFont
 
-    /// Whether this is the start or stop of the hammer-on or pull-off.
+    /// The part of the hammer-on or pull-off that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop
 
-    /// Defaults to `1`.
+    /// The number that distinguishes this hammer-on or pull-off from other hammer-ons or pull-offs that might be active
+    /// at the same time. Defaults to `1`.
     ///
     /// Maps to the MusicXML `number` attribute.
     public let number: MXLNumberLevel

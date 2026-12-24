@@ -13,8 +13,6 @@ extension MXLParserDiagnosticTests {
     @Test
     func message_isNotEmpty() {
         let allCases: [MXLParser.Diagnostic] = [.defaultedVersion,
-                                                .deprecatedAttribute("staff-spacing"),
-                                                .deprecatedElement("directive"),
                                                 .droppedZeroDuration("forward"),
                                                 .ignoredAttribute("bogus"),
                                                 .ignoredElement("bogus"),
@@ -28,7 +26,7 @@ extension MXLParserDiagnosticTests {
     @Test
     func message_quotesTheAssociatedValue() {
         #expect(MXLParser.Diagnostic.malformedVersion("4").message.contains("‘4’"))
-        #expect(MXLParser.Diagnostic.deprecatedElement("directive").message.contains("‘directive’"))
+        #expect(MXLParser.Diagnostic.ignoredElement("directive").message.contains("‘directive’"))
     }
 
     @Test
@@ -48,6 +46,22 @@ extension MXLParserDiagnosticTests {
                     || diagnostic == .malformedVersion("4"),
                     "\(fixture.testDescription) produced \(diagnostic.message)")
         }
+    }
+
+    @Test
+    func parse_ignoredContentIsReportedInDocumentOrder() throws {
+        let xml = articulationsXML("""
+        <staccato bogus="1" placement="above"/>
+        <accent>
+          <beam/>
+        </accent>
+        """).replacingOccurrences(of: "<duration>1</duration>",
+                                  with: "<duration>1</duration><duration>2</duration><tempo><beam/></tempo>")
+
+        #expect(try diagnostics(for: xml).filter { $0 != .defaultedVersion } == [.ignoredElement("duration"),
+                                                                                 .ignoredElement("tempo"),
+                                                                                 .ignoredAttribute("bogus"),
+                                                                                 .ignoredElement("beam")])
     }
 
     @Test

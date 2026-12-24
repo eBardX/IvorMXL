@@ -4,13 +4,13 @@
 /// the tuplet-actual and tuplet-normal elements, or neither.
 public enum MXLShowTuplet {
 
-    /// Show only the tuplet-actual element.
+    /// The tuplet-actual element only.
     case actual
 
-    /// Show both the tuplet-actual and tuplet-normal elements.
+    /// Both the tuplet-actual and tuplet-normal elements.
     case both
 
-    /// Show neither the tuplet-actual nor the tuplet-normal element.
+    /// Neither the tuplet-actual nor the tuplet-normal element.
     case neither
 }
 

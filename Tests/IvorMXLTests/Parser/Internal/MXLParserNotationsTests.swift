@@ -19,6 +19,13 @@ extension MXLParserNotationsTests {
     }
 
     @Test
+    func parseArticulationsItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseArticulationsItem(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseBreathMarkValue_invalidValue() {
         #expect(MXLParser.parseBreathMarkValue("bogus") == nil)
     }

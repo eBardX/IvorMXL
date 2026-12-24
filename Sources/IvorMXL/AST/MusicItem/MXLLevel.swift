@@ -3,8 +3,8 @@
 /// The level type is used to specify editorial information for different MusicXML elements. The content contains
 /// identifying and/or descriptive text about the editorial status of the parent element.
 ///
-/// If the reference attribute is yes, this indicates editorial information that is for display only and should
-/// not affect playback. For instance, a modern edition of older music may set reference=“yes” on the attributes
+/// If the reference attribute is yes, this indicates editorial information that is for display only and should not
+/// affect playback. For instance, a modern edition of older music may set `reference="yes"` on the attributes
 /// containing the music’s original clef, key, and time signature. It is no if not specified.
 ///
 /// The type attribute indicates whether the editorial information applies to the start of a series of symbols,
@@ -23,8 +23,8 @@ public struct MXLLevel {
     ///                               display only and should not affect playback — for instance, a modern edition of
     ///                               older music may set this to `true` on the attributes containing the music’s
     ///                               original clef, key, and time signature.
-    /// - Parameter kind:             Whether the editorial information applies to the start of a series of symbols, the
-    ///                               end of a series of symbols, or a single symbol.
+    /// - Parameter kind:             The extent of the editorial information: the start of a series of symbols, the end
+    ///                               of a series of symbols, or a single symbol.
     /// - Parameter display:          The level-display attribute group specifies three common ways to indicate
     ///                               editorial indications: putting parentheses or square brackets around a symbol, or
     ///                               making the symbol a different size. If not specified, they are left to application
@@ -55,8 +55,8 @@ public struct MXLLevel {
     /// Maps to the MusicXML `reference` attribute.
     public let isReferenceOnly: Bool?
 
-    /// Whether the editorial information applies to the start of a series of symbols, the end of a series of
-    /// symbols, or a single symbol.
+    /// The extent of the editorial information: the start of a series of symbols, the end of a series of symbols, or a
+    /// single symbol.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopSingle?

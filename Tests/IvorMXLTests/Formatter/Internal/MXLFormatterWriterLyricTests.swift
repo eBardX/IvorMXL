@@ -61,4 +61,37 @@ extension MXLFormatterWriterLyricTests {
 
         try expectRoundTrip(lyric: [lyric])
     }
+
+    @Test
+    func writeLyric_keepsEditorial() {
+        withKnownIssue("footnote and level are not written yet") {
+            try expectFaithfulRoundTrip(#"<lyric><text>a</text><footnote>See preface</footnote><level reference="yes">editorial</level></lyric>"#,
+                                        MXLParser.parseLyric) { $0.writeLyric($1) }
+        }
+    }
+
+    @Test
+    func writeLyric_keepsEveryDetail() throws {
+        try expectFaithfulRoundTrip(#"""
+            <lyric id="l1" number="1" name="verse" justify="left" default-x="10" default-y="20" relative-x="-5" relative-y="2.5"
+            placement="below" color="#800080" print-object="no" time-only="1,2"><syllabic>begin</syllabic><text>a</text>
+            <end-line/><end-paragraph/></lyric>
+            """#,
+                                    MXLParser.parseLyric) { $0.writeLyric($1) }
+    }
+
+    @Test
+    func writeLyricFont_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"""
+            <lyric-font number="1" name="verse" font-family="Garamond" font-style="italic" font-size="12"
+            font-weight="bold"/>
+            """#,
+                                    MXLParser.parseLyricFont) { $0.writeLyricFont($1) }
+    }
+
+    @Test
+    func writeLyricLanguage_keepsEveryAttribute() throws {
+        try expectFaithfulRoundTrip(#"<lyric-language number="1" name="verse" xml:lang="de"/>"#,
+                                    MXLParser.parseLyricLanguage) { $0.writeLyricLanguage($1) }
+    }
 }

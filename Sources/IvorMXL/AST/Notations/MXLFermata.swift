@@ -14,7 +14,7 @@ public struct MXLFermata {
     ///                        is unique to the entire document. This attribute group is not used for a required id
     ///                        attribute, or for an id attribute that specifies an id reference.
     /// - Parameter value:     The value of this element.
-    /// - Parameter kind:      Whether the fermata is upright or inverted. Upright if not specified.
+    /// - Parameter kind:      The appearance of the fermata, upright or inverted. Upright if not specified.
     /// - Parameter position:  For most elements, any program will compute a default x and y position. The position
     ///                        attributes let this be changed two ways.
     /// - Parameter font:      The font attribute group gathers together attributes for determining the font within a
@@ -57,7 +57,7 @@ public struct MXLFermata {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether the fermata is upright or inverted. Upright if not specified.
+    /// The appearance of the fermata, upright or inverted. Upright if not specified.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLUprightInverted

@@ -63,4 +63,22 @@ extension MXLFormatterWriterLayoutTests {
 
         try expectRoundTrip(items: [.print(print)])
     }
+
+    @Test
+    func writeAppearance_keepsOtherAppearance() throws {
+        try expectFaithfulRoundTrip(#"<appearance><other-appearance type="paper">cream</other-appearance></appearance>"#,
+                                    MXLParser.parseAppearance) { $0.writeAppearance($1) }
+    }
+
+    @Test(arguments: ["also-bottom", "also-top", "none", "only-bottom", "only-top"])
+    func writeMeasureNumbering_keepsEverySystemRelation(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<measure-numbering system="\#(value)">system</measure-numbering>"#,
+                                    MXLParser.parseMeasureNumbering) { $0.writeMeasureNumbering($1) }
+    }
+
+    @Test(arguments: ["measure", "none", "system"])
+    func writeMeasureNumbering_keepsEveryValue(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<measure-numbering>\#(value)</measure-numbering>"#,
+                                    MXLParser.parseMeasureNumbering) { $0.writeMeasureNumbering($1) }
+    }
 }

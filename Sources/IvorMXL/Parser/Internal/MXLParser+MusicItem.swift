@@ -135,6 +135,7 @@ extension MXLParser {
             //
             if _isZeroDuration(node) {
                 diagnostics.append(.droppedZeroDuration(node.element?.stringValue ?? ""))
+                node.markAllRead()
             } else {
                 try items.append(parseMusicItem(node))
             }

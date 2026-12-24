@@ -19,7 +19,7 @@ extension MXLDirectionKindTests {
     @Test
     func hashable() {
         let content = MXLDirection.Kind.Content.coda([MXLCoda()])
-        let otherContent = MXLDirection.Kind.Content.words(MXLFormattedTextID(value: "Allegro"))
+        let otherContent = MXLDirection.Kind.Content.words([.words(MXLFormattedTextID(value: "Allegro"))])
         let values: Set<MXLDirection.Kind> = [MXLDirection.Kind(content: content),
                                               MXLDirection.Kind(content: content),
                                               MXLDirection.Kind(content: otherContent)]
@@ -30,7 +30,7 @@ extension MXLDirectionKindTests {
     @Test
     func inequality() {
         let content = MXLDirection.Kind.Content.coda([MXLCoda()])
-        let otherContent = MXLDirection.Kind.Content.words(MXLFormattedTextID(value: "Allegro"))
+        let otherContent = MXLDirection.Kind.Content.words([.words(MXLFormattedTextID(value: "Allegro"))])
 
         #expect(MXLDirection.Kind(content: content) != MXLDirection.Kind(content: otherContent))
     }

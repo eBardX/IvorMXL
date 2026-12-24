@@ -19,6 +19,35 @@ extension MXLNormalizerPass3_1Tests {
         #expect(edited == score)
     }
 
+    @Test(arguments: [("\u{266D}VI", -1.0),
+                      ("bVI", -1.0),
+                      ("\u{266F}VI", 1.0),
+                      ("#VI", 1.0)])
+    func apply_replacesFunctionAccidentalWithAlter(_ function: String,
+                                                   _ alter: Double) throws {
+        let harmonyXML = "<harmony><function>\(function)</function><kind>major</kind></harmony>"
+        let score = try partwise(xml: measureXML(harmonyXML))
+
+        let (edited, _) = MXLNormalizer.Pass3_1().apply(to: score)
+
+        let harmony = try #require(firstMusicItem(edited) { item -> MXLHarmony? in
+            guard case let .harmony(harmony) = item
+            else { return nil }
+
+            return harmony
+        })
+
+        guard case let .numeral(numeral) = harmony.chord.first?.content
+        else {
+            Issue.record("Expected a numeral")
+
+            return
+        }
+
+        #expect(numeral.root.text == "VI")
+        #expect(numeral.alter?.value == alter)
+    }
+
     @Test
     func apply_replacesFunctionWithNumeral() throws {
         let score = try partwise("harmony-function.musicxml")

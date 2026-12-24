@@ -16,7 +16,7 @@ public struct MXLPrincipalVoice {
     ///                        is unique to the entire document. This attribute group is not used for a required id
     ///                        attribute, or for an id attribute that specifies an id reference.
     /// - Parameter value:     The value of this element.
-    /// - Parameter kind:      Whether this element marks the start or the stop of the principal voice marking.
+    /// - Parameter kind:      The part of the principal voice marking that this element marks: the start or the stop.
     /// - Parameter symbol:    The type of symbol used to indicate the principal or secondary voice.
     /// - Parameter position:  For most elements, any program will compute a default x and y position. The position
     ///                        attributes let this be changed two ways.
@@ -88,7 +88,7 @@ public struct MXLPrincipalVoice {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this element marks the start or the stop of the principal voice marking.
+    /// The part of the principal voice marking that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop

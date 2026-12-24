@@ -45,11 +45,6 @@ extension MXLNormalizer.Pass3_1 {
 
         return (edited, changes)
     }
-}
-
-// MARK: -
-
-extension MXLNormalizer.Pass3_1 {
 
     // MARK: Private Type Methods
 
@@ -66,6 +61,43 @@ extension MXLNormalizer.Pass3_1 {
         default:
             nil
         }
+    }
+
+    private static func _migrate(_ attributes: MXLAttributes,
+                                 _ changes: inout [MXLNormalizer.Change]) -> MXLAttributes {
+        let clefs = attributes.clef.map { clef -> MXLClef in
+            guard case .invisible = clef.content.sign
+            else { return clef }
+
+            changes.append(.replacedConstruct("clef/sign[none]", "clef/@print-object"))
+
+            return MXLClef(id: clef.id,
+                           content: MXLClef.Content(sign: .g,
+                                                    line: clef.content.line,
+                                                    octaveChange: clef.content.octaveChange),
+                           number: clef.number,
+                           isAdditional: clef.isAdditional,
+                           size: clef.size,
+                           isAfterBarline: clef.isAfterBarline,
+                           position: clef.position,
+                           font: clef.font,
+                           color: clef.color,
+                           printsObject: false)
+        }
+
+        return MXLAttributes(footnote: attributes.footnote,
+                             level: attributes.level,
+                             divisions: attributes.divisions,
+                             key: attributes.key,
+                             time: attributes.time,
+                             staves: attributes.staves,
+                             partSymbol: attributes.partSymbol,
+                             instruments: attributes.instruments,
+                             clef: clefs,
+                             staffDetails: attributes.staffDetails,
+                             content: attributes.content,
+                             directive: attributes.directive,
+                             measureStyle: attributes.measureStyle)
     }
 
     private static func _migrate(_ harmony: MXLHarmony,
@@ -132,49 +164,5 @@ extension MXLNormalizer.Pass3_1 {
         else { return nil }
 
         return MXLNumeral.Value(uintValue: UInt(value))
-    }
-}
-
-// MARK: -
-
-extension MXLNormalizer.Pass3_1 {
-
-    // MARK: Private Type Methods
-
-    private static func _migrate(_ attributes: MXLAttributes,
-                                 _ changes: inout [MXLNormalizer.Change]) -> MXLAttributes {
-        let clefs = attributes.clef.map { clef -> MXLClef in
-            guard case .invisible = clef.content.sign
-            else { return clef }
-
-            changes.append(.replacedConstruct("clef/sign[none]", "clef/@print-object"))
-
-            return MXLClef(id: clef.id,
-                           content: MXLClef.Content(sign: .g,
-                                                    line: clef.content.line,
-                                                    octaveChange: clef.content.octaveChange),
-                           number: clef.number,
-                           isAdditional: clef.isAdditional,
-                           size: clef.size,
-                           isAfterBarline: clef.isAfterBarline,
-                           position: clef.position,
-                           font: clef.font,
-                           color: clef.color,
-                           printsObject: false)
-        }
-
-        return MXLAttributes(footnote: attributes.footnote,
-                             level: attributes.level,
-                             divisions: attributes.divisions,
-                             key: attributes.key,
-                             time: attributes.time,
-                             staves: attributes.staves,
-                             partSymbol: attributes.partSymbol,
-                             instruments: attributes.instruments,
-                             clef: clefs,
-                             staffDetails: attributes.staffDetails,
-                             content: attributes.content,
-                             directive: attributes.directive,
-                             measureStyle: attributes.measureStyle)
     }
 }

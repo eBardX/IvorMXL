@@ -69,18 +69,11 @@ extension MXLDirection.Kind {
         /// A string mute on or off symbol.
         case stringMute(MXLStringMute)
 
-        /// The symbol element specifies a musical symbol using a canonical SMuFL glyph name. It is used when an
-        /// occasional musical symbol is interspersed into text. It should not be used in place of semantic markup, such
-        /// as metronome marks that mix text and symbols. Left justification is used if not specified. Enclosure is none
-        /// if not specified.
-        case symbol(MXLFormattedSymbolID)
-
         /// A crescendo or diminuendo wedge symbol.
         case wedge(MXLWedge)
 
-        /// The words element specifies a standard text direction. The enclosure is none if not specified. The language
-        /// is Italian (“it”) if not specified. Left justification is used if not specified.
-        case words(MXLFormattedTextID)
+        /// One or more pieces of a text direction, in order, each either words or a musical symbol.
+        case words([Words])
     }
 }
 

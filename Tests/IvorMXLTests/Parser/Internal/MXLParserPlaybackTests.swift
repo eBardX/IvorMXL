@@ -28,6 +28,20 @@ extension MXLParserPlaybackTests {
     }
 
     @Test
+    func parseListeningItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseListeningItem(node(#"<note/>"#))
+        }
+    }
+
+    @Test
+    func parseListenItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseListenItem(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseMidi16_validAndInvalid() {
         #expect(MXLParser.parseMidi16("16")?.uintValue == 16)
         #expect(MXLParser.parseMidi16("17") == nil)
@@ -78,6 +92,13 @@ extension MXLParserPlaybackTests {
 
         #expect(play.items.count == 4)
         #expect(play.items.first == .ipa("a"))
+    }
+
+    @Test
+    func parsePlayItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parsePlayItem(node(#"<note/>"#))
+        }
     }
 
     @Test

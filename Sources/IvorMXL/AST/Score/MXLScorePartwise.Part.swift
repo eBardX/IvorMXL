@@ -23,7 +23,7 @@ extension MXLScorePartwise {
         // MARK: Public Instance Properties
 
         /// In either partwise or timewise format, the part element has an id attribute that is an IDREF back to a
-        /// score- part in the part-list.
+        /// score-part in the part-list.
         ///
         /// Maps to the MusicXML `id` attribute.
         public let id: String

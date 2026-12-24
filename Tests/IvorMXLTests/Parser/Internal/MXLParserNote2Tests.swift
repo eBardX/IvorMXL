@@ -34,6 +34,13 @@ extension MXLParserNote2Tests {
     }
 
     @Test
+    func parseNoteNoteheadTextItem_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseNoteNoteheadTextItem(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseNoteNoteheadValue_invalidValue() {
         #expect(MXLParser.parseNoteNoteheadValue("bogus") == nil)
     }

@@ -447,9 +447,9 @@ supersedes M8:
 
 **4.0 only, separate schemas** — `container.xsd`: `container`, `rootfile`, `rootfiles`;
 `sounds.xsd`: `any`, `ensemble`, `solo`, `sound`, `sounds`. Neither is a `MXLDocument.Content` case.
-`container.xsd` is modelled by the **internal** `MXLContainer`, reachable only from the `.mxl` read
+`container.xsd` is modeled by the **internal** `MXLContainer`, reachable only from the `.mxl` read
 and write paths (`container.xsd:140`: the container element is the document element for the
-`META-INF/container.xml` file). `sounds.xsd` is not modelled at all: every published sounds file —
+`META-INF/container.xml` file). `sounds.xsd` is not modeled at all: every published sounds file —
 3.0, 3.1, and 4.0 — is a flat list of empty `<sound id="…"/>` elements, 886, 886, and 894 of them,
 with **zero** `<solo>`, `<ensemble>`, or `<any>` children in any version, so its whole information
 content is a list of ID strings. `Specifications/schema-4.0/sounds.xml` is instead the source of the

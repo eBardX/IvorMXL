@@ -12,8 +12,8 @@ public struct MXLRepeat {
 
     /// Creates a new `MXLRepeat`.
     ///
-    /// - Parameter direction:    Whether this repeat mark represents the start (forward) or end (backward) of the
-    ///                           repeated section.
+    /// - Parameter direction:    The direction of this repeat mark, which represents the start (forward) or end
+    ///                           (backward) of the repeated section.
     /// - Parameter times:        The number of times the repeated section is played. Only used with backward repeats
     ///                           that are not part of an ending.
     /// - Parameter isAfterJump:  A Boolean value indicating whether the repeats are played after a jump due to a da
@@ -31,7 +31,8 @@ public struct MXLRepeat {
 
     // MARK: Public Instance Properties
 
-    /// Whether this repeat mark represents the start (forward) or end (backward) of the repeated section.
+    /// The direction of this repeat mark, which represents the start (forward) or end (backward) of the repeated
+    /// section.
     ///
     /// Maps to the MusicXML `direction` attribute.
     public let direction: Direction

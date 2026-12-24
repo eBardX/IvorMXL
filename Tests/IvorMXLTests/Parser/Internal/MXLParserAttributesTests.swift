@@ -122,6 +122,13 @@ extension MXLParserAttributesTests {
     }
 
     @Test
+    func parseMeasureStyleContent_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseMeasureStyleContent(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parsePositiveDivisions_validAndInvalid() {
         #expect(MXLParser.parsePositiveDivisions("480")?.intValue == 480)
         #expect(MXLParser.parsePositiveDivisions("0") == nil)

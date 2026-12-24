@@ -45,4 +45,10 @@ extension MXLSmuflWavyLineGlyphNameTests {
         #expect(!MXLSmuflWavyLineGlyphName.isValid("wiggle"))
         #expect(!MXLSmuflWavyLineGlyphName.isValid("guitarStroke"))
     }
+
+    @Test
+    func isValid_guitarVibratoVariants() {
+        #expect(MXLSmuflWavyLineGlyphName.isValid("guitarWideVibratoStroke"))
+        #expect(!MXLSmuflWavyLineGlyphName.isValid("guitar VibratoStroke"))
+    }
 }

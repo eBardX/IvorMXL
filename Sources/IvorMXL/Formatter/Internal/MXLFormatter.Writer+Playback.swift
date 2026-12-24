@@ -7,8 +7,12 @@ extension MXLFormatter.Writer {
     // MARK: Internal Instance Methods
 
     internal mutating func writeInstrumentChange(_ instrumentChange: MXLInstrumentChange) {
-        writeEmptyElement(.instrumentChange,
-                          attributes: [(.id, instrumentChange.id)])
+        openElement(.instrumentChange,
+                    attributes: [(.id, instrumentChange.id)])
+
+        writeVirtualInstrumentData(instrumentChange.virtualInstrumentData)
+
+        closeElement()
     }
 
     internal mutating func writeMidiDevice(_ midiDevice: MXLMidiDevice) {

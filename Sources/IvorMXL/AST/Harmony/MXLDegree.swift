@@ -17,7 +17,7 @@ public struct MXLDegree {
     /// - Parameter value:         The degree of the chord being added, altered, or subtracted (1 for the root, 3 for
     ///                            the third, etc.).
     /// - Parameter alter:         The chromatic alteration for this degree.
-    /// - Parameter kind:          Whether this degree is an addition, alteration, or subtraction relative to the kind
+    /// - Parameter kind:          The type of this degree: an addition, alteration, or subtraction relative to the kind
     ///                            of the current chord.
     /// - Parameter printsObject:  A Boolean value indicating whether to print an object (e.g. a note or a rest).
     ///                            Defaults to `true` if not specified.
@@ -38,7 +38,7 @@ public struct MXLDegree {
     /// Maps to a nested MusicXML `<degree-alter>` element.
     public let alter: Alter
 
-    /// Whether this degree is an addition, alteration, or subtraction relative to the kind of the current chord.
+    /// The type of this degree: an addition, alteration, or subtraction relative to the kind of the current chord.
     ///
     /// Maps to a nested MusicXML `<degree-type>` element.
     public let kind: Kind

@@ -1,7 +1,7 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// If a program has other metadata not yet supported in the MusicXML format, it can go in the miscellaneous
-/// element. The miscellaneous type puts each separate part of metadata into its own miscellaneous-field type.
+/// The miscellaneous type holds other metadata not yet supported in the MusicXML format. It puts each separate part of
+/// metadata into its own miscellaneous-field type.
 ///
 /// Maps the MusicXML `<miscellaneous>` element.
 public struct MXLMiscellaneous {

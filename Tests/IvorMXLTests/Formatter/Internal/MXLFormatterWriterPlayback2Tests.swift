@@ -50,6 +50,38 @@ extension MXLFormatterWriterPlayback2Tests {
         #expect(try MXLParser.parsePlay(written) == original)
     }
 
+    @Test(arguments: ["bucket",
+                      "cup",
+                      "echo",
+                      "harmon-no-stem",
+                      "harmon-stem",
+                      "hat",
+                      "off",
+                      "on",
+                      "palm",
+                      "plunger",
+                      "practice",
+                      "solotone",
+                      "stop-hand",
+                      "stop-mute",
+                      "straight"])
+    func writePlayItem_keepsEveryMute(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<mute>\#(value)</mute>"#,
+                                    MXLParser.parsePlayItem) { $0.writePlayItem($1) }
+    }
+
+    @Test(arguments: ["high", "low", "medium", "medium-high", "medium-low", "very-low"])
+    func writePlayItem_keepsEverySemiPitched(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<semi-pitched>\#(value)</semi-pitched>"#,
+                                    MXLParser.parsePlayItem) { $0.writePlayItem($1) }
+    }
+
+    @Test(arguments: ["always-event", "event", "mostly-event", "mostly-tempo", "none", "tempo"])
+    func writeSync_keepsEveryType(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<sync type="\#(value)"/>"#,
+                                    MXLParser.parseSync) { $0.writeSync($1) }
+    }
+
     @Test
     func writeSync_roundTrips() throws {
         let original = try MXLParser.parseSync(node(#"<sync type="mostly-tempo" latency="5" time-only="2"/>"#))

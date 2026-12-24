@@ -12,7 +12,8 @@ public struct MXLDashes {
     /// - Parameter id:           The optional-unique-id attribute group allows an element to optionally specify an ID
     ///                           that is unique to the entire document. This attribute group is not used for a required
     ///                           id attribute, or for an id attribute that specifies an id reference.
-    /// - Parameter kind:         Whether this is the start, stop, or continuation of the dashes.
+    /// - Parameter kind:         The part of the dashes that this element marks: the start, the stop, or a
+    ///                           continuation.
     /// - Parameter number:       Distinguishes this set of dashes from other dashes that might be active at the same
     ///                           time.
     /// - Parameter dashLength:   The length, in tenths, of the dashes in a dashed line. Ignored if the corresponding
@@ -56,7 +57,7 @@ public struct MXLDashes {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this is the start, stop, or continuation of the dashes.
+    /// The part of the dashes that this element marks: the start, the stop, or a continuation.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStopContinue

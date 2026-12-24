@@ -32,7 +32,7 @@ public struct MXLClef {
     /// - Parameter isAdditional:    A Boolean value indicating whether this clef is in a non-standard line position,
     ///                              such as for a cue passage or when multiple clefs are present on one staff
     ///                              simultaneously.
-    /// - Parameter size:            The size of the clef, used when `additional` is `true`, typically to indicate cue
+    /// - Parameter size:            The size of the clef, used when `isAdditional` is `true`, typically to indicate cue
     ///                              clefs.
     /// - Parameter isAfterBarline:  A Boolean value indicating whether this clef appears after the barline rather than
     ///                              before it, as for cues or after a repeated section.
@@ -163,7 +163,7 @@ public struct MXLClef {
     /// Maps to the MusicXML `print-object` attribute.
     public let printsObject: Bool?
 
-    /// The size of the clef, used when `additional` is `true`, typically to indicate cue clefs.
+    /// The size of the clef, used when `isAdditional` is `true`, typically to indicate cue clefs.
     ///
     /// Maps to the MusicXML `size` attribute.
     public let size: MXLSymbolSize?

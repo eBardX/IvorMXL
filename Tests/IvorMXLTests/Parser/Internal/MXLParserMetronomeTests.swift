@@ -37,13 +37,8 @@ extension MXLParserMetronomeTests {
 
         #expect(beatUnit.beatUnit == .half)
         #expect(secondBeatUnit.beatUnit == .quarter)
-
-        // The dots are read by element name rather than by position, so the
-        // first beat unit takes every `<beat-unit-dot>` and the second none.
-        withKnownIssue("beat-unit-dot elements are not assigned to the beat unit they follow") {
-            #expect(beatUnit.dot == 0)
-            #expect(secondBeatUnit.dot == 1)
-        }
+        #expect(beatUnit.dot == 0)
+        #expect(secondBeatUnit.dot == 1)
     }
 
     @Test
@@ -58,12 +53,14 @@ extension MXLParserMetronomeTests {
         else { Issue.record("expected metronome-note content"); return }
 
         #expect(relation == "equals")
+        #expect(note.map(\.kind) == [.quarter])
+        #expect(secondNote.map(\.kind) == [.half])
+    }
 
-        // Both lists are read by element name, so each gets every
-        // `<metronome-note>` instead of the ones on its side of the relation.
-        withKnownIssue("metronome-note elements are not split at the metronome-relation") {
-            #expect(note.map(\.kind) == [.quarter])
-            #expect(secondNote.map(\.kind) == [.half])
+    @Test
+    func parseMetronome_missingMetronomeNotesThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseMetronome(node("<metronome><metronome-arrows/><metronome-relation/></metronome>"))
         }
     }
 
@@ -80,6 +77,24 @@ extension MXLParserMetronomeTests {
         #expect(beatUnit.beatUnit == .quarter)
         #expect(perMinute.value == "c. 72")
         #expect(metronome.hasParentheses == true)
+    }
+
+    @Test
+    func parseMetronome_tiedBeatUnitsFollowTheirBeatUnit() throws {
+        let metronome = try MXLParser.parseMetronome(node(#"""
+            <metronome><beat-unit>half</beat-unit><beat-unit>quarter</beat-unit>
+            <beat-unit-tied><beat-unit>16th</beat-unit></beat-unit-tied></metronome>
+            """#))
+
+        guard case let .beatUnit(_, tied, .beatUnit(_, secondTied)) = metronome.content
+        else {
+            Issue.record("Expected a beat-unit equation")
+
+            return
+        }
+
+        #expect(tied.isEmpty)
+        #expect(secondTied.map(\.beatUnit) == [.n16th])
     }
 
     @Test

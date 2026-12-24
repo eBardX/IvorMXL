@@ -80,4 +80,41 @@ extension MXLParserScoreTests {
         #expect(score.measures.first?.isNonControlling == true)
         #expect(score.measures.first?.parts.map(\.id) == ["P1"])
     }
+
+    @Test
+    func parseScoreTimewise_readsHeader() throws {
+        var diagnostics: [MXLParser.Diagnostic] = []
+        let score = try MXLParser.parseScoreTimewise(node(#"""
+            <score-timewise version="4.0"><work><work-title>Winterreise</work-title></work><movement-number>1</movement-number>
+            <movement-title>Gute Nacht</movement-title><identification><source>Autograph</source></identification>
+            <defaults><concert-score/></defaults><credit page="1"><credit-words>a</credit-words></credit>
+            <part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list>
+            <measure number="1"><part id="P1"/></measure></score-timewise>
+            """#), &diagnostics)
+
+        #expect(diagnostics.isEmpty)
+        #expect(score.work?.title == "Winterreise")
+        #expect(score.movementNumber == "1")
+        #expect(score.movementTitle == "Gute Nacht")
+        #expect(score.identification?.source == "Autograph")
+        #expect(score.defaults?.isConcertScore == true)
+        #expect(score.credit.map(\.page) == [1])
+    }
+
+    @Test
+    func parseScoreTimewiseMeasure_readsEveryAttribute() throws {
+        var diagnostics: [MXLParser.Diagnostic] = []
+        let measure = try MXLParser.parseScoreTimewiseMeasure(node(#"""
+            <measure id="m1" number="X1" implicit="yes" non-controlling="yes" text="1a" width="120">
+            <part id="P1"/></measure>
+            """#), &diagnostics)
+
+        #expect(measure.id == "m1")
+        #expect(measure.number == "X1")
+        #expect(measure.isImplicit)
+        #expect(measure.isNonControlling)
+        #expect(measure.text?.stringValue == "1a")
+        #expect(measure.width == 120)
+        #expect(measure.parts.map(\.id) == ["P1"])
+    }
 }

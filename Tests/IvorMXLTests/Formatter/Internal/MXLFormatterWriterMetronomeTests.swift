@@ -20,6 +20,53 @@ extension MXLFormatterWriterMetronomeTests {
     }
 
     @Test
+    func writeMetronome_keepsDotsOnBothSides() throws {
+        try expectFaithfulRoundTrip(#"""
+            <metronome><beat-unit>half</beat-unit><beat-unit-dot/><beat-unit>quarter</beat-unit><beat-unit-dot/>
+            <beat-unit-dot/></metronome>
+            """#,
+                                    MXLParser.parseMetronome) { $0.writeMetronome($1) }
+    }
+
+    @Test
+    func writeMetronome_keepsNotesOnBothSides() throws {
+        try expectFaithfulRoundTrip(#"""
+            <metronome><metronome-arrows/><metronome-note><metronome-type>eighth</metronome-type></metronome-note>
+            <metronome-note><metronome-type>16th</metronome-type></metronome-note>
+            <metronome-relation>equals</metronome-relation>
+            <metronome-note><metronome-type>quarter</metronome-type></metronome-note></metronome>
+            """#,
+                                    MXLParser.parseMetronome) { $0.writeMetronome($1) }
+    }
+
+    @Test
+    func writeMetronome_keepsNotesWithoutRelation() throws {
+        try expectFaithfulRoundTrip(#"""
+            <metronome><metronome-note><metronome-type>eighth</metronome-type></metronome-note></metronome>
+            """#,
+                                    MXLParser.parseMetronome) { $0.writeMetronome($1) }
+    }
+
+    @Test
+    func writeMetronome_keepsTiedBeatUnits() throws {
+        try expectFaithfulRoundTrip(#"""
+            <metronome><beat-unit>half</beat-unit><beat-unit-tied><beat-unit>eighth</beat-unit></beat-unit-tied>
+            <per-minute>60</per-minute></metronome>
+            """#,
+                                    MXLParser.parseMetronome) { $0.writeMetronome($1) }
+    }
+
+    @Test
+    func writeMetronome_keepsTiedBeatUnitsOnBothSides() throws {
+        try expectFaithfulRoundTrip(#"""
+            <metronome><beat-unit>half</beat-unit><beat-unit-tied><beat-unit>eighth</beat-unit></beat-unit-tied>
+            <beat-unit>quarter</beat-unit><beat-unit-tied><beat-unit>16th</beat-unit></beat-unit-tied>
+            <beat-unit-tied><beat-unit>32nd</beat-unit></beat-unit-tied></metronome>
+            """#,
+                                    MXLParser.parseMetronome) { $0.writeMetronome($1) }
+    }
+
+    @Test
     func writeMetronome_metronomeNotesRoundTrips() throws {
         let original = try MXLParser.parseMetronome(node(#"""
             <metronome><metronome-note><metronome-type>eighth</metronome-type>

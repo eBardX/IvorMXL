@@ -259,14 +259,19 @@ extension MXLFormatter.Writer {
         case let .stringMute(stringMute):
             writeStringMute(stringMute)
 
-        case let .symbol(symbol):
-            writeFormattedSymbolID(.symbol, symbol)
-
         case let .wedge(wedge):
             writeWedge(wedge)
 
-        case let .words(words):
-            writeFormattedTextID(.words, words)
+        case let .words(items):
+            for item in items {
+                switch item {
+                case let .symbol(symbol):
+                    writeFormattedSymbolID(.symbol, symbol)
+
+                case let .words(words):
+                    writeFormattedTextID(.words, words)
+                }
+            }
         }
     }
 

@@ -18,6 +18,17 @@ extension MXLFormatterWriterHarmony2Tests {
     }
 
     @Test
+    func writeFigure_keepsEditorial() {
+        withKnownIssue("footnote and level are not written yet") {
+            try expectFaithfulRoundTrip(#"""
+                <figure><figure-number>6</figure-number><footnote>See preface</footnote><level reference="yes">editorial</level>
+                </figure>
+                """#,
+                                        MXLParser.parseFigure) { $0.writeFigure($1) }
+        }
+    }
+
+    @Test
     func writeFigure_roundTrips() throws {
         let original = try MXLParser.parseFigure(node(#"""
             <figure><prefix>sharp</prefix><figure-number font-weight="bold">6</figure-number><suffix>slash</suffix>
@@ -26,6 +37,17 @@ extension MXLFormatterWriterHarmony2Tests {
         let written = writtenNode { $0.writeFigure(original) }
 
         #expect(try MXLParser.parseFigure(written) == original)
+    }
+
+    @Test
+    func writeFiguredBass_keepsEditorial() {
+        withKnownIssue("footnote and level are not written yet") {
+            try expectFaithfulRoundTrip(#"""
+                <figured-bass><figure><figure-number>6</figure-number></figure><duration>1</duration><footnote>See preface</footnote>
+                <level reference="yes">editorial</level></figured-bass>
+                """#,
+                                        MXLParser.parseFiguredBass) { $0.writeFiguredBass($1) }
+        }
     }
 
     @Test
@@ -81,6 +103,12 @@ extension MXLFormatterWriterHarmony2Tests {
         let written = writtenNode { $0.writeNumeral(original) }
 
         #expect(try MXLParser.parseNumeral(written) == original)
+    }
+
+    @Test(arguments: ["harmonic minor", "major", "melodic minor", "minor", "natural minor"])
+    func writeNumeralKey_keepsEveryMode(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<numeral-key><numeral-fifths>2</numeral-fifths><numeral-mode>\#(value)</numeral-mode></numeral-key>"#,
+                                    MXLParser.parseNumeralKey) { $0.writeNumeralKey($1) }
     }
 
     @Test

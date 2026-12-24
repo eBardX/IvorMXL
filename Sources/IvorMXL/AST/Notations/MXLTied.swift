@@ -28,8 +28,8 @@ public struct MXLTied {
     /// - Parameter id:             The optional-unique-id attribute group allows an element to optionally specify an ID
     ///                             that is unique to the entire document. This attribute group is not used for a
     ///                             required id attribute, or for an id attribute that specifies an id reference.
-    /// - Parameter kind:           Whether this element marks the start, stop, or continuation of the tie, or indicates
-    ///                             that the note should be undamped.
+    /// - Parameter kind:           The part of the tie that this element marks: the start, the stop, or a continuation;
+    ///                             or an indication that the note should be undamped.
     /// - Parameter number:         Distinguishes this tie from other ties that might be active at the same time.
     /// - Parameter lineKind:       The line-type attribute distinguishes between solid, dashed, dotted, and wavy lines.
     /// - Parameter dashLength:     The length, in tenths, of the dashes in a dashed line. Ignored if the corresponding
@@ -146,8 +146,8 @@ public struct MXLTied {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this element marks the start, stop, or continuation of the tie, or indicates that the note should be
-    /// undamped.
+    /// The part of the tie that this element marks: the start, the stop, or a continuation; or an indication that the
+    /// note should be undamped.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: Kind

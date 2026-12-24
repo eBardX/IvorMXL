@@ -69,7 +69,7 @@ extension MXLDocument: Equatable {
     /// - Parameter lhs:  The first document to compare.
     /// - Parameter rhs:  The second document to compare.
     ///
-    /// - Returns:  Whether the two documents have equal content.
+    /// - Returns:  `true` if the two documents have equal content; `false` otherwise.
     public static func == (lhs: Self,
                            rhs: Self) -> Bool {
         lhs.content == rhs.content

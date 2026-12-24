@@ -36,4 +36,16 @@ extension MXLFormatterWriterLinkingTests {
 
         try expectRoundTrip(items: [.link(link)])
     }
+
+    @Test(arguments: ["none", "onLoad", "onRequest", "other"])
+    func writeLink_keepsEveryActuate(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="a.xml" xlink:actuate="\#(value)"/>"#,
+                                    MXLParser.parseLink) { $0.writeLink($1) }
+    }
+
+    @Test(arguments: ["embed", "new", "none", "other", "replace"])
+    func writeLink_keepsEveryShow(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="a.xml" xlink:show="\#(value)"/>"#,
+                                    MXLParser.parseLink) { $0.writeLink($1) }
+    }
 }

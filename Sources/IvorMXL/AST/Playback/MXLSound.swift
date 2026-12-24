@@ -92,10 +92,10 @@ public struct MXLSound {
     ///                                    particular times.
     /// - Parameter isPizzicato:           A Boolean value indicating whether following notes are played pizzicato
     ///                                    (`true`) or arco (`false`).
-    /// - Parameter pan:                   Deprecated in favor of the pan element in midi-instrument. Specifies
-    ///                                    placement of sound in a 3-D space relative to the listener, in degrees.
-    /// - Parameter elevation:             Deprecated in favor of the elevation element in midi-instrument. Specifies
-    ///                                    placement of sound in a 3-D space relative to the listener, in degrees.
+    /// - Parameter pan:                   The pan of the sound in a 3-D space relative to the listener, in degrees.
+    ///                                    Deprecated in favor of the pan element in midi-instrument.
+    /// - Parameter elevation:             The elevation of the sound in a 3-D space relative to the listener, in
+    ///                                    degrees. Deprecated in favor of the elevation element in midi-instrument.
     /// - Parameter damperPedal:           Controls playback of the damper pedal. A numeric value from 0 to 100 may be
     ///                                    used for half pedaling.
     /// - Parameter softPedal:             Controls playback of the soft pedal. A numeric value from 0 to 100 may be
@@ -173,8 +173,8 @@ public struct MXLSound {
     /// Maps to the MusicXML `dynamics` attribute.
     public let dynamics: MXLNonNegativeDecimal?
 
-    /// Deprecated in favor of the elevation element in midi-instrument. Specifies placement of sound in a 3-D space
-    /// relative to the listener, in degrees.
+    /// The elevation of the sound in a 3-D space relative to the listener, in degrees. Deprecated in favor of the
+    /// elevation element in midi-instrument.
     ///
     /// Maps to the MusicXML `elevation` attribute.
     public let elevation: MXLRotationDegrees?
@@ -216,8 +216,8 @@ public struct MXLSound {
     /// Maps to a nested MusicXML `<offset>` element.
     public let offset: MXLOffset?
 
-    /// Deprecated in favor of the pan element in midi-instrument. Specifies placement of sound in a 3-D space
-    /// relative to the listener, in degrees.
+    /// The pan of the sound in a 3-D space relative to the listener, in degrees. Deprecated in favor of the pan element
+    /// in midi-instrument.
     ///
     /// Maps to the MusicXML `pan` attribute.
     public let pan: MXLRotationDegrees?

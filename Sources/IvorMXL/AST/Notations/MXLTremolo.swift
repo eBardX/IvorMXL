@@ -25,7 +25,8 @@ public struct MXLTremolo {
     /// Creates a new `MXLTremolo`.
     ///
     /// - Parameter value:      The value of this element.
-    /// - Parameter kind:       Defaults to `single`.
+    /// - Parameter kind:       The type of tremolo: single-note, the start or stop of a double-note tremolo, or
+    ///                         unmeasured. Defaults to `single`.
     /// - Parameter position:   For most elements, any program will compute a default x and y position. The position
     ///                         attributes let this be changed two ways.
     /// - Parameter font:       The font attribute group gathers together attributes for determining the font within a
@@ -68,7 +69,8 @@ public struct MXLTremolo {
     /// music font.
     public let font: MXLFont
 
-    /// Defaults to `single`.
+    /// The type of tremolo: single-note, the start or stop of a double-note tremolo, or unmeasured. Defaults to
+    /// `single`.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: Kind

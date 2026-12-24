@@ -17,21 +17,26 @@ extension MXLParser {
 
     internal static func parseContent(_ data: Data,
                                       _ diagnostics: inout [Diagnostic]) throws -> MXLDocument.Content {
-        let rootNode = try BaseParser().parse(data).root
+        let rootNode = try Node(BaseParser().parse(data).root)
+        let content: MXLDocument.Content
 
         switch rootNode.element {
         case .opus:
-            return try .opus(parseOpus(rootNode, &diagnostics))
+            content = try .opus(parseOpus(rootNode, &diagnostics))
 
         case .scorePartwise:
-            return try .scorePartwise(parseScorePartwise(rootNode, &diagnostics))
+            content = try .scorePartwise(parseScorePartwise(rootNode, &diagnostics))
 
         case .scoreTimewise:
-            return try .scoreTimewise(parseScoreTimewise(rootNode, &diagnostics))
+            content = try .scoreTimewise(parseScoreTimewise(rootNode, &diagnostics))
 
         default:
             try rootNode.unexpectedRootElement()
         }
+
+        rootNode.reportUnread(&diagnostics)
+
+        return content
     }
 
     internal static func parseDocumentVersion(_ node: Node,

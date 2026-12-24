@@ -1,9 +1,9 @@
 // © 2026 John Gary Pusey (see LICENSE.md)
 
-/// Fingering is typically indicated 1,2,3,4,5. Multiple fingerings may be given, typically to substitute
-/// fingerings in the middle of a note. The substitution and alternate values are “no” if the attribute is not
-/// present. For guitar and other fretted instruments, the fingering element represents the fretting finger; the
-/// pluck element represents the plucking finger.
+/// Fingering is typically indicated 1, 2, 3, 4, 5. Multiple fingerings may be given, typically to substitute fingerings
+/// in the middle of a note. The substitution and alternate values are “no” if the attribute is not present. For guitar
+/// and other fretted instruments, the fingering element represents the fretting finger; the pluck element represents
+/// the plucking finger.
 ///
 /// Maps the MusicXML `<fingering>` element.
 public struct MXLFingering {

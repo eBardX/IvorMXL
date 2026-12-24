@@ -24,8 +24,8 @@ extension MXLTranspose {
         ///                            pitch to sounding pitch. The octave-change element should be included when using
         ///                            transposition intervals of an octave or more, and should not be present for
         ///                            intervals of less than an octave.
-        /// - Parameter double:        If the double element is present, it indicates that the music is doubled one
-        ///                            octave from what is currently written.
+        /// - Parameter double:        The octave doubling of the music. If present, it indicates that the music is
+        ///                            doubled one octave from what is currently written.
         public init(diatonic: MXLDiatonicSteps? = nil,
                     chromatic: MXLSemitones,
                     octaveChange: MXLOctaveChange? = nil,
@@ -52,8 +52,8 @@ extension MXLTranspose {
         /// Maps to a nested MusicXML `<diatonic>` element.
         public let diatonic: MXLDiatonicSteps?
 
-        /// If the double element is present, it indicates that the music is doubled one octave from what is currently
-        /// written.
+        /// The octave doubling of the music. If present, it indicates that the music is doubled one octave from what is
+        /// currently written.
         ///
         /// Maps to a nested MusicXML `<double>` element.
         public let double: MXLDouble?

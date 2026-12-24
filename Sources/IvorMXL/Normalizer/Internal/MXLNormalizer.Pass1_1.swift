@@ -57,13 +57,33 @@ extension MXLNormalizer.Pass1_1 {
 
         return (edited, changes)
     }
-}
-
-// MARK: -
-
-extension MXLNormalizer.Pass1_1 {
 
     // MARK: Private Type Methods
+
+    private static func _clearingPanAndElevation(_ sound: MXLSound,
+                                                 _ groups: [MXLSound.Group]) -> MXLSound {
+        MXLSound(id: sound.id,
+                 group: groups,
+                 swing: sound.swing,
+                 offset: sound.offset,
+                 tempo: sound.tempo,
+                 dynamics: sound.dynamics,
+                 isDaCapo: sound.isDaCapo,
+                 segno: sound.segno,
+                 dalsegno: sound.dalsegno,
+                 coda: sound.coda,
+                 tocoda: sound.tocoda,
+                 divisions: sound.divisions,
+                 impliesForwardRepeat: sound.impliesForwardRepeat,
+                 fine: sound.fine,
+                 timeOnly: sound.timeOnly,
+                 isPizzicato: sound.isPizzicato,
+                 pan: nil,
+                 elevation: nil,
+                 damperPedal: sound.damperPedal,
+                 softPedal: sound.softPedal,
+                 sostenutoPedal: sound.sostenutoPedal)
+    }
 
     private static func _display(from name: MXLPartName) -> MXLNameDisplay {
         MXLNameDisplay(items: [.displayText(MXLFormattedText(value: name.value,
@@ -95,6 +115,25 @@ extension MXLNormalizer.Pass1_1 {
             || text.justify != nil
             || text.font != MXLFont()
             || text.position != MXLPosition()
+    }
+
+    private static func _migrate(_ direction: MXLDirection,
+                                 _ changes: inout [MXLNormalizer.Change]) -> MXLDirection {
+        guard let sound = direction.sound
+        else { return direction }
+
+        return MXLDirection(id: direction.id,
+                            kind: direction.kind,
+                            offset: direction.offset,
+                            footnote: direction.footnote,
+                            level: direction.level,
+                            voice: direction.voice,
+                            staff: direction.staff,
+                            sound: _migrate(sound, &changes),
+                            listening: direction.listening,
+                            placement: direction.placement,
+                            isDirective: direction.isDirective,
+                            system: direction.system)
     }
 
     private static func _migrate(_ partGroup: MXLPartGroup,
@@ -184,57 +223,6 @@ extension MXLNormalizer.Pass1_1 {
                             instrument: scorePart.instrument,
                             player: scorePart.player,
                             group2: scorePart.group2)
-    }
-}
-
-// MARK: -
-
-extension MXLNormalizer.Pass1_1 {
-
-    // MARK: Private Type Methods
-
-    private static func _clearingPanAndElevation(_ sound: MXLSound,
-                                                 _ groups: [MXLSound.Group]) -> MXLSound {
-        MXLSound(id: sound.id,
-                 group: groups,
-                 swing: sound.swing,
-                 offset: sound.offset,
-                 tempo: sound.tempo,
-                 dynamics: sound.dynamics,
-                 isDaCapo: sound.isDaCapo,
-                 segno: sound.segno,
-                 dalsegno: sound.dalsegno,
-                 coda: sound.coda,
-                 tocoda: sound.tocoda,
-                 divisions: sound.divisions,
-                 impliesForwardRepeat: sound.impliesForwardRepeat,
-                 fine: sound.fine,
-                 timeOnly: sound.timeOnly,
-                 isPizzicato: sound.isPizzicato,
-                 pan: nil,
-                 elevation: nil,
-                 damperPedal: sound.damperPedal,
-                 softPedal: sound.softPedal,
-                 sostenutoPedal: sound.sostenutoPedal)
-    }
-
-    private static func _migrate(_ direction: MXLDirection,
-                                 _ changes: inout [MXLNormalizer.Change]) -> MXLDirection {
-        guard let sound = direction.sound
-        else { return direction }
-
-        return MXLDirection(id: direction.id,
-                            kind: direction.kind,
-                            offset: direction.offset,
-                            footnote: direction.footnote,
-                            level: direction.level,
-                            voice: direction.voice,
-                            staff: direction.staff,
-                            sound: _migrate(sound, &changes),
-                            listening: direction.listening,
-                            placement: direction.placement,
-                            isDirective: direction.isDirective,
-                            system: direction.system)
     }
 
     private static func _migrate(_ sound: MXLSound,

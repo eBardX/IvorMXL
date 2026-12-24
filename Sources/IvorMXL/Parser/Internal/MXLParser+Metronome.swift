@@ -8,7 +8,7 @@ extension MXLParser {
 
     internal static func parseBeatUnit(_ node: Node) throws -> MXLBeatUnit {
         try MXLBeatUnit(beatUnit: node.valueOfRequiredChildElement(.beatUnit, parseNoteKindValue),
-                        dot: node.allChildElements(.beatUnitDot).count)
+                        dot: _beatUnitModifiers(node, 0).filter { $0.isElement(.beatUnitDot) }.count)
     }
 
     internal static func parseMetronome(_ node: Node) throws -> MXLMetronome {
@@ -33,16 +33,22 @@ extension MXLParser {
         if node.hasChildElement([.metronomeArrows, .metronomeNote]) {
             let hasRelation = node.hasChildElement(.metronomeRelation)
 
+            _ = try node.requiredChildElements(.metronomeNote) { $0 }
+
+            let notes = try node.allChildElements([.metronomeNote, .metronomeRelation])
+                .split(maxSplits: 1,
+                       omittingEmptySubsequences: false) { $0.isElement(.metronomeRelation) }
+                .map { try $0.filter { $0.isElement(.metronomeNote) }.map(parseMetronomeNote) }
+
             return try .metronomeArrows(hasMetronomeArrows: node.hasChildElement(.metronomeArrows),
-                                        note: node.requiredChildElements(.metronomeNote, parseMetronomeNote),
+                                        note: notes[0],
                                         relation: hasRelation ?
                                             (node.valueOfOptionalChildElement(.metronomeRelation) ?? "equals") : nil,
-                                        secondNote: hasRelation ?
-                                            node.optionalChildElements(.metronomeNote, parseMetronomeNote) : [])
+                                        secondNote: hasRelation ? notes[1] : [])
         }
 
         return try .beatUnit(parseBeatUnit(node),
-                             tied: node.optionalChildElements(.beatUnitTied, parseMetronomeBeatUnitTied),
+                             tied: _beatUnitModifiers(node, 0).filter { $0.isElement(.beatUnitTied) }.map(parseMetronomeBeatUnitTied),
                              content: parseMetronomeContentBeatUnitContent(node))
     }
 
@@ -52,13 +58,13 @@ extension MXLParser {
         }
 
         let secondBeatUnits = node.allChildElements(.beatUnit)
-        let secondBeatUnitTieds = node.allChildElements(.beatUnitTied)
+        let secondModifiers = _beatUnitModifiers(node, 1)
 
         return try .beatUnit(MXLBeatUnit(beatUnit: secondBeatUnits.count > 1
                                          ? secondBeatUnits[1].requiredValue(parseNoteKindValue)
                                          : .quarter,
-                                         dot: 0),
-                             tied: secondBeatUnitTieds.count > 1 ? [parseMetronomeBeatUnitTied(secondBeatUnitTieds[1])] : [])
+                                         dot: secondModifiers.filter { $0.isElement(.beatUnitDot) }.count),
+                             tied: secondModifiers.filter { $0.isElement(.beatUnitTied) }.map(parseMetronomeBeatUnitTied))
     }
 
     internal static func parseMetronomeNote(_ node: Node) throws -> MXLMetronome.Note {
@@ -88,5 +94,23 @@ extension MXLParser {
     internal static func parsePerMinute(_ node: Node) throws -> MXLPerMinute {
         try MXLPerMinute(value: node.value ?? "",
                          font: parseFont(node))
+    }
+
+    // MARK: Private Type Methods
+
+    // The dots and tied beat units that follow a beat unit of a metronome mark,
+    // counting from zero. A mark with a `<per-minute>` has only one beat unit, so
+    // they all follow it.
+    private static func _beatUnitModifiers(_ node: Node,
+                                           _ index: Int) -> [Node] {
+        guard !node.hasChildElement(.perMinute)
+        else { return index == 0 ? node.allChildElements([.beatUnitDot, .beatUnitTied]) : [] }
+
+        let runs = node.allChildElements([.beatUnit, .beatUnitDot, .beatUnitTied])
+            .split(omittingEmptySubsequences: false) { $0.isElement(.beatUnit) }
+            .dropFirst()
+            .map(Array.init)
+
+        return index < runs.count ? runs[index] : []
     }
 }

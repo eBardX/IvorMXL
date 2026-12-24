@@ -14,7 +14,7 @@ extension MXLMetronome.Note {
         ///
         /// - Parameter timeModification:  The metronome-tuplet type uses the same element structure as the
         ///                                time-modification element along with some attributes from the tuplet element.
-        /// - Parameter kind:              Whether this element marks the start or the stop of the tuplet.
+        /// - Parameter kind:              The part of the tuplet that this element marks: the start or the stop.
         /// - Parameter hasBracket:        A Boolean value indicating whether to draw a bracket for the tuplet.
         /// - Parameter showNumber:        Controls whether to show the actual, both, or neither of the tuplet numbers.
         public init(timeModification: MXLTimeModification,
@@ -34,7 +34,7 @@ extension MXLMetronome.Note {
         /// Maps to the MusicXML `bracket` attribute.
         public let hasBracket: Bool?
 
-        /// Whether this element marks the start or the stop of the tuplet.
+        /// The part of the tuplet that this element marks: the start or the stop.
         ///
         /// Maps to the MusicXML `type` attribute.
         public let kind: MXLStartStop

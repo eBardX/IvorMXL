@@ -17,8 +17,9 @@ public struct MXLGlissando {
     ///                           that is unique to the entire document. This attribute group is not used for a required
     ///                           id attribute, or for an id attribute that specifies an id reference.
     /// - Parameter value:        The value of this element.
-    /// - Parameter kind:         Whether this is the start or stop of the glissando.
-    /// - Parameter number:       Defaults to `1`.
+    /// - Parameter kind:         The part of the glissando that this element marks: the start or the stop.
+    /// - Parameter number:       The number that distinguishes this glissando from other glissandos that might be
+    ///                           active at the same time. Defaults to `1`.
     /// - Parameter lineKind:     The line-type attribute distinguishes between solid, dashed, dotted, and wavy lines.
     /// - Parameter dashLength:   The length, in tenths, of the dashes in a dashed line. Ignored if the corresponding
     ///                           line-type attribute is not dashed.
@@ -80,7 +81,7 @@ public struct MXLGlissando {
     /// Maps to the MusicXML `id` attribute.
     public let id: String?
 
-    /// Whether this is the start or stop of the glissando.
+    /// The part of the glissando that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop
@@ -90,6 +91,7 @@ public struct MXLGlissando {
     /// Maps to the MusicXML `line-type` attribute.
     public let lineKind: MXLLineKind?
 
+    /// The number that distinguishes this glissando from other glissandos that might be active at the same time.
     /// Defaults to `1`.
     ///
     /// Maps to the MusicXML `number` attribute.

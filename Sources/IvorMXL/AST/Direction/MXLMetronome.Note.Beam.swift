@@ -15,7 +15,7 @@ extension MXLMetronome.Note {
         /// Creates a new `MXLMetronome.Note.Beam`.
         ///
         /// - Parameter value:   The value of this element.
-        /// - Parameter number:  Defaults to `1`.
+        /// - Parameter number:  The level of this beam, where `1` is the eighth note beam. Defaults to `1`.
         public init(value: MXLBeamValue,
                     number: MXLBeamLevel? = nil) {
             self.number = number ?? 1
@@ -24,7 +24,7 @@ extension MXLMetronome.Note {
 
         // MARK: Public Instance Properties
 
-        /// Defaults to `1`.
+        /// The level of this beam, where `1` is the eighth note beam. Defaults to `1`.
         ///
         /// Maps to the MusicXML `number` attribute.
         public let number: MXLBeamLevel

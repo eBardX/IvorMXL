@@ -9,6 +9,39 @@ struct MXLFormatterWriterNote2Tests {
 // MARK: -
 
 extension MXLFormatterWriterNote2Tests {
+    @Test(arguments: ["arrow down",
+                      "arrow up",
+                      "back slashed",
+                      "circle dot",
+                      "circle-x",
+                      "circled",
+                      "cluster",
+                      "cross",
+                      "diamond",
+                      "do",
+                      "fa",
+                      "fa up",
+                      "inverted triangle",
+                      "la",
+                      "left triangle",
+                      "mi",
+                      "none",
+                      "normal",
+                      "other",
+                      "re",
+                      "rectangle",
+                      "slash",
+                      "slashed",
+                      "so",
+                      "square",
+                      "ti",
+                      "triangle",
+                      "x"])
+    func writeNotehead_keepsEveryValue(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<notehead>\#(value)</notehead>"#,
+                                    MXLParser.parseNoteNotehead) { $0.writeNotehead($1) }
+    }
+
     @Test
     func writeNotehead_roundTrips() throws {
         let original = try MXLParser.parseNoteNotehead(node(##"""
@@ -17,6 +50,12 @@ extension MXLFormatterWriterNote2Tests {
         let written = writtenNode { $0.writeNotehead(original) }
 
         #expect(try MXLParser.parseNoteNotehead(written) == original)
+    }
+
+    @Test(arguments: ["cue", "full", "grace-cue", "large"])
+    func writeNoteKind_keepsEverySize(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<type size="\#(value)">quarter</type>"#,
+                                    MXLParser.parseNoteKind) { $0.writeNoteKind($1) }
     }
 
     @Test
@@ -51,6 +90,18 @@ extension MXLFormatterWriterNote2Tests {
         #expect(try MXLParser.parseRest(written) == original)
     }
 
+    @Test(arguments: ["double", "down", "none", "up"])
+    func writeStem_keepsEveryValue(_ value: String) throws {
+        try expectFaithfulRoundTrip(#"<stem>\#(value)</stem>"#,
+                                    MXLParser.parseStem) { $0.writeStem($1) }
+    }
+
+    @Test
+    func writeStem_keepsPosition() throws {
+        try expectFaithfulRoundTrip(#"<stem default-x="10" default-y="20" relative-x="-5" relative-y="2.5">up</stem>"#,
+                                    MXLParser.parseStem) { $0.writeStem($1) }
+    }
+
     @Test
     func writeStem_roundTrips() throws {
         let original = try MXLParser.parseStem(node(#"<stem default-y="30" relative-y="2">double</stem>"#))
@@ -76,6 +127,12 @@ extension MXLFormatterWriterNote2Tests {
         let written = writtenNode { $0.writeTimeModification(original) }
 
         #expect(try MXLParser.parseTimeModification(written) == original)
+    }
+
+    @Test
+    func writeUnpitched_keepsAbsentDisplayPosition() throws {
+        try expectFaithfulRoundTrip(#"<unpitched/>"#,
+                                    MXLParser.parseUnpitched) { $0.writeUnpitched($1) }
     }
 
     @Test

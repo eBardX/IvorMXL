@@ -168,14 +168,12 @@ extension MXLParser {
         case .stringMute:
             try .stringMute(node.requiredChildElement(.stringMute, parseStringMute))
 
-        case .symbol:
-            try .symbol(node.requiredChildElement(.symbol, parseFormattedSymbolID))
+        case .symbol,
+             .words:
+            try .words(node.requiredChildElements([.symbol, .words], parseDirectionKindContentWords))
 
         case .wedge:
             try .wedge(node.requiredChildElement(.wedge, parseWedge))
-
-        case .words:
-            try .words(node.requiredChildElement(.words, parseFormattedTextID))
 
         default:
             try node.unexpectedElement([.accordionRegistration,
@@ -202,6 +200,19 @@ extension MXLParser {
                                         .symbol,
                                         .wedge,
                                         .words])
+        }
+    }
+
+    internal static func parseDirectionKindContentWords(_ node: Node) throws -> MXLDirection.Kind.Content.Words {
+        switch node.element {
+        case .symbol:
+            try .symbol(parseFormattedSymbolID(node))
+
+        case .words:
+            try .words(parseFormattedTextID(node))
+
+        default:
+            try node.unexpectedElement([.symbol, .words])
         }
     }
 

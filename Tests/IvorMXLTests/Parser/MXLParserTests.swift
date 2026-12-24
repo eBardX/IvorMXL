@@ -4,6 +4,8 @@ import Foundation
 @testable import IvorMXL
 import Testing
 
+// swiftlint:disable file_length
+
 struct MXLParserTests {
 }
 
@@ -36,6 +38,84 @@ extension MXLParserTests {
             try MXLParser().parse(Data(articulationsXML("<caesura>bogus</caesura>").utf8),
                                   compressed: false)
         }
+    }
+
+    @Test
+    func parse_compressedArchiveWithInvalidMediaTypeThrows() throws {
+        let data = try archive(container: containerXML(mediaType: "text/plain"),
+                               score: scoreXML(#"version="4.0""#))
+
+        #expect {
+            try MXLParser().parse(data,
+                                  compressed: true)
+        } throws: { error in
+            guard case let .invalidRootFileMediaType(mediaType) = error as? MXLParser.Error
+            else { return false }
+
+            return mediaType == "text/plain"
+        }
+    }
+
+    @Test
+    func parse_compressedArchiveWithMalformedContainerThrows() throws {
+        let data = try archive(container: "<container>",
+                               score: scoreXML(#"version="4.0""#))
+
+        #expect {
+            try MXLParser().parse(data,
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
+    }
+
+    @Test
+    func parse_compressedArchiveWithMissingContainerThrows() throws {
+        let data = try archive(container: nil,
+                               score: scoreXML(#"version="4.0""#))
+
+        #expect {
+            try MXLParser().parse(data,
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
+    }
+
+    @Test
+    func parse_compressedArchiveWithMissingRootFileThrows() throws {
+        let data = try archive(container: containerXML(mediaType: nil),
+                               score: nil)
+
+        #expect {
+            try MXLParser().parse(data,
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
+    }
+
+    @Test
+    func parse_compressedArchiveWithoutMediaTypeAssumesMusicXML() throws {
+        let data = try archive(container: containerXML(mediaType: nil),
+                               score: scoreXML(#"version="4.0""#))
+
+        let (document, _) = try MXLParser().parse(data,
+                                                  compressed: true)
+
+        guard case let .scorePartwise(score) = document.content
+        else {
+            Issue.record("Expected a part-wise score")
+
+            return
+        }
+
+        #expect(score.parts.map(\.id) == ["P1"])
+    }
+
+    @Test
+    func parse_compressedArchiveWithUnexpectedContainerElementThrows() throws {
+        let data = try archive(container: "<rootfiles/>",
+                               score: scoreXML(#"version="4.0""#))
+
+        #expect {
+            try MXLParser().parse(data,
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
     }
 
     @Test
@@ -149,6 +229,14 @@ extension MXLParserTests {
     }
 
     @Test
+    func parse_malformedXMLThrows() {
+        #expect {
+            try MXLParser().parse(Data("<score-partwise>".utf8),
+                                  compressed: false)
+        } throws: { isParseFailure($0) }
+    }
+
+    @Test
     func parse_negativeDurationForwardStillFails() {
         let xml = measureXML("""
         <forward>
@@ -203,6 +291,14 @@ extension MXLParserTests {
             try MXLParser().parse(Data(xml.utf8),
                                   compressed: false)
         }
+    }
+
+    @Test
+    func parse_notAnArchiveThrows() {
+        #expect {
+            try MXLParser().parse(Data("not an archive".utf8),
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
     }
 
     @Test

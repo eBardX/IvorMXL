@@ -16,9 +16,9 @@ public struct MXLSlash {
     ///                         beat-repeat measure-style elements. They have the same values as the type and dot
     ///                         elements, and define what the beat is for the display of repetition marks. If not
     ///                         present, the beat is based on the current time signature.
-    /// - Parameter kind:       Whether this element marks the start or the stop of the slash notation style.
+    /// - Parameter kind:       The part of the slash notation style that this element marks: the start or the stop.
     /// - Parameter usesDots:   A Boolean value indicating whether to use dots, working as for the beat-repeat element.
-    ///                         Only has effect when `useStems` is `false`.
+    ///                         Only has effect when `usesStems` is `false`.
     /// - Parameter usesStems:  A Boolean value indicating whether to use stems to indicate rhythms rather than pitches.
     ///                         Defaults to `false`, indicating the slash is used on every beat.
     public init(content: MXLSlashContent? = nil,
@@ -38,13 +38,13 @@ public struct MXLSlash {
     /// for the display of repetition marks. If not present, the beat is based on the current time signature.
     public let content: MXLSlashContent?
 
-    /// Whether this element marks the start or the stop of the slash notation style.
+    /// The part of the slash notation style that this element marks: the start or the stop.
     ///
     /// Maps to the MusicXML `type` attribute.
     public let kind: MXLStartStop
 
     /// A Boolean value indicating whether to use dots, working as for the beat-repeat element. Only has effect when
-    /// `useStems` is `false`.
+    /// `usesStems` is `false`.
     ///
     /// Maps to the MusicXML `use-dots` attribute.
     public let usesDots: Bool?

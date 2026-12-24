@@ -31,6 +31,13 @@ extension MXLParserOrnamentsTests {
     }
 
     @Test
+    func parseOrnamentsContent_unexpectedElementThrows() {
+        #expect(throws: MXLParser.Node.Error.self) {
+            try MXLParser.parseOrnamentsContent(node(#"<note/>"#))
+        }
+    }
+
+    @Test
     func parseTremolo() throws {
         let tremolo = try MXLParser.parseTremolo(node(#"<tremolo type="unmeasured">0</tremolo>"#))
 

@@ -9,9 +9,9 @@ public struct MXLXLink {
     /// Creates a new `MXLXLink`.
     ///
     /// - Parameter href:     A URI reference to the linked resource.
-    /// - Parameter actuate:  Defaults to `onRequest`.
+    /// - Parameter actuate:  The desired timing of traversal to the linked resource. Defaults to `onRequest`.
     /// - Parameter role:     A URI reference identifying a resource that describes the role of the linked resource.
-    /// - Parameter show:     Defaults to `replace`.
+    /// - Parameter show:     The desired presentation of the linked resource on traversal. Defaults to `replace`.
     /// - Parameter title:    A human-readable description of the linked resource or link.
     public init(href: String,
                 actuate: Actuate = .onRequest,
@@ -27,7 +27,7 @@ public struct MXLXLink {
 
     // MARK: Public Instance Properties
 
-    /// Defaults to `onRequest`.
+    /// The desired timing of traversal to the linked resource. Defaults to `onRequest`.
     ///
     /// Maps to the MusicXML `xlink:actuate` attribute.
     public let actuate: Actuate
@@ -42,7 +42,7 @@ public struct MXLXLink {
     /// Maps to the MusicXML `xlink:role` attribute.
     public let role: String?
 
-    /// Defaults to `replace`.
+    /// The desired presentation of the linked resource on traversal. Defaults to `replace`.
     ///
     /// Maps to the MusicXML `xlink:show` attribute.
     public let show: Show
