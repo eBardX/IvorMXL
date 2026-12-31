@@ -97,8 +97,36 @@ extension MXLParserHarmonyTests {
     }
 
     @Test
+    func parseHarmonyChordKindValue_invalidNodeIsOther() throws {
+        for (rawValue, text) in [("augmented-ninth", "9+"), ("maj69", "69"), ("", "7")] {
+            let (kind, diagnostics) = try parseChordKind(#"<kind text="\#(text)">\#(rawValue)</kind>"#)
+
+            #expect(kind.value == .other)
+            #expect(kind.text == text)
+            #expect(diagnostics == [.replacedValue("kind", rawValue, "other")])
+        }
+    }
+
+    @Test
     func parseHarmonyChordKindValue_invalidValue() {
         #expect(MXLParser.parseHarmonyChordKindValue("bogus") == nil)
+    }
+
+    @Test
+    func parseHarmonyChordKindValue_minorMajorIsMajorMinor() throws {
+        let (kind, diagnostics) = try parseChordKind(#"<kind text="mMaj7">minor-major</kind>"#)
+
+        #expect(kind.value == .majorMinor)
+        #expect(kind.text == "mMaj7")
+        #expect(diagnostics == [.replacedValue("kind", "minor-major", "major-minor")])
+    }
+
+    @Test
+    func parseHarmonyChordKindValue_validNodeIsNotReported() throws {
+        let (kind, diagnostics) = try parseChordKind("<kind>other</kind>")
+
+        #expect(kind.value == .other)
+        #expect(diagnostics.isEmpty)
     }
 
     @Test

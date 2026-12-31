@@ -65,6 +65,19 @@ or work around: a `version` attribute it had to default or repair
 attribute it dropped (`ignoredElement(_:)`, `ignoredAttribute(_:)`), once for
 each occurrence. Diagnostics are always returned, never thrown.
 
+It also reports the few mistakes the parser repairs rather than fail the whole
+document over them:
+
+| Mistake | Read as | Diagnostic |
+| --- | --- | --- |
+| An archive’s container is missing, or doesn’t lead to a score | The archive’s only score | `repairedContainer(_:)` |
+| An invalid color, font or position attribute | No attribute | `droppedAttribute(_:_:)` |
+| A `<midi-program>` of 0 | No program | `droppedElement(_:_:)` |
+| A `<figured-bass>` with no `<figure>` | Nothing | `droppedElement(_:_:)` |
+| A rest with a duration of 0 | Nothing | `droppedZeroDuration(_:)` |
+| A chord `<kind>` of `minor-major` | `major-minor` | `replacedValue(_:_:_:)` |
+| Any other invalid chord `<kind>` | `other` | `replacedValue(_:_:_:)` |
+
 Comments and processing instructions are dropped without a diagnostic, and
 deprecated elements and attributes are read without one.
 
@@ -76,10 +89,11 @@ for diagnostic in diagnostics {
 }
 ```
 
-Unrecoverable problems are thrown as an ``MXLParser/Error`` — a malformed ZIP
-container (`noRootFileFound`, `invalidRootFileMediaType(_:)`) or an XML body
-that will not parse at all (`parseFailure(_:)`). Like all IvorMXL errors
-it conforms to `EnhancedError` and provides a `message`:
+Unrecoverable problems are thrown as an ``MXLParser/Error`` — a compressed
+document whose container names no root file (`noRootFileFound`) or one of an
+unsupported type (`invalidRootFileMediaType(_:)`), or data that cannot be
+unzipped, read, or parsed as MusicXML (`parseFailure(_:)`). Like all IvorMXL
+errors it conforms to `EnhancedError` and provides a `message`:
 
 ```swift
 do {
@@ -192,7 +206,8 @@ musical content that the AST models, but it does not reproduce the original file
 byte for byte:
 
 - Elements and attributes that the AST does not model are dropped, as are XML
-  comments and zero-length `<forward>` and `<backup>` elements.
+  comments and zero-length `<forward>`, `<backup>`, and rest elements.
+- Mistakes that the parser repaired are written out as repaired.
 - Layout is canonicalized: whitespace and the spelling of numbers may change,
   some default attributes are written out explicitly, and the formatter supplies
   its own XML declaration and document type.

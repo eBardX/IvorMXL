@@ -31,7 +31,7 @@ extension MXLParser {
     /// - Returns:  The ``MXLDocument`` parsed from the provided data, together
     ///             with any ``MXLParser/Diagnostic`` the parse produced. The
     ///             diagnostics are empty for a document with nothing worth
-    ///             reporting; they never indicate a recovered error.
+    ///             reporting.
     ///
     /// - Throws:   ``MXLParser/Error`` if the data cannot be parsed.
     public func parse(_ data: Data,
@@ -39,10 +39,10 @@ extension MXLParser {
         if compressed {
             let arcFile = try Self._unzip(data)
 
-            let container = try Self._parseContainer(Self._readContainerData(from: arcFile))
+            let (rootData, repair) = try Self._readScoreData(from: arcFile)
+            let (document, diagnostics) = try Self._parse(rootData)
 
-            return try Self._parse(Self._readRootData(from: arcFile,
-                                                      in: container))
+            return (document, (repair.map { [$0] } ?? []) + diagnostics)
         }
 
         return try Self._parse(data)
@@ -61,9 +61,33 @@ extension MXLParser {
     // MARK: Private Type Properties
 
     private static let containerFileName     = "container.xml"
+    private static let macInfoDirectoryName  = "__MACOSX"
     private static let metaInfoDirectoryName = "META-INF"
+    private static let scoreFileExtensions   = ["musicxml", "xml"]
 
     // MARK: Private Type Methods
+
+    //
+    // The path components of every file under `directory` that looks like a
+    // score by its name.
+    //
+    private static func _findScores(in directory: FileWrapper,
+                                    at path: [String] = []) -> [[String]] {
+        (directory.fileWrappers ?? [:]).flatMap { name, file -> [[String]] in
+            guard !name.hasPrefix("."),
+                  name != macInfoDirectoryName,
+                  name != metaInfoDirectoryName
+            else { return [] }
+
+            if file.isDirectory {
+                return _findScores(in: file, at: path + [name])
+            }
+
+            let fileExtension = (name as NSString).pathExtension.lowercased()
+
+            return scoreFileExtensions.contains(fileExtension) ? [path + [name]] : []
+        }
+    }
 
     private static func _parse(_ data: Data) throws(Error) -> (MXLDocument, [Diagnostic]) {
         do {
@@ -90,9 +114,14 @@ extension MXLParser {
     }
 
     private static func _readContainerData(from file: FileWrapper) throws(Error) -> Data {
+        try _readFile([metaInfoDirectoryName, containerFileName],
+                      in: file)
+    }
+
+    private static func _readFile(_ path: [String],
+                                  in file: FileWrapper) throws(Error) -> Data {
         do {
-            return try file.findFile([metaInfoDirectoryName,
-                                      containerFileName]).contentsOfRegularFile()
+            return try file.findFile(path).contentsOfRegularFile()
         } catch {
             throw Error.parseFailure(error as NSError)
         }
@@ -108,10 +137,32 @@ extension MXLParser {
         guard Self.validMediaTypes.contains(mediaType)
         else { throw MXLParser.Error.invalidRootFileMediaType(mediaType) }
 
+        return try _readFile(rootFile.fullPath.split(separator: "/").map { String($0) },
+                             in: file)
+    }
+
+    //
+    // The data of the score the container leads to. If it doesn't lead to one,
+    // it's the archive's only score, with a diagnostic; an archive with none, or
+    // with several, fails as its container did. A container that names a file of
+    // another type isn't broken, so it fails too.
+    //
+    private static func _readScoreData(from file: FileWrapper) throws(Error) -> (Data, Diagnostic?) {
         do {
-            return try file.findFile([rootFile.fullPath]).contentsOfRegularFile()
+            return try (_readRootData(from: file,
+                                      in: _parseContainer(_readContainerData(from: file))), nil)
         } catch {
-            throw Error.parseFailure(error as NSError)
+            if case .invalidRootFileMediaType = error {
+                throw error
+            }
+
+            let paths = _findScores(in: file)
+
+            guard let path = paths.first,
+                  paths.count == 1
+            else { throw error }
+
+            return try (_readFile(path, in: file), .repairedContainer(path.joined(separator: "/")))
         }
     }
 

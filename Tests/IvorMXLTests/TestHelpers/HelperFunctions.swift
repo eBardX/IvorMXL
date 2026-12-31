@@ -9,28 +9,42 @@ import XestiXML
 
 // MARK: -
 
-// A compressed MusicXML archive, for tests of damaged or unusual archives. An
-// entry passed as `nil` is left out.
+// A compressed MusicXML archive, for tests of damaged or unusual archives. A
+// container passed as `nil` is left out. Each file is named by its path.
 func archive(container: String?,
-             score: String?) throws -> Data {
+             files: [String: String]) throws -> Data {
     let root = FileWrapper(directoryWithFileWrappers: [:])
+    var allFiles = files
 
-    if let container {
-        let metaInfo = FileWrapper(directoryWithFileWrappers: [:])
+    allFiles["META-INF/container.xml"] = container
 
-        metaInfo.addRegularFile(withContents: Data(container.utf8),
-                                preferredFilename: "container.xml")
-        metaInfo.preferredFilename = "META-INF"
+    for (path, contents) in allFiles {
+        var directory = root
+        let components = path.split(separator: "/").map { String($0) }
 
-        root.addFileWrapper(metaInfo)
-    }
+        for name in components.dropLast() {
+            if let existing = directory.fileWrappers?[name] {
+                directory = existing
+            } else {
+                let child = FileWrapper(directoryWithFileWrappers: [:])
 
-    if let score {
-        root.addRegularFile(withContents: Data(score.utf8),
-                            preferredFilename: "score.xml")
+                child.preferredFilename = name
+                directory.addFileWrapper(child)
+                directory = child
+            }
+        }
+
+        directory.addRegularFile(withContents: Data(contents.utf8),
+                                 preferredFilename: components[components.count - 1])
     }
 
     return try root.zip().contentsOfRegularFile()
+}
+
+func archive(container: String?,
+             score: String?) throws -> Data {
+    try archive(container: container,
+                files: score.map { ["score.xml": $0] } ?? [:])
 }
 
 func articulationsXML(_ articulations: String) -> String {
@@ -375,21 +389,44 @@ func parse(_ name: String) throws -> MXLDocument {
     return try FixtureLoader.parse(fixture).0
 }
 
-func partwise(_ name: String) throws -> MXLScorePartwise {
-    guard case let .scorePartwise(score) = try parse(name).content
+// The chord kind parsed from a `<kind>` element, and what was repaired.
+func parseChordKind(_ xml: String) throws -> (MXLHarmony.Chord.Kind, [MXLParser.Diagnostic]) {
+    let (items, diagnostics) = try parseRepaired("<harmony><root><root-step>C</root-step></root>\(xml)</harmony>")
+
+    guard case let .harmony(harmony) = try #require(items.first)
+    else { throw MXLScoreTransformTestError.unsupportedContent }
+
+    return try (#require(harmony.chord.first).kind, diagnostics)
+}
+
+// The items after a measure's `<attributes>`, and what was repaired. Once
+// written out, the document must parse again with nothing to repair.
+func parseRepaired(_ xml: String) throws -> ([MXLMusicItem], [MXLParser.Diagnostic]) {
+    let (document, diagnostics) = try MXLParser().parse(Data(measureXML(xml).utf8), compressed: false)
+    let (normalized, _) = MXLNormalizer().normalize(document)
+    let (validated, _) = try MXLValidator().validate(normalized)
+    let (reparsed, others) = try MXLParser().parse(MXLFormatter().format(validated, compressed: false), compressed: false)
+
+    #expect(reparsed.content == validated.content)
+    #expect(others.isEmpty)
+
+    return try (Array(musicItems(partwise(document)).dropFirst()), diagnostics)
+}
+
+func partwise(_ document: MXLDocument) throws -> MXLScorePartwise {
+    guard case let .scorePartwise(score) = document.content
     else { throw MXLScoreTransformTestError.unsupportedContent }
 
     return score
 }
 
+func partwise(_ name: String) throws -> MXLScorePartwise {
+    try partwise(parse(name))
+}
+
 func partwise(xml: String) throws -> MXLScorePartwise {
-    let (document, _) = try MXLParser().parse(Data(xml.utf8),
-                                              compressed: false)
-
-    guard case let .scorePartwise(score) = document.content
-    else { throw MXLScoreTransformTestError.unsupportedContent }
-
-    return score
+    try partwise(MXLParser().parse(Data(xml.utf8),
+                                   compressed: false).0)
 }
 
 func partwiseDocument(note: MXLNote,

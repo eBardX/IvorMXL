@@ -11,12 +11,31 @@ struct MXLParserDiagnosticTests {
 
 extension MXLParserDiagnosticTests {
     @Test
+    func message_describesTheRepair() {
+        #expect(MXLParser.Diagnostic.droppedAttribute("color", "red").message
+                == "Attribute ‘color’ with the invalid value ‘red’ was dropped")
+        #expect(MXLParser.Diagnostic.droppedElement("figured-bass", "").message
+                == "Empty element ‘figured-bass’ was dropped")
+        #expect(MXLParser.Diagnostic.droppedElement("midi-program", "0").message
+                == "Element ‘midi-program’ with the invalid value ‘0’ was dropped")
+        #expect(MXLParser.Diagnostic.repairedContainer("a/b.xml").message
+                == "The archive’s container is missing or invalid; its only score, ‘a/b.xml’, was read")
+        #expect(MXLParser.Diagnostic.replacedValue("kind", "maj69", "other").message
+                == "Invalid value ‘maj69’ of element ‘kind’ was read as ‘other’")
+    }
+
+    @Test
     func message_isNotEmpty() {
         let allCases: [MXLParser.Diagnostic] = [.defaultedVersion,
+                                                .droppedAttribute("font-size", "9,2"),
+                                                .droppedElement("figured-bass", ""),
+                                                .droppedElement("midi-program", "0"),
                                                 .droppedZeroDuration("forward"),
                                                 .ignoredAttribute("bogus"),
                                                 .ignoredElement("bogus"),
-                                                .malformedVersion("4")]
+                                                .malformedVersion("4"),
+                                                .repairedContainer("score.xml"),
+                                                .replacedValue("kind", "maj69", "other")]
 
         for diagnostic in allCases {
             #expect(!diagnostic.message.isEmpty)

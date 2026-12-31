@@ -44,9 +44,7 @@ extension MXLParserContainerTests {
     }
 
     @Test
-    func parseContainerRootfiles_emptyThrows() {
-        #expect(throws: (any Error).self) {
-            try MXLParser.parseContainerRootfiles(node(#"<rootfiles/>"#))
-        }
+    func parseContainerRootfiles_empty() throws {
+        #expect(try MXLParser.parseContainerRootfiles(node(#"<rootfiles/>"#)).isEmpty)
     }
 }

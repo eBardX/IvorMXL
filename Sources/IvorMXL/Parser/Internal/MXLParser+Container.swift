@@ -24,9 +24,13 @@ extension MXLParser {
                                          mediaType: node.valueOfOptionalAttribute(.mediaType))
     }
 
+    //
+    // MusicXML requires a `<rootfile>`, but the caller reports a lack of one
+    // more clearly than a missing child element would.
+    //
     internal static func parseContainerRootfiles(_ node: Node) throws -> [MXLContainer.Rootfile] {
         try node.expectElement(.rootfiles)
 
-        return try node.requiredChildElements(.rootfile, parseContainerRootfile)
+        return try node.optionalChildElements(.rootfile, parseContainerRootfile)
     }
 }

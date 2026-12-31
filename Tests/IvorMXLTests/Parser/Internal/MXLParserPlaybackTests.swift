@@ -60,6 +60,34 @@ extension MXLParserPlaybackTests {
     }
 
     @Test
+    func parseMidiProgram_outOfRangeThrows() {
+        for rawValue in ["129", "-1", "piano"] {
+            #expect(throws: (any Error).self) {
+                try MXLParser.parseMidiInstrument(node("<midi-instrument id=\"I1\"><midi-program>\(rawValue)</midi-program></midi-instrument>"))
+            }
+        }
+    }
+
+    @Test
+    func parseMidiProgram_validValue() throws {
+        #expect(try MXLParser.parseMidiProgram(node("<midi-program>1</midi-program>"))?.uintValue == 1)
+        #expect(try MXLParser.parseMidiProgram(node("<midi-program>128</midi-program>"))?.uintValue == 128)
+    }
+
+    @Test
+    func parseMidiProgram_zeroIsDropped() throws {
+        let node = try node("<midi-instrument id=\"I1\"><midi-channel>2</midi-channel><midi-program>0</midi-program></midi-instrument>")
+        let instrument = try MXLParser.parseMidiInstrument(node)
+        var diagnostics: [MXLParser.Diagnostic] = []
+
+        node.report(&diagnostics)
+
+        #expect(instrument.midiProgram == nil)
+        #expect(instrument.midiChannel?.uintValue == 2)
+        #expect(diagnostics == [.droppedElement("midi-program", "0")])
+    }
+
+    @Test
     func parseMute_invalidValue() {
         #expect(MXLParser.parseMute("bogus") == nil)
     }

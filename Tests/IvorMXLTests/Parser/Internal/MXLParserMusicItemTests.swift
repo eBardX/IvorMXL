@@ -72,6 +72,38 @@ extension MXLParserMusicItemTests {
     }
 
     @Test
+    func parseMusicItems_emptyFiguredBassIsDropped() throws {
+        let (items, diagnostics) = try parseRepaired(#"<figured-bass color="red"><duration>1</duration></figured-bass>"#)
+
+        #expect(items.isEmpty)
+        #expect(diagnostics == [.droppedElement("figured-bass", "")])
+    }
+
+    @Test
+    func parseMusicItems_zeroDurationPitchedNoteThrows() {
+        #expect(throws: (any Error).self) {
+            try parseRepaired("<note><pitch><step>C</step><octave>4</octave></pitch><duration>0</duration></note>")
+        }
+    }
+
+    @Test
+    func parseMusicItems_zeroDurationRestIsDropped() throws {
+        let (items, diagnostics) = try parseRepaired("""
+        <note print-object="no"><rest/><duration>0</duration><voice>1</voice></note>
+        <note><rest/><duration>1</duration><voice>1</voice></note>
+        """)
+
+        #expect(items.count == 1)
+        #expect(diagnostics == [.droppedZeroDuration("note")])
+    }
+
+    @Test
+    func parseStaff_invalidValueIsOne() throws {
+        #expect(try MXLParser.parseStaff(node("<staff>2</staff>")).uintValue == 2)
+        #expect(try MXLParser.parseStaff(node("<staff>two</staff>")).uintValue == 1)
+    }
+
+    @Test
     func parseStaffNumber_validAndInvalid() {
         #expect(MXLParser.parseStaffNumber("2")?.uintValue == 2)
         #expect(MXLParser.parseStaffNumber("0") == nil)

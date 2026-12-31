@@ -73,11 +73,25 @@ extension MXLParser {
                               midiChannel: node.valueOfOptionalChildElement(.midiChannel, parseMidi16),
                               midiName: node.valueOfOptionalChildElement(.midiName),
                               midiBank: node.valueOfOptionalChildElement(.midiBank, parseMidi16384),
-                              midiProgram: node.valueOfOptionalChildElement(.midiProgram, parseMidi128),
+                              midiProgram: node.optionalChildElement(.midiProgram, parseMidiProgram).flatMap { $0 },
                               midiUnpitched: node.valueOfOptionalChildElement(.midiUnpitched, parseMidi128),
                               volume: node.valueOfOptionalChildElement(.volume, parsePercent),
                               pan: node.valueOfOptionalChildElement(.pan, parseRotationDegrees),
                               elevation: node.valueOfOptionalChildElement(.elevation, parseRotationDegrees))
+    }
+
+    //
+    // Programs count from 1, but some files write 0 for an instrument that has
+    // none.
+    //
+    internal static func parseMidiProgram(_ node: Node) throws -> MXLMidi128? {
+        if let rawValue = node.value, parseInt(rawValue) == 0 {
+            node.noteRepair(.droppedElement(MXLElementName.midiProgram.stringValue, rawValue))
+
+            return nil
+        }
+
+        return try node.requiredValue(parseMidi128)
     }
 
     internal static func parseMute(_ text: String) -> MXLMute? {

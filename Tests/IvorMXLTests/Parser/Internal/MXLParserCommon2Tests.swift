@@ -38,6 +38,16 @@ extension MXLParserCommon2Tests {
     }
 
     @Test
+    func parsePosition_dropsOnlyInvalidAttributes() throws {
+        let position = try MXLParser.parsePosition(node(#"<words default-x="1,5" default-y="-2" relative-y="up">x</words>"#))
+
+        #expect(position == MXLPosition(defaultX: nil,
+                                        defaultY: -2,
+                                        relativeX: nil,
+                                        relativeY: nil))
+    }
+
+    @Test
     func parseRightLeftMiddle_invalidValue() {
         #expect(MXLParser.parseRightLeftMiddle("bogus") == nil)
     }
@@ -240,6 +250,16 @@ extension MXLParserCommon2Tests {
     }
 
     @Test
+    func parseXPosition_dropsOnlyInvalidAttributes() throws {
+        let position = try MXLParser.parseXPosition(node(#"<words default-x="1,5" default-y="-2" relative-y="up">x</words>"#))
+
+        #expect(position == MXLXPosition(defaultX: nil,
+                                         defaultY: -2,
+                                         relativeX: nil,
+                                         relativeY: nil))
+    }
+
+    @Test
     func parseYesNo() {
         #expect(MXLParser.parseYesNo("yes") == true)
         #expect(MXLParser.parseYesNo("no") == false)
@@ -260,5 +280,15 @@ extension MXLParserCommon2Tests {
     func parseYesNoNumber_validValues() {
         #expect(MXLParser.parseYesNoNumber("no") == .no)
         #expect(MXLParser.parseYesNoNumber("yes") == .yes)
+    }
+
+    @Test
+    func parseYPosition_dropsOnlyInvalidAttributes() throws {
+        let position = try MXLParser.parseYPosition(node(#"<words default-x="1,5" default-y="-2" relative-y="up">x</words>"#))
+
+        #expect(position == MXLYPosition(defaultX: nil,
+                                         defaultY: -2,
+                                         relativeX: nil,
+                                         relativeY: nil))
     }
 }

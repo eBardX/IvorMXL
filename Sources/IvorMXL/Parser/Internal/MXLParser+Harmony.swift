@@ -212,7 +212,7 @@ extension MXLParser {
     }
 
     internal static func parseHarmonyChordKind(_ node: Node) throws -> MXLHarmony.Chord.Kind {
-        try MXLHarmony.Chord.Kind(value: node.requiredValue(parseHarmonyChordKindValue),
+        try MXLHarmony.Chord.Kind(value: parseHarmonyChordKindValue(node),
                                   usesSymbols: node.valueOfOptionalAttribute(.useSymbols, parseYesNo),
                                   text: node.valueOfOptionalAttribute(.text),
                                   areDegreesStacked: node.valueOfOptionalAttribute(.stackDegrees, parseYesNo),
@@ -223,6 +223,26 @@ extension MXLParser {
                                   color: parseColor(node),
                                   halign: node.valueOfOptionalAttribute(.halign, parseLeftCenterRight),
                                   valign: node.valueOfOptionalAttribute(.valign, parseValign))
+    }
+
+    //
+    // The schema has `other` for a chord it has no name for, so that's what an
+    // unknown name is read as; the chord's `text` still says what it is.
+    //
+    internal static func parseHarmonyChordKindValue(_ node: Node) -> MXLHarmony.Chord.Kind.Value {
+        let rawValue = node.value ?? ""
+
+        if let value = parseHarmonyChordKindValue(rawValue) {
+            return value
+        }
+
+        let isMajorMinor = rawValue == "minor-major"
+
+        node.noteRepair(.replacedValue(MXLElementName.kind.stringValue,
+                                       rawValue,
+                                       isMajorMinor ? "major-minor" : "other"))
+
+        return isMajorMinor ? .majorMinor : .other
     }
 
     internal static func parseHarmonyChordKindValue(_ text: String) -> MXLHarmony.Chord.Kind.Value? {

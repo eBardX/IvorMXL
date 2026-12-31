@@ -35,7 +35,7 @@ extension MXLParser {
     }
 
     internal static func parseColor(_ node: Node) throws -> MXLColor? {
-        try node.valueOfOptionalAttribute(.color, parseColor)
+        node.valueOfDroppableAttribute(.color, parseColor)
     }
 
     internal static func parseColor(_ text: String) -> MXLColor? {
@@ -164,10 +164,10 @@ extension MXLParser {
     }
 
     internal static func parseFont(_ node: Node) throws -> MXLFont {
-        try MXLFont(family: node.valueOfOptionalAttribute(.fontFamily, parseCommaSeparatedText),
-                    style: node.valueOfOptionalAttribute(.fontStyle, parseFontStyle),
-                    size: node.valueOfOptionalAttribute(.fontSize, parseFontSize),
-                    weight: node.valueOfOptionalAttribute(.fontWeight, parseFontWeight))
+        MXLFont(family: node.valueOfDroppableAttribute(.fontFamily, parseCommaSeparatedText),
+                style: node.valueOfDroppableAttribute(.fontStyle, parseFontStyle),
+                size: node.valueOfDroppableAttribute(.fontSize, parseFontSize),
+                weight: node.valueOfDroppableAttribute(.fontWeight, parseFontWeight))
     }
 
     internal static func parseFontSize(_ text: String) -> MXLFont.Size? {

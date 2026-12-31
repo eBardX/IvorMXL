@@ -71,9 +71,22 @@ extension MXLParserNodeTests {
         var diagnostics: [MXLParser.Diagnostic] = []
 
         node.markAllRead()
-        node.reportUnread(&diagnostics)
+        node.report(&diagnostics)
 
         #expect(diagnostics.isEmpty)
+    }
+
+    @Test
+    func noteRepair_dropsRepeats() throws {
+        let node = try node("<kind/>")
+        var diagnostics: [MXLParser.Diagnostic] = []
+
+        node.noteRepair(.droppedElement("kind", "x"))
+        node.noteRepair(.droppedElement("kind", "x"))
+        node.noteRepair(.droppedElement("kind", "y"))
+        node.report(&diagnostics)
+
+        #expect(diagnostics == [.droppedElement("kind", "x"), .droppedElement("kind", "y")])
     }
 
     @Test
@@ -108,33 +121,48 @@ extension MXLParserNodeTests {
     }
 
     @Test
-    func reportUnread_omitsContentsOfUnreadElement() throws {
+    func report_omitsContentsOfUnreadElement() throws {
         let node = try node(#"<note><pitch color="red"><step>C</step></pitch></note>"#)
         var diagnostics: [MXLParser.Diagnostic] = []
 
-        node.reportUnread(&diagnostics)
+        node.report(&diagnostics)
 
         #expect(diagnostics == [.ignoredElement("pitch")])
     }
 
     @Test
-    func reportUnread_omitsWhateverWasRead() throws {
+    func report_omitsWhateverWasRead() throws {
         let node = try node(#"<note id="n1" color="red"><voice>1</voice><staff>1</staff></note>"#)
         var diagnostics: [MXLParser.Diagnostic] = []
 
         _ = try node.valueOfOptionalAttribute(.id)
         _ = try node.valueOfOptionalChildElement(.voice)
-        node.reportUnread(&diagnostics)
+        node.report(&diagnostics)
 
         #expect(diagnostics == [.ignoredAttribute("color"), .ignoredElement("staff")])
     }
 
     @Test
-    func reportUnread_sortsAttributesBeforeElements() throws {
+    func report_putsRepairsFirst() throws {
+        let node = try node(#"<note attack="1"><voice>1</voice><dot/></note>"#)
+        var diagnostics: [MXLParser.Diagnostic] = []
+
+        node.firstChildElement(.voice)?.noteRepair(.droppedElement("voice", "1"))
+        node.noteRepair(.droppedAttribute("color", "red"))
+        node.report(&diagnostics)
+
+        #expect(diagnostics == [.droppedAttribute("color", "red"),
+                                .ignoredAttribute("attack"),
+                                .droppedElement("voice", "1"),
+                                .ignoredElement("dot")])
+    }
+
+    @Test
+    func report_sortsAttributesBeforeElements() throws {
         let node = try node(#"<note id="n1" color="red" attack="1"><voice>1</voice><dot/></note>"#)
         var diagnostics: [MXLParser.Diagnostic] = []
 
-        node.reportUnread(&diagnostics)
+        node.report(&diagnostics)
 
         #expect(diagnostics == [.ignoredAttribute("attack"),
                                 .ignoredAttribute("color"),
@@ -214,6 +242,31 @@ extension MXLParserNodeTests {
         #expect(throws: MXLParser.Node.Error.self) {
             try node.unexpectedRootElement()
         }
+    }
+
+    @Test
+    func valueOfDroppableAttribute() throws {
+        let node = try node(#"<note dynamics="80"/>"#)
+        var diagnostics: [MXLParser.Diagnostic] = []
+
+        #expect(node.valueOfDroppableAttribute(.dynamics) { Int($0) } == 80)
+        #expect(node.valueOfDroppableAttribute(.attack) { Int($0) } == nil)
+
+        node.report(&diagnostics)
+
+        #expect(diagnostics.isEmpty)
+    }
+
+    @Test
+    func valueOfDroppableAttribute_invalidIsReported() throws {
+        let node = try node(#"<note dynamics="loud"/>"#)
+        var diagnostics: [MXLParser.Diagnostic] = []
+
+        #expect(node.valueOfDroppableAttribute(.dynamics) { Int($0) } == nil)
+
+        node.report(&diagnostics)
+
+        #expect(diagnostics == [.droppedAttribute("dynamics", "loud")])
     }
 
     @Test

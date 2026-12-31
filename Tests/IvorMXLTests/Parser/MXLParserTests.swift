@@ -40,6 +40,52 @@ extension MXLParserTests {
         }
     }
 
+    @Test(arguments: [("<container>", "malformed"),
+                      ("<rootfiles/>", "not a container"),
+                      ("<container><rootfiles/></container>", "no root file"),
+                      (#"<container><rootfiles><rootfile full-path='I'll.xml'/></rootfiles></container>"#, "apostrophe"),
+                      (#"<container><rootfiles><rootfile full-path="other.xml"/></rootfiles></container>"#, "wrong name"),
+                      (nil, "missing")])
+    func parse_brokenContainerTakesTheOnlyScore(_ container: String?,
+                                                _: String) throws {
+        let (document, diagnostics) = try MXLParser().parse(archive(container: container,
+                                                                    files: ["I'll.xml": scoreXML(#"version="4.0""#),
+                                                                            "notes.txt": "Not a score",
+                                                                            "__MACOSX/._I'll.xml": "junk"]),
+                                                            compressed: true)
+
+        #expect(try partwise(document).parts.map(\.id) == ["P1"])
+        #expect(diagnostics == [.repairedContainer("I'll.xml")])
+    }
+
+    @Test
+    func parse_brokenContainerWithNoScoreThrows() {
+        #expect {
+            try MXLParser().parse(archive(container: "<container>",
+                                          files: ["notes.txt": "Not a score"]),
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
+    }
+
+    @Test
+    func parse_brokenContainerWithSeveralScoresThrows() {
+        #expect {
+            try MXLParser().parse(archive(container: "<container>",
+                                          files: ["one.xml": scoreXML(#"version="4.0""#),
+                                                  "two.musicxml": scoreXML(#"version="4.0""#)]),
+                                  compressed: true)
+        } throws: { isParseFailure($0) }
+    }
+
+    @Test
+    func parse_brokenContainerWithTheScoreInAFolder() throws {
+        let (_, diagnostics) = try MXLParser().parse(archive(container: nil,
+                                                             files: ["scores/piece.MusicXML": scoreXML(#"version="4.0""#)]),
+                                                     compressed: true)
+
+        #expect(diagnostics == [.repairedContainer("scores/piece.MusicXML")])
+    }
+
     @Test
     func parse_compressedArchiveWithInvalidMediaTypeThrows() throws {
         let data = try archive(container: containerXML(mediaType: "text/plain"),
@@ -54,28 +100,6 @@ extension MXLParserTests {
 
             return mediaType == "text/plain"
         }
-    }
-
-    @Test
-    func parse_compressedArchiveWithMalformedContainerThrows() throws {
-        let data = try archive(container: "<container>",
-                               score: scoreXML(#"version="4.0""#))
-
-        #expect {
-            try MXLParser().parse(data,
-                                  compressed: true)
-        } throws: { isParseFailure($0) }
-    }
-
-    @Test
-    func parse_compressedArchiveWithMissingContainerThrows() throws {
-        let data = try archive(container: nil,
-                               score: scoreXML(#"version="4.0""#))
-
-        #expect {
-            try MXLParser().parse(data,
-                                  compressed: true)
-        } throws: { isParseFailure($0) }
     }
 
     @Test
@@ -108,17 +132,6 @@ extension MXLParserTests {
     }
 
     @Test
-    func parse_compressedArchiveWithUnexpectedContainerElementThrows() throws {
-        let data = try archive(container: "<rootfiles/>",
-                               score: scoreXML(#"version="4.0""#))
-
-        #expect {
-            try MXLParser().parse(data,
-                                  compressed: true)
-        } throws: { isParseFailure($0) }
-    }
-
-    @Test
     func parse_container() throws {
         let xml = """
         <?xml version="1.0" encoding="UTF-8"?>
@@ -133,6 +146,26 @@ extension MXLParserTests {
 
         #expect(container.rootfiles.count == 1)
         #expect(container.rootfiles[0].fullPath == "score.musicxml")
+    }
+
+    @Test
+    func parse_containerLeadsIntoAFolder() throws {
+        let container = #"<container><rootfiles><rootfile full-path="scores/one.xml"/></rootfiles></container>"#
+        let (_, diagnostics) = try MXLParser().parse(archive(container: container,
+                                                             files: ["scores/one.xml": scoreXML(#"version="4.0""#),
+                                                                     "scores/two.xml": "junk"]),
+                                                     compressed: true)
+
+        #expect(diagnostics.isEmpty)
+    }
+
+    @Test
+    func parse_containerRepairIsReportedFirst() throws {
+        let (_, diagnostics) = try MXLParser().parse(archive(container: nil,
+                                                             score: scoreXML("")),
+                                                     compressed: true)
+
+        #expect(diagnostics == [.repairedContainer("score.xml"), .defaultedVersion])
     }
 
     @Test
@@ -159,6 +192,21 @@ extension MXLParserTests {
         }
 
         #expect(effect.value == .lionsRoar)
+    }
+
+    @Test(arguments: [[:],
+                      ["one.xml": "", "two.xml": ""]])
+    func parse_emptyRootfilesThrowsNoRootFileFound(_ files: [String: String]) {
+        #expect {
+            try MXLParser().parse(archive(container: "<container><rootfiles/></container>",
+                                          files: files),
+                                  compressed: true)
+        } throws: { error in
+            guard case .noRootFileFound = error as? MXLParser.Error
+            else { return false }
+
+            return true
+        }
     }
 
     @Test
@@ -225,6 +273,29 @@ extension MXLParserTests {
         // the attribute readers reject the value before the parser sees it.
         #expect(throws: (any Error).self) {
             try FixtureLoader.parse(fixture)
+        }
+    }
+
+    @Test
+    func parse_invalidLooksAreDropped() throws {
+        let words = #"<words default-x="1,5" relative-y="up" font-size="9,2" font-style="slanted" color="red" font-weight="bold">dolce</words>"#
+        let (items, diagnostics) = try parseRepaired("<direction><direction-type>\(words)</direction-type></direction>")
+
+        #expect(items.count == 1)
+        #expect(Set(diagnostics.map(\.message)) == Set([MXLParser.Diagnostic.droppedAttribute("default-x", "1,5"),
+                                                        .droppedAttribute("relative-y", "up"),
+                                                        .droppedAttribute("font-size", "9,2"),
+                                                        .droppedAttribute("font-style", "slanted"),
+                                                        .droppedAttribute("color", "red")].map(\.message)))
+        #expect(diagnostics.count == 5)
+    }
+
+    @Test
+    func parse_invalidNotesStillThrow() {
+        for xml in ["<note><pitch><step>C</step><alter>sharp</alter><octave>4</octave></pitch><duration>1</duration></note>",
+                    "<note><pitch><step>C</step><octave>x</octave></pitch><duration>1</duration></note>",
+                    "<note><pitch><step>C</step><octave>4</octave></pitch><duration>1.5</duration></note>"] {
+            #expect(throws: (any Error).self) { try parseRepaired(xml) }
         }
     }
 

@@ -130,11 +130,15 @@ extension MXLParser {
 
         for node in nodes {
             //
-            // A zero-length forward or backup moves nothing, so drop it rather
-            // than fail the whole document over an invalid duration.
+            // A zero-length forward, backup or rest moves nothing, and a figured
+            // bass with no figures says nothing, so drop either rather than fail
+            // the whole document over it.
             //
             if _isZeroDuration(node) {
                 diagnostics.append(.droppedZeroDuration(node.element?.stringValue ?? ""))
+                node.markAllRead()
+            } else if _isEmptyFiguredBass(node) {
+                diagnostics.append(.droppedElement(MXLElementName.figuredBass.stringValue, ""))
                 node.markAllRead()
             } else {
                 try items.append(parseMusicItem(node))
@@ -158,10 +162,23 @@ extension MXLParser {
 
     // MARK: Private Type Methods
 
+    //
+    // Looks without marking the child as read, since the node may yet be parsed.
+    //
+    private static func _hasChild(_ node: Node,
+                                  _ element: MXLElementName) -> Bool {
+        node.children?.contains { $0.isElement(element) } ?? false
+    }
+
+    private static func _isEmptyFiguredBass(_ node: Node) -> Bool {
+        node.isElement(.figuredBass) && !_hasChild(node, .figure)
+    }
+
     private static func _isZeroDuration(_ node: Node) -> Bool {
-        guard node.isElement([.backup, .forward])
+        guard node.isElement([.backup, .forward]) || (node.isElement(.note) && _hasChild(node, .rest)),
+              let duration = node.children?.first(where: { $0.isElement(.duration) })?.base.value
         else { return false }
 
-        return (try? node.valueOfOptionalChildElement(.duration, parseInt)) == 0
+        return parseInt(duration) == 0
     }
 }

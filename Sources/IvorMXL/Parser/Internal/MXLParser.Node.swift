@@ -8,7 +8,8 @@ extension MXLParser {
 
     // An XML node that notes which of its attributes and child elements the
     // parser reads, so that whatever is left at the end can be reported as
-    // ignored.
+    // ignored. It also keeps the diagnostics for whatever the parser repairs in
+    // it, to be reported then too.
     internal final class Node {
 
         // MARK: Internal Initializers
@@ -27,6 +28,7 @@ extension MXLParser {
 
         private var isRead = false
         private var readAttributes: Set<MXLAttributeName> = []
+        private var repairs: [MXLParser.Diagnostic] = []
     }
 }
 
@@ -108,6 +110,14 @@ extension MXLParser.Node {
         children?.forEach { $0.markAllRead() }
     }
 
+    // Keeps the diagnostic for a repair to this node. A node can be parsed more
+    // than once, so a repeat of the same repair is dropped.
+    internal func noteRepair(_ diagnostic: MXLParser.Diagnostic) {
+        if !repairs.contains(diagnostic) {
+            repairs.append(diagnostic)
+        }
+    }
+
     internal func optionalChildElement<T>(_ elem: MXLElementName,
                                           _ transform: (MXLParser.Node) throws -> T) throws -> T? {
         try optionalChildElement([elem], transform)
@@ -134,11 +144,13 @@ extension MXLParser.Node {
         return try base.optionalValue(validate)
     }
 
-    // Reports each attribute and child element that was never read, in
-    // document order except that a node's attributes, which have no order,
-    // are sorted by name. The contents of an unread element are not reported
-    // separately.
-    internal func reportUnread(_ diagnostics: inout [MXLParser.Diagnostic]) {
+    // Reports each repair, and each attribute and child element that was never
+    // read, in document order except that a node's repairs come first, then its
+    // unread attributes, which have no order, sorted by name. The contents of
+    // an unread element are not reported separately.
+    internal func report(_ diagnostics: inout [MXLParser.Diagnostic]) {
+        diagnostics += repairs
+
         let unreadAttributes = (base.attributes ?? [:]).keys.filter { !readAttributes.contains($0) }
 
         diagnostics += unreadAttributes.map(\.stringValue).sorted().map { .ignoredAttribute($0) }
@@ -148,7 +160,7 @@ extension MXLParser.Node {
             else { continue }
 
             if child.isRead {
-                child.reportUnread(&diagnostics)
+                child.report(&diagnostics)
             } else {
                 diagnostics.append(.ignoredElement(element.stringValue))
             }
@@ -199,6 +211,25 @@ extension MXLParser.Node {
 
     internal func unexpectedRootElement() throws(Error) -> Never {
         try base.unexpectedRootElement()
+    }
+
+    // The value of an attribute that's worth less than the document: an
+    // invalid value is dropped and noted as a repair.
+    internal func valueOfDroppableAttribute<T>(_ attr: MXLAttributeName,
+                                               _ validate: (String) -> T?) -> T? {
+        readAttributes.insert(attr)
+
+        guard let rawValue = base.attributes?[attr]
+        else { return nil }
+
+        guard let value = try? base.valueOfOptionalAttribute(attr, validate)
+        else {
+            noteRepair(.droppedAttribute(attr.stringValue, rawValue))
+
+            return nil
+        }
+
+        return value
     }
 
     internal func valueOfOptionalAttribute<T>(_ attr: MXLAttributeName,

@@ -34,7 +34,7 @@ extension MXLParser {
             try rootNode.unexpectedRootElement()
         }
 
-        rootNode.reportUnread(&diagnostics)
+        rootNode.report(&diagnostics)
 
         return content
     }

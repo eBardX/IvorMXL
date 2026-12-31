@@ -31,6 +31,11 @@ extension MXLParserCommonTests {
     }
 
     @Test
+    func parseColor_invalidNode() throws {
+        #expect(try MXLParser.parseColor(node(#"<words color="purple">x</words>"#)) == nil)
+    }
+
+    @Test
     func parseColor_invalidText() {
         #expect(MXLParser.parseColor("purple") == nil)
     }
@@ -80,6 +85,16 @@ extension MXLParserCommonTests {
         #expect(MXLParser.parseEnclosureShape("rectangle") == .rectangle)
         #expect(MXLParser.parseEnclosureShape("square") == .square)
         #expect(MXLParser.parseEnclosureShape("triangle") == .triangle)
+    }
+
+    @Test
+    func parseFont_dropsOnlyInvalidAttributes() throws {
+        let font = try MXLParser.parseFont(node(#"<words font-size="9,2" font-style="slanted" font-weight="bold">x</words>"#))
+
+        #expect(font == MXLFont(family: nil,
+                                style: nil,
+                                size: nil,
+                                weight: .bold))
     }
 
     @Test

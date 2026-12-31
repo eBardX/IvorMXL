@@ -57,10 +57,10 @@ extension MXLParser {
     }
 
     internal static func parsePosition(_ node: Node) throws -> MXLPosition {
-        try MXLPosition(defaultX: node.valueOfOptionalAttribute(.defaultX, parseTenths),
-                        defaultY: node.valueOfOptionalAttribute(.defaultY, parseTenths),
-                        relativeX: node.valueOfOptionalAttribute(.relativeX, parseTenths),
-                        relativeY: node.valueOfOptionalAttribute(.relativeY, parseTenths))
+        MXLPosition(defaultX: node.valueOfDroppableAttribute(.defaultX, parseTenths),
+                    defaultY: node.valueOfDroppableAttribute(.defaultY, parseTenths),
+                    relativeX: node.valueOfDroppableAttribute(.relativeX, parseTenths),
+                    relativeY: node.valueOfDroppableAttribute(.relativeY, parseTenths))
     }
 
     internal static func parsePrintStyle(_ node: Node) throws -> MXLPrintStyle {
@@ -401,10 +401,10 @@ extension MXLParser {
     }
 
     internal static func parseXPosition(_ node: Node) throws -> MXLXPosition {
-        try MXLXPosition(defaultX: node.valueOfOptionalAttribute(.defaultX, parseTenths),
-                         defaultY: node.valueOfOptionalAttribute(.defaultY, parseTenths),
-                         relativeX: node.valueOfOptionalAttribute(.relativeX, parseTenths),
-                         relativeY: node.valueOfOptionalAttribute(.relativeY, parseTenths))
+        MXLXPosition(defaultX: node.valueOfDroppableAttribute(.defaultX, parseTenths),
+                     defaultY: node.valueOfDroppableAttribute(.defaultY, parseTenths),
+                     relativeX: node.valueOfDroppableAttribute(.relativeX, parseTenths),
+                     relativeY: node.valueOfDroppableAttribute(.relativeY, parseTenths))
     }
 
     internal static func parseYesNo(_ text: String) -> Bool? {
@@ -434,9 +434,9 @@ extension MXLParser {
     }
 
     internal static func parseYPosition(_ node: Node) throws -> MXLYPosition {
-        try MXLYPosition(defaultX: node.valueOfOptionalAttribute(.defaultX, parseTenths),
-                         defaultY: node.valueOfOptionalAttribute(.defaultY, parseTenths),
-                         relativeX: node.valueOfOptionalAttribute(.relativeX, parseTenths),
-                         relativeY: node.valueOfOptionalAttribute(.relativeY, parseTenths))
+        MXLYPosition(defaultX: node.valueOfDroppableAttribute(.defaultX, parseTenths),
+                     defaultY: node.valueOfDroppableAttribute(.defaultY, parseTenths),
+                     relativeX: node.valueOfDroppableAttribute(.relativeX, parseTenths),
+                     relativeY: node.valueOfDroppableAttribute(.relativeY, parseTenths))
     }
 }
